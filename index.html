@@ -1,84 +1,79 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta charset="UTF-8">
-	<link rel="stylesheet" href="./style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Carmen Ballester</title>
+    <meta name="description" content="Robotic engineer and PhD researcher working on soft actuators and sensors for rehabilitation therapies.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Carmen Ballester">
+    <meta property="og:description" content="Robotic engineer and PhD researcher working on soft actuators and sensors for rehabilitation therapies.">
+    <meta property="og:url" content="https://carmenballester.github.io/">
+    <meta property="og:image" content="https://carmenballester.github.io/imgs/me.jpg">
+    <link rel="stylesheet" href="./style.css">
+    <script src="./scripts/menu.js" defer></script>
+    <script src="./scripts/doodles.js" defer></script>
 </head>
 <body>
 
-<header class="header">
-
-    <div class="header-content">
-        <div class="nav-menu">
-            
-            <a href="./index.html">
-                <div class="button">
-                    <div class="button-text">HOME</div>
-                </div>
-            </a>
-
-            <a href="./projects.html">
-                <div class="button">
-                    <div class="button-text">PROJECTS</div>
-                </div>
-            </a>
-
-            <a href="./about.html">
-                <div class="button">
-                    <div class="button-text">ABOUT</div>
-                </div>
-            </a>
-        </div>
+<header class="band">
+    <div class="name">
+        <h1>Carmen Ballester</h1>
+        <p>a robotic engineer deep into my PhD journey.</p>
     </div>
+
+    <nav class="menu" aria-label="Main">
+        <details>
+            <summary>Menu</summary>
+            <ul>
+                <li><a href="./index.html" aria-current="page">Home</a></li>
+                <li><a class="to-projects" href="./projects.html">Projects</a></li>
+                <li><a class="to-cv" href="./cv.html">CV</a></li>
+                <li><a class="to-about" href="./about.html">About me</a></li>
+            </ul>
+        </details>
+    </nav>
 </header>
 
-<div class="spacer"></div>
-<div class="intro-wrapper">
-    <div class="title-rectangle"></div>
-    
-    <div class="title-wrapper">
-        <div class="title-text">
-            <p>WELCOME!<br>I'M CARMEN</p>
+<main>
+
+    <section class="stage" aria-label="Explore">
+    <!-- Placeholders. doodles.js splits this list into moving rows. -->
+    <ul class="doodles" id="doodles">
+        <li><a class="doodle to-projects" style="--w: 0.8" href="./projects.html"><span>bone</span><small>projects</small></a></li>
+        <li><a class="doodle to-about" style="--w: 0.85" href="./about.html"><span>little me</span><small>about me</small></a></li>
+        <li><a class="doodle to-cv" style="--w: 1.4" href="./cv.html"><span>UA</span><small>CV</small></a></li>
+        <li><a class="doodle to-projects" style="--w: 1.2" href="./projects.html"><span>muscle</span><small>projects</small></a></li>
+        <li><a class="doodle to-projects" style="--w: 1.3" href="./projects.html"><span>soldering iron</span><small>projects</small></a></li>
+        <li><a class="doodle to-about" style="--w: 0.85" href="./about.html"><span>graduation</span><small>about me</small></a></li>
+        <li><a class="doodle to-projects" style="--w: 1" href="./projects.html"><span>threads</span><small>projects</small></a></li>
+        <li><a class="doodle to-cv" style="--w: 1.4" href="./cv.html"><span>UC3M</span><small>CV</small></a></li>
+        <li><a class="doodle to-projects" style="--w: 1.5" href="./projects.html"><span>braid</span><small>projects</small></a></li>
+        <li><a class="doodle to-about" style="--w: 0.85" href="./about.html"><span>friends</span><small>about me</small></a></li>
+        <li><a class="doodle to-projects" style="--w: 1" href="./projects.html"><span>sensor</span><small>projects</small></a></li>
+        <li><a class="doodle to-projects" style="--w: 1.1" href="./projects.html"><span>elbow</span><small>projects</small></a></li>
+        <li><a class="doodle to-cv" style="--w: 1.2" href="./cv.html"><span>library</span><small>CV</small></a></li>
+        <li><a class="doodle to-about" style="--w: 0.85" href="./about.html"><span>holidays</span><small>about me</small></a></li>
+        <li><a class="doodle to-projects" style="--w: 1.5" href="./projects.html"><span>actuator</span><small>projects</small></a></li>
+        <li><a class="doodle to-projects" style="--w: 1.2" href="./projects.html"><span>oscilloscope</span><small>projects</small></a></li>
+        <li><a class="doodle to-cv" style="--w: 1.4" href="./cv.html"><span>campus</span><small>CV</small></a></li>
+        <li><a class="doodle to-easter-egg" style="--w: 0.85" href="./easter-egg.html"><span>lab photo</span><small>???</small></a></li>
+        <li><a class="doodle to-projects" style="--w: 0.9" href="./projects.html"><span>glove</span><small>projects</small></a></li>
+        <li><a class="doodle to-about" style="--w: 0.85" href="./about.html"><span>drawing</span><small>about me</small></a></li>
+    </ul>
+    </section>
+
+    <section class="intro">
+        <div>
+            <p>I work on <mark>soft actuators and sensors</mark> for rehabilitation therapies. Mostly hands-on hardware, with the occasional software detour.</p>
+            <p><mark>If you're not having fun, you're doing it wrong!</mark></p>
         </div>
-    </div>
-
-    <div class="picture-wrapper">
-        <a href="./easter-egg.html">
-            <img src="./imgs/me.jpg" alt=":)">
-        </a>
-    </div>
-</div>
-
-<div class="spacer"></div>
-
-<div class="subtitle-wrapper">
-    <div class="subtitle-text">
-        a robotic engineer deep into my PhD journey.
-    </div>
-</div>
-
-<div class="spacer"></div>
-
-<div class="subtitle-wrapper">
-    <a href="https://linktr.ee/carmen.ballester">
-        <div class="button">
-            <div class="button-text">CONTACT</div>
+        <div class="actions">
+            <a class="button" href="https://linktr.ee/carmen.ballester">Contact</a>
+            <button class="button" id="pause" type="button" hidden>pause</button>
         </div>
-    </a>
-</div>
+    </section>
+</main>
 
-<div class="body-wrapper">
-<p>
-	My focus is on <mark>soft actuators and sensors</mark>, for application in rehabilitation therapies.
-</p>
-<p>
-	Most of my work is hands-on hardware, but I took a detour to get this webpage up and running, a cool way to stay connected with software. Here, I share my research, side projects, and the joy of sharing knowledge with peers and the future generations. As they say, <mark>if you're not having fun, you're doing it wrong!</mark>
-</p>
-<p>
-	Explore this space, and don't hesitate to drop me a line. Thanks for stopping by! <3
-</p>
-</div>
-<script src="./scripts/activePage.js"></script><script src="./scripts/onScroll.js"></script><script src="./scripts/resize.js"></script>
 </body>
 </html>

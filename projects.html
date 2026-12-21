@@ -1,40 +1,42 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta charset="UTF-8">
-	<link rel="stylesheet" href="./style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Projects | Carmen Ballester</title>
+    <meta name="description" content="Research and side projects by Carmen Ballester.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Projects | Carmen Ballester">
+    <meta property="og:description" content="Research and side projects by Carmen Ballester.">
+    <meta property="og:url" content="https://carmenballester.github.io/projects.html">
+    <meta property="og:image" content="https://carmenballester.github.io/imgs/me.jpg">
+    <link rel="stylesheet" href="./style.css">
+    <script src="./scripts/menu.js" defer></script>
 </head>
 <body>
 
-<header class="header">
+<header class="band">
+    <a class="name" href="./index.html">Carmen Ballester</a>
 
-    <div class="header-content">
-        <div class="nav-menu">
-            
-            <a href="./index.html">
-                <div class="button">
-                    <div class="button-text">HOME</div>
-                </div>
-            </a>
-
-            <a href="./projects.html">
-                <div class="button">
-                    <div class="button-text">PROJECTS</div>
-                </div>
-            </a>
-
-            <a href="./about.html">
-                <div class="button">
-                    <div class="button-text">ABOUT</div>
-                </div>
-            </a>
-        </div>
-    </div>
+    <nav class="menu" aria-label="Main">
+        <details>
+            <summary>Menu</summary>
+            <ul>
+                <li><a href="./index.html">Home</a></li>
+                <li><a class="to-projects" href="./projects.html" aria-current="page">Projects</a></li>
+                <li><a class="to-cv" href="./cv.html">CV</a></li>
+                <li><a class="to-about" href="./about.html">About me</a></li>
+            </ul>
+        </details>
+    </nav>
 </header>
 
-<div class="spacer"></div>
-<div class="spacer"></div>
-<script src="./scripts/activePage.js"></script><script src="./scripts/onScroll.js"></script>
+<main>
+    <section class="text">
+        <h1>Projects</h1>
+        <p>Work in progress!</p>
+    </section>
+</main>
+
 </body>
 </html>
