@@ -39,7 +39,7 @@ const TEXTS = {
         'doodle.tudelft': 'Universidad Técnica de Delft',
         'doodle.holidays': 'Vacaciones',
         'doodle.actuator': 'Actuador',
-        'doodle.oscilloscope': 'Osciloscopio',
+        'doodle.uncertainty': 'Modelado de incertidumbre',
         'doodle.lab-photo': 'Foto del laboratorio',
         'doodle.glove': 'Guante',
         'doodle.carmen-lab': 'Laboratorio SMA',
