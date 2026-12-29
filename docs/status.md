@@ -1,6 +1,6 @@
 # Status
 
-- Current: Slice 1 (1-row header, `es`/`en` target-language toggle, i18n & Home polish) + 15 custom/refined doodles (`mano-ua`, `puente-eps`, `sabatini-uc3m`, `tudelft`, `gifu`, `little-me` 2004, `guitar` 2021, `carmen-lab` 2022, `lab-photo` 2026, `nylon`, `elbow`, `sensor`, `sewing-machine`, `soldering-iron`, `pliers`) merged into `html-css`. All Polaroids link to `about.html`.
+- Current: Slice 1 (1-row header, `es`/`en` target-language toggle, i18n & Home polish) + 16 custom/refined doodles (`mano-ua`, `puente-eps`, `sabatini-uc3m`, `tudelft`, `gifu`, `little-me` 2004, `guitar` 2021, `carmen-lab` 2022, `lab-photo` 2026, `nylon`, `elbow`, `sensor`, `sewing-machine`, `soldering-iron`, `pliers`, `muscle`) merged into `html-css`. All Polaroids link to `about.html`.
 - Base branch: `html-css`.
 - Next: Owner visual check of Slice 1, then Slice 2 (`projects.html` structure in `docs/tasks.md`).
 - Frozen check suite: `tests/check.mjs` (`sha256: a0dc41d9b7b3c60ba302a6d211e443d8244164d51e2fa9634ce236191408ec6e`).

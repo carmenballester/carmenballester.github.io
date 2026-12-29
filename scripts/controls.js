@@ -29,7 +29,7 @@ const TEXTS = {
         'menu': 'Menú',
         'doodle.pliers': 'Alicates',
         'doodle.little-me': 'Yo de peque',
-        'doodle.muscle': 'Músculo',
+        'doodle.muscle': 'Actuación y sensado bioinspirados',
         'doodle.soldering-iron': 'Soldador',
         'doodle.gifu': 'Universidad de Gifu',
         'doodle.sewing-machine': 'Máquina de coser',
