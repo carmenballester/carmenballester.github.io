@@ -213,11 +213,18 @@ mark {
     display: block;
 }
 
+/* Language: a word as tall as the icons next to it */
+.controls #language {
+    font: 700 20px/20px var(--hand);
+}
+
 .controls button:hover {
     color: var(--highlight);
 }
 
 .controls [hidden],
+:root:not([lang="es"]) .lang-en,
+:root[lang="es"] .lang-es,
 #pause:not(.paused) .icon-play,
 #pause.paused .icon-pause,
 :root[data-theme="dark"] .icon-moon,
