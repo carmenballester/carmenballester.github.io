@@ -40,7 +40,6 @@
 }
 
 body {
-    position: relative;
     min-height: 100vh;
     font-size: 16px;
     line-height: 1.4;
@@ -81,6 +80,7 @@ mark {
 .to-cv small { --stroke: url('./imgs/strokes/cv.svg') !important; }
 .to-about,
 .to-about small { --stroke: url('./imgs/strokes/about.svg') !important; }
+.to-easter-egg small { --stroke: var(--ink-stroke); }  /* hidden page: no section, so ink */
 
 .menu a:hover,
 .menu a[aria-current],
@@ -95,19 +95,19 @@ mark {
     position: sticky;
     top: 0;
     z-index: 10;
-    display: flex;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);  /* equal sides keep the name centered */
     align-items: center;
-    justify-content: space-between;
+    column-gap: 16px;
     min-height: 64px;
     padding: 12px 24px;
     background-color: var(--background);
 }
 
-/* The name sits in the middle, with two links on each side */
+/* Links on the left, name in the middle, controls on the right */
 .name {
-    position: absolute;
-    left: 50%;
-    transform: translateX(-50%);
+    grid-row: 1;
+    grid-column: 2;
     white-space: nowrap;
     font-family: var(--hand);
     text-decoration: none;
@@ -116,7 +116,7 @@ mark {
 
 .name,
 .name h1 {
-    font-size: 2rem;
+    font-size: clamp(1.5rem, 2.8vw, 2rem);
     font-weight: bold;
     line-height: 1.2;
 }
@@ -124,17 +124,15 @@ mark {
 /* ----- MENU ----- */
 
 .menu {
-    flex: 1;
+    grid-row: 1;
+    grid-column: 1;
 }
 
 .menu ul {
     display: flex;
-    gap: 32px;
+    flex-wrap: wrap;
+    column-gap: clamp(10px, 2vw, 32px);
     list-style: none;
-}
-
-.menu li:nth-child(4) {
-    margin-left: auto;  /* About me and Contact go to the right */
 }
 
 .menu .home {
@@ -145,7 +143,7 @@ mark {
     display: block;
     width: fit-content;
     padding: 6px 0 10px;
-    font-size: 0.95rem;
+    font-size: clamp(0.75rem, 1.5vw, 0.95rem);
     line-height: 1.3;
     white-space: nowrap;
     text-decoration: none;
@@ -174,7 +172,7 @@ mark {
     align-items: center;
     justify-content: space-between;
     gap: 12px 64px;
-    padding: 12px 24px 48px;  /* leaves the corner to the pause button */
+    padding: 12px 24px 24px;
 }
 
 .intro p {
@@ -190,42 +188,36 @@ mark {
     color: var(--highlight);
 }
 
-/* ----- CORNER: language, theme and pause ----- */
+/* ----- CONTROLS: language, theme and pause ----- */
 
-.corner {
-    position: absolute;
-    right: 16px;
-    bottom: 8px;
+.controls {
+    grid-row: 1;
+    grid-column: 3;
+    justify-self: end;
     display: flex;
     align-items: center;
     gap: 4px;
-    font-size: 0.85rem;
     color: var(--pencil);
 }
 
-.corner button {
+.controls button {
     padding: 8px;
     border: 0;
     background: none;
-    font: inherit;
     line-height: 1;
     color: inherit;
     cursor: pointer;
 }
 
-.corner svg {
+.controls svg {
     display: block;
 }
 
-.corner button:hover {
+.controls button:hover {
     color: var(--highlight);
 }
 
-.languages button[aria-pressed="true"] {
-    font-weight: bold;
-}
-
-.corner [hidden],
+.controls [hidden],
 #pause:not(.paused) .icon-play,
 #pause.paused .icon-pause,
 :root[data-theme="dark"] .icon-moon,
@@ -237,7 +229,7 @@ mark {
 
 .doodles {
     --max-size: 150px;
-    --size: clamp(80px, (100vh - 308px) / 3, var(--max-size));  /* window minus header and text, in 3 rows */
+    --size: clamp(80px, (100vh - 284px) / 3, var(--max-size));  /* window minus header and text, in 3 rows */
     --gap: 40px;
     --scale: 1;
     list-style: none;
@@ -359,7 +351,19 @@ ul.doodles {
     }
 
     .doodles {
-        --size: clamp(80px, (100vh - 345px) / 3, var(--max-size));
+        --size: clamp(80px, (100vh - 321px) / 3, var(--max-size));
+    }
+}
+
+/* Narrow windows that still show every link: tighten the header so that they fit on one line */
+@media (min-width: 701px) and (max-width: 800px) {
+    .band {
+        column-gap: 10px;
+        padding: 12px 16px;
+    }
+
+    .menu ul {
+        column-gap: 10px;
     }
 }
 
@@ -371,9 +375,9 @@ ul.doodles {
     .toggle:not([hidden]) + ul {
         position: absolute;
         top: 100%;
-        right: 12px;
+        left: 12px;
         display: none;
-        padding: 12px 24px 16px 36px;
+        padding: 12px 36px 16px 24px;
         background-color: var(--background);
         border: 1.5px solid var(--highlight);
         border-radius: 3px 10px 4px 12px / 10px 3px 12px 4px;
@@ -383,34 +387,38 @@ ul.doodles {
         display: block;
     }
 
-    .menu ul {
-        flex-wrap: wrap;
-    }
-
     .menu .home {
         display: block;
     }
 
     .menu a {
-        margin-left: auto;
         padding: 6px 4px 10px;
         font-family: var(--hand);
         font-size: 1.5rem;
         font-weight: bold;
     }
 
-    .name {
-        position: static;
-        transform: none;
+    /* Without JavaScript there is no menu button: the links get their own line */
+    .menu:has(.toggle[hidden]) {
+        grid-row: 2;
+        grid-column: 1 / -1;
+    }
+
+    .menu:has(.toggle[hidden]) ul {
+        justify-content: center;
     }
 
     .name,
     .name h1 {
-        font-size: 1.9rem;
+        font-size: clamp(1.05rem, 5.6vw, 1.9rem);
     }
 
-    .menu {
-        flex: none;
+    .controls {
+        gap: 0;
+    }
+
+    .controls button {
+        padding: 8px 3px;
     }
 
     .intro .note {
@@ -418,19 +426,20 @@ ul.doodles {
     }
 
     .band {
-        padding: 12px 16px;
+        column-gap: 6px;
+        padding: 12px 8px;
     }
 
     .intro {
         flex-direction: column;
         align-items: stretch;
-        padding: 12px 16px 48px;
+        padding: 12px 16px 24px;
         font-size: 15px;
     }
 
     .doodles {
         --scale: 0.75;
-        --size: clamp(80px, (100vh - 412px) / 3 / var(--scale), var(--max-size));
+        --size: clamp(80px, (100vh - 388px) / 3 / var(--scale), var(--max-size));
     }
 }
 

@@ -1,10 +1,14 @@
-// Buttons in the corner: language and theme.
+// Buttons in the header: language and theme.
 // The HTML is written in English; every element with data-i18n is looked up here.
-// To add a language: add it to LANGUAGES (prefs.js), its texts here and its button in the pages.
+// The language button switches between English and Spanish.
 const TEXTS = {
     es: {
         'title.projects': 'Proyectos | Carmen Ballester',
         'title.about': 'Sobre mí | Carmen Ballester',
+        'title.cv': 'CV | Carmen Ballester',
+        'title.egg': '¡Me has encontrado! | Carmen Ballester',
+        'nav.label': 'Principal',
+        'stage.label': 'Explorar',
         'nav.home': 'Inicio',
         'nav.projects': 'Proyectos',
         'nav.cv': 'CV',
@@ -17,8 +21,10 @@ const TEXTS = {
         'wip': '¡En construcción!',
         'egg.title': '¡Me has encontrado!',
         'egg.text': 'Este es mi pequeño easter egg :)',
+        'egg.alt': 'Carmen sonriendo junto a un vaso de plástico',
         'pause': 'Pausar',
         'play': 'Reanudar',
+        'language': 'Cambiar a inglés',
         'theme': 'Cambiar entre modo claro y oscuro',
         'menu': 'Menú',
         'doodle.bone': 'Hueso',
@@ -37,10 +43,15 @@ const TEXTS = {
         'doodle.lab-photo': 'Foto del laboratorio',
         'doodle.glove': 'Guante',
         'doodle.drawing': 'Dibujo',
+        'doodle.ua': 'UA',
+        'doodle.uc3m': 'UC3M',
+        'doodle.sensor': 'Sensor',
+        'doodle.campus': 'Campus',
     },
 };
 
 const root = document.documentElement;
+const languageButton = document.getElementById('language');
 
 function translate(key, english) {
     return TEXTS[root.lang]?.[key] ?? english;
@@ -55,18 +66,18 @@ function applyLanguage() {
         el.dataset.englishLabel ??= el.getAttribute('aria-label');
         el.setAttribute('aria-label', translate(el.dataset.i18nLabel, el.dataset.englishLabel));
     });
-    document.querySelectorAll('[data-lang]').forEach((button) => {
-        button.setAttribute('aria-pressed', button.dataset.lang === root.lang);
+    document.querySelectorAll('[data-i18n-alt]').forEach((el) => {
+        el.dataset.englishAlt ??= el.getAttribute('alt');
+        el.setAttribute('alt', translate(el.dataset.i18nAlt, el.dataset.englishAlt));
     });
+    languageButton.title = languageButton.getAttribute('aria-label');
     document.dispatchEvent(new Event('language'));
 }
 
-document.querySelectorAll('[data-lang]').forEach((button) => {
-    button.addEventListener('click', () => {
-        root.lang = button.dataset.lang;
-        prefs.set('lang', root.lang);
-        applyLanguage();
-    });
+languageButton.addEventListener('click', () => {
+    root.lang = root.lang === 'es' ? 'en' : 'es';
+    prefs.set('lang', root.lang);
+    applyLanguage();
 });
 
 document.getElementById('theme').addEventListener('click', () => {
@@ -74,5 +85,5 @@ document.getElementById('theme').addEventListener('click', () => {
     prefs.set('theme', root.dataset.theme);
 });
 
-document.querySelectorAll('.corner [hidden]:not(#pause)').forEach((el) => { el.hidden = false; });
+document.querySelectorAll('.controls [hidden]:not(#pause)').forEach((el) => { el.hidden = false; });
 applyLanguage();

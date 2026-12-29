@@ -23,7 +23,9 @@ const pauseButton = document.getElementById('pause');
 items.forEach((item, i) => item.style.setProperty('--tilt', TILTS[i % TILTS.length] + 'deg'));
 
 let rows = [];
-let paused = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+let paused = reducedMotion.matches;
+let pausedByUser = false;
 
 function createRow(rowItems, index) {
     const el = document.createElement('div');
@@ -44,6 +46,7 @@ function createRow(rowItems, index) {
     el.addEventListener('focusin', (e) => {
         if (!e.target.matches(':focus-visible')) return;
         row.focus = true;
+        el.scrollLeft = 0;  // focusing may scroll the row natively, on top of the transform
         // Bring the focused doodle into view
         const item = e.target.closest('li');
         row.x = item.offsetLeft - (el.clientWidth - item.offsetWidth) / 2;
@@ -127,6 +130,14 @@ function updatePauseButton() {
 }
 pauseButton.addEventListener('click', () => {
     paused = !paused;
+    pausedByUser = paused;
+    updatePauseButton();
+});
+
+// Follows the system setting while the page is open; a manual pause stays
+reducedMotion.addEventListener('change', () => {
+    paused = reducedMotion.matches || pausedByUser;
+    if (reducedMotion.matches) rows.forEach((row) => { row.velocity = 0; });
     updatePauseButton();
 });
 
