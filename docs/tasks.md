@@ -11,20 +11,25 @@ Every task also requires `node tests/check.mjs` to exit 0.
 - [ ] S1.3 Home works at 1280, 900 and 375 px, light and dark. Accept: no horizontal scroll, no overlap of header, doodles, intro and corner.
 - [ ] S1.4 Keyboard and reduced motion on Home. Accept: every link and button is reachable with visible focus; with reduced motion the rows start paused and do not wiggle.
 
-## Slice 2: Projects (needs owner content)
+## Slice 2: Projects (structure first)
 
-- [ ] S2.1 `projects.html` replaces the "Work in progress" text with the owner's projects. Accept: owner-provided content only, nothing invented.
-- [ ] S2.2 New strings are translated. Check: `node tests/check.mjs --i18n` exits 0.
-- [ ] S2.3 Accept: readable at 1280 and 375 px in light and dark, no horizontal scroll.
+- [ ] S2.1 `projects.html` implements the approved minimalist technical-notebook layout with clean structural placeholders (no invented personal claims).
+- [ ] S2.2 All visible strings are translated EN/ES. Check: `node tests/check.mjs --i18n` exits 0.
+- [ ] S2.3 Accept: readable at 1280, 900 and 375 px in light and dark, no horizontal scroll.
 
-## Slice 3: CV (needs owner content)
+## Slice 3: CV (structure first)
 
-- [ ] S3.1 `cv.html` replaces the "Work in progress" text with the owner's CV. Accept: owner-provided content only, nothing invented.
-- [ ] S3.2 New strings are translated. Check: `node tests/check.mjs --i18n` exits 0.
-- [ ] S3.3 Accept: readable at 1280 and 375 px in light and dark, no horizontal scroll.
+- [ ] S3.1 `cv.html` implements the approved minimalist technical-notebook CV layout with clean structural placeholders.
+- [ ] S3.2 All visible strings are translated EN/ES. Check: `node tests/check.mjs --i18n` exits 0.
+- [ ] S3.3 Accept: readable at 1280, 900 and 375 px in light and dark, no horizontal scroll.
 
-## Slice 4: About (needs owner content)
+## Slice 4: About (structure first)
 
-- [ ] S4.1 `about.html` replaces the "Work in progress" text with the owner's text. Accept: owner-provided content only, nothing invented.
-- [ ] S4.2 New strings are translated. Check: `node tests/check.mjs --i18n` exits 0.
-- [ ] S4.3 Accept: readable at 1280 and 375 px in light and dark, no horizontal scroll.
+- [ ] S4.1 `about.html` implements the approved minimalist technical-notebook layout with clean structural placeholders.
+- [ ] S4.2 All visible strings are translated EN/ES. Check: `node tests/check.mjs --i18n` exits 0.
+- [ ] S4.3 Accept: readable at 1280, 900 and 375 px in light and dark, no horizontal scroll.
+
+## Slice 5: Real content & final doodles (owner-supplied)
+
+- [ ] S5.1 Replace structural placeholders in `projects.html`, `cv.html`, and `about.html` with owner-provided content (EN/ES). Check: `node tests/check.mjs --i18n` exits 0.
+- [ ] S5.2 Replace provisional SVGs with final hand-drawn / photo-derived technical doodles (light + dark pairs). Check: `node tests/check.mjs` exits 0.

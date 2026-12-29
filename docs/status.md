@@ -1,8 +1,9 @@
 # Status
 
-- Current: Milestone 0 (foundation) done on `feat/foundation`.
+- Current: Milestone 0 (foundation) merged into `html-css`.
 - Base branch: `html-css`.
 - Next: Slice 1, Base and Home polish (`docs/tasks.md`).
+- Frozen check suite: `tests/check.mjs` (`sha256: a0dc41d9b7b3c60ba302a6d211e443d8244164d51e2fa9634ce236191408ec6e`).
 - `node tests/check.mjs` passes. `--i18n` fails on known gaps until Slice 1.
 
 ## Settled owner decisions
