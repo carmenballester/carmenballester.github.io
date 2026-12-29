@@ -296,7 +296,7 @@ ul.doodles {
     background-image: var(--dark);
 }
 
-/* The name is only for screen readers (except CV landmarks, which show a subtle caption underneath on hover) */
+/* The name is only for screen readers (except CV and Projects, which show a subtle caption underneath on hover) */
 .doodle span,
 .doodle small {
     position: absolute;
@@ -304,7 +304,8 @@ ul.doodles {
     opacity: 0;
 }
 
-.doodle.to-cv span {
+.doodle.to-cv span,
+.doodle.to-projects span {
     top: auto;
     bottom: -1.15em;
     font-family: var(--mono);
@@ -325,7 +326,9 @@ ul.doodles {
 .doodle:hover small,
 .doodle:focus-visible small,
 .doodle.to-cv:hover span,
-.doodle.to-cv:focus-visible span {
+.doodle.to-cv:focus-visible span,
+.doodle.to-projects:hover span,
+.doodle.to-projects:focus-visible span {
     opacity: 1;
 }
 

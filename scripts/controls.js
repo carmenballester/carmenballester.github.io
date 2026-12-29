@@ -33,7 +33,7 @@ const TEXTS = {
         'doodle.soldering-iron': 'Soldador',
         'doodle.gifu': 'Universidad de Gifu',
         'doodle.sewing-machine': 'Máquina de coser',
-        'doodle.nylon': 'Hilo de nylon',
+        'doodle.nylon': 'Materiales piezorresistivos',
         'doodle.guitar': 'Guitarra',
         'doodle.elbow': 'Codo',
         'doodle.tudelft': 'Universidad Técnica de Delft',
@@ -45,7 +45,7 @@ const TEXTS = {
         'doodle.carmen-lab': 'Laboratorio SMA',
         'doodle.ua': 'Universidad de Alicante',
         'doodle.uc3m': 'Universidad Carlos III de Madrid',
-        'doodle.sensor': 'Sensor',
+        'doodle.sensor': 'Sensores wearables',
         'doodle.campus': 'Universidad de Alicante',
     },
 };
