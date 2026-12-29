@@ -16,7 +16,7 @@ Static HTML/CSS/JS on GitHub Pages. Zero build step, no dependencies.
 - `easter-egg.html`: hidden page (`noindex`).
 - `style.css`: the only stylesheet.
 - `scripts/prefs.js`: theme and language, loaded in `<head>`.
-- `scripts/controls.js`: corner buttons and Spanish texts (`TEXTS.es`).
+- `scripts/controls.js`: top-right header controls (globe language toggle, theme toggle) and Spanish texts (`TEXTS.es`).
 - `scripts/menu.js`: phone menu.
 - `scripts/doodles.js`: doodle rows and pause (home only).
 - `fonts/`, `imgs/` (`doodles/`, `doodles/dark/`, `strokes/`).
@@ -35,3 +35,4 @@ Static HTML/CSS/JS on GitHub Pages. Zero build step, no dependencies.
 - In `docs/tasks.md`, only flip `[ ]` to `[x]`.
 - Update `docs/status.md` (and changed topic docs) before ending a session.
 - Base branch is `html-css`. Do not merge to `main` without the owner's decision.
+- Never open visible macOS GUI windows or browsers during checks (no `AppKit`/`NSWindow`/`open`); let the owner inspect visually in their own browser.

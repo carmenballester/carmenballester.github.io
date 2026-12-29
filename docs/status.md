@@ -1,10 +1,10 @@
 # Status
 
-- Current: Milestone 0 (foundation) merged into `html-css`.
+- Current: Slice 1 (1-row header, globe language toggle, i18n & Home polish) merged into `html-css`.
 - Base branch: `html-css`.
-- Next: Slice 1, Base and Home polish (`docs/tasks.md`).
+- Next: Owner visual check of Slice 1, then Slice 2 (`projects.html` structure in `docs/tasks.md`).
 - Frozen check suite: `tests/check.mjs` (`sha256: a0dc41d9b7b3c60ba302a6d211e443d8244164d51e2fa9634ce236191408ec6e`).
-- `node tests/check.mjs` passes. `--i18n` fails on known gaps until Slice 1.
+- `node tests/check.mjs --i18n` passes (5/5).
 
 ## Settled owner decisions
 
