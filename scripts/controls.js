@@ -36,7 +36,7 @@ const TEXTS = {
         'doodle.braid': 'Trenza',
         'doodle.guitar': 'Guitarra',
         'doodle.elbow': 'Codo',
-        'doodle.library': 'Biblioteca',
+        'doodle.tudelft': 'TU Delft',
         'doodle.holidays': 'Vacaciones',
         'doodle.actuator': 'Actuador',
         'doodle.oscilloscope': 'Osciloscopio',
