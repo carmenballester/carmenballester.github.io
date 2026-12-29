@@ -49,8 +49,8 @@ Palette (tokens in `style.css`):
 3. `cv.html`.
 4. `about.html`.
 
-## Open owner decisions
+## Settled owner decisions
 
-- Content material for Projects, CV and About.
-- Keep the provisional doodles or replace them.
-- When to merge to `main` (current stable base: `html-css`).
+- **Structure before content:** build layout and structure of Projects, CV and About with clean placeholders first; real copy is added last.
+- **Doodles:** keep the 20 provisional light/dark SVG pairs during structural slices; final hand-drawn / photo-derived technical SVG doodles (light + dark pairs) replace them later.
+- **Branch and deploy:** all work stays local on `html-css`, via isolated task worktrees merged back into it. No merge to `main` and no deploy until the owner explicitly asks.

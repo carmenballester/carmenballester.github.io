@@ -94,8 +94,8 @@ function checkLinks() {
         if (/^([a-z][a-z0-9+.-]*:|\/\/|#)/i.test(ref)) continue;  // http(s), mailto, data, anchors
         let path = ref.split(/[?#]/)[0];
         try { path = decodeURIComponent(path); } catch { /* keep as written */ }
-        const target = path.startsWith('/') ? join(ROOT, path) : resolve(ROOT, dirname(from), path);
-        if (!path || !isFile(target)) errors.push(`${from}: broken reference "${ref}"`);
+        if (path.startsWith('/')) errors.push(`${from}: non-relative path "${ref}"`);
+        else if (!path || !isFile(resolve(ROOT, dirname(from), path))) errors.push(`${from}: broken reference "${ref}"`);
     }
     return errors;
 }
@@ -110,8 +110,14 @@ function checkDoodles() {
     ];
 }
 
+// Removes comments; strings are matched first so that "//" inside them survives.
+const stripComments = (js) => js.replace(
+    /("(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'|`(?:\\.|[^`\\])*`)|\/\/[^\n]*|\/\*[\s\S]*?\*\//g,
+    (_, string) => string ?? ' ',
+);
+
 function checkI18n() {
-    const controls = read('scripts/controls.js');
+    const controls = stripComments(read('scripts/controls.js'));
     const literal = controls.match(/const TEXTS\s*=\s*(\{[\s\S]*?\n\});/);
     if (!literal) return ['scripts/controls.js: cannot find "const TEXTS = {...};"'];
     let es;
@@ -124,6 +130,13 @@ function checkI18n() {
 
     const errors = [];
     const has = (key) => Object.hasOwn(es, key) && String(es[key]).trim() !== '';
+    for (const file of list('scripts', '.js')) {
+        const source = stripComments(read(`scripts/${file}`));
+        const keys = new Set([...source.matchAll(/\btranslate\(\s*['"]([^'"]+)['"]/g)].map(([, key]) => key));
+        for (const key of keys) {
+            if (!has(key)) errors.push(`scripts/${file}: key "${key}" missing in TEXTS.es`);
+        }
+    }
     let usesAlt = false;
     for (const [page, source] of html) {
         const all = tags(source);
@@ -136,10 +149,11 @@ function checkI18n() {
         }
         for (const key of missing) errors.push(`${page}: key "${key}" missing in TEXTS.es`);
 
-        if (page === 'index.html') continue;
-        for (const name of ['title', 'h1']) {
-            for (const { attrs } of all.filter((t) => t.name === name)) {
-                if (!attrs['data-i18n']) errors.push(`${page}: <${name}> has no data-i18n`);
+        if (page !== 'index.html') {
+            for (const name of ['title', 'h1']) {
+                for (const { attrs } of all.filter((t) => t.name === name)) {
+                    if (!attrs['data-i18n']) errors.push(`${page}: <${name}> has no data-i18n`);
+                }
             }
         }
         for (const { attrs } of all.filter((t) => t.name === 'img' && t.attrs.alt)) {
