@@ -20,7 +20,11 @@ container.className = 'doodles moving';
 list.replaceWith(container);
 
 const pauseButton = document.getElementById('pause');
-items.forEach((item, i) => item.style.setProperty('--tilt', TILTS[i % TILTS.length] + 'deg'));
+items.forEach((item, i) => {
+    if (!item.style.getPropertyValue('--tilt')) {
+        item.style.setProperty('--tilt', TILTS[i % TILTS.length] + 'deg');
+    }
+});
 
 let rows = [];
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
