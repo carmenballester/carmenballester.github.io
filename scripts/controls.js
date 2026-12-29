@@ -32,7 +32,7 @@ const TEXTS = {
         'doodle.muscle': 'Músculo',
         'doodle.soldering-iron': 'Soldador',
         'doodle.gifu': 'Universidad de Gifu',
-        'doodle.threads': 'Hilos',
+        'doodle.sewing-machine': 'Máquina de coser',
         'doodle.nylon': 'Hilo de nylon',
         'doodle.guitar': 'Guitarra',
         'doodle.elbow': 'Codo',
