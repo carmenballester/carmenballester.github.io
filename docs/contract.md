@@ -1,0 +1,56 @@
+# Contract
+
+## Design system
+
+- Minimalist technical notebook with doodle illustrations.
+- Every doodle is a pair: `imgs/doodles/x.svg` and `imgs/doodles/dark/x.svg`.
+- One brush stroke per section (`imgs/strokes/`): projects, cv, about; ink for the rest.
+
+Palette (tokens in `style.css`):
+
+| token | light | dark |
+|---|---|---|
+| `--background` | `#FCFBF6` | `#10242E` |
+| `--highlight` | `#003B50` | `#E3EDEF` |
+| `--ink` | `#2E3638` | `#C4D2D6` |
+| `--paper` | `#FFFFFF` | (same) |
+| `--pencil` | `#5F7781` | `#8BA3AC` |
+
+- `--hand`: `'Letra de Carmen', 'Comic Sans MS', cursive` (woff2 400 and 700). Headings, names, notes, doodle labels.
+- `--mono`: `'Courier New', Courier, monospace`. Body text.
+- Breakpoints: `max-width: 1000px` (note stacks under intro), `max-width: 700px` (phone menu, smaller doodles).
+- `prefers-reduced-motion: reduce`: no wiggle, doodle rows start paused.
+
+## Technical constraints
+
+- Static HTML/CSS/JS for GitHub Pages. No build step, no external JS frameworks.
+- Shared nav on every page (header and phone menu).
+- Shared corner controls: dark/light and EN/ES. Pause only on index.
+- Theme and language persist in `localStorage` (`scripts/prefs.js`).
+- Pages stay readable without JavaScript.
+- Paths are relative and case-exact.
+
+## i18n contract
+
+- English is the default, written in the HTML. Spanish lives in `TEXTS.es` in `scripts/controls.js`.
+- Covers every visible string, `<title>`, `aria-label` and meaningful `alt`.
+- Text and `<title>`: `data-i18n="key"`.
+- `aria-label`: `data-i18n-label="key"`.
+- `alt`: `data-i18n-alt="key"`. `controls.js` does not apply it yet; Slice 1 adds it.
+- Strings set from JS use `translate(key, english)`.
+- Exceptions: the person's name, `en`/`es` buttons and their `aria-label`s.
+- Identical words in both languages (e.g. UA, UC3M) still need an ES entry if keyed.
+- `--i18n` does not detect unkeyed text or `aria-label`s: review those by hand.
+
+## Slices (in order)
+
+1. Base and Home polish.
+2. `projects.html`.
+3. `cv.html`.
+4. `about.html`.
+
+## Open owner decisions
+
+- Content material for Projects, CV and About.
+- Keep the provisional doodles or replace them.
+- When to merge to `main` (current stable base: `html-css`).

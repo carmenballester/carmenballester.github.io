@@ -1,0 +1,37 @@
+# AGENTS.md
+
+Personal site of Carmen Ballester (`carmenballester.github.io`): a minimalist technical notebook with hand-drawn doodles.
+Static HTML/CSS/JS on GitHub Pages. Zero build step, no dependencies.
+
+## Start here
+
+1. Read `docs/status.md` and check `git status`.
+2. Read `docs/contract.md` (design, constraints, i18n).
+3. Take your task from `docs/tasks.md`.
+
+## Layout
+
+- `index.html`: home with moving doodles.
+- `projects.html`, `cv.html`, `about.html`: text pages.
+- `easter-egg.html`: hidden page (`noindex`).
+- `style.css`: the only stylesheet.
+- `scripts/prefs.js`: theme and language, loaded in `<head>`.
+- `scripts/controls.js`: corner buttons and Spanish texts (`TEXTS.es`).
+- `scripts/menu.js`: phone menu.
+- `scripts/doodles.js`: doodle rows and pause (home only).
+- `fonts/`, `imgs/` (`doodles/`, `doodles/dark/`, `strokes/`).
+- `docs/`, `tests/`.
+
+## Commands
+
+- Checks: `node tests/check.mjs`
+- Checks + i18n: `node tests/check.mjs --i18n`
+- Preview: `python3 -m http.server <port>`, then open `http://localhost:<port>/`.
+
+## Rules
+
+- Run the checks before committing.
+- Never weaken or edit `tests/check.mjs` to make a change pass.
+- In `docs/tasks.md`, only flip `[ ]` to `[x]`.
+- Update `docs/status.md` (and changed topic docs) before ending a session.
+- Base branch is `html-css`. Do not merge to `main` without the owner's decision.
