@@ -1,84 +1,97 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta charset="UTF-8">
-	<link rel="stylesheet" href="./style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Carmen Ballester</title>
+    <meta name="description" content="Robotic engineer and PhD researcher working on soft actuators and sensors for rehabilitation therapies.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Carmen Ballester">
+    <meta property="og:description" content="Robotic engineer and PhD researcher working on soft actuators and sensors for rehabilitation therapies.">
+    <meta property="og:url" content="https://carmenballester.github.io/">
+    <meta property="og:image" content="https://carmenballester.github.io/imgs/me.jpg">
+    <script src="./scripts/prefs.js"></script>
+    <link rel="stylesheet" href="./style.css">
+    <script src="./scripts/menu.js" defer></script>
+    <script src="./scripts/controls.js" defer></script>
+    <script src="./scripts/doodles.js" defer></script>
 </head>
 <body>
 
-<header class="header">
-
-    <div class="header-content">
-        <div class="nav-menu">
-            
-            <a href="./index.html">
-                <div class="button">
-                    <div class="button-text">HOME</div>
-                </div>
-            </a>
-
-            <a href="./projects.html">
-                <div class="button">
-                    <div class="button-text">PROJECTS</div>
-                </div>
-            </a>
-
-            <a href="./about.html">
-                <div class="button">
-                    <div class="button-text">ABOUT</div>
-                </div>
-            </a>
-        </div>
+<header class="band">
+    <div class="name">
+        <h1>Carmen Ballester</h1>
     </div>
+
+    <nav class="menu" aria-label="Main">
+        <button class="toggle" type="button" aria-label="Menu" data-i18n-label="menu" aria-expanded="false" aria-controls="menu" hidden>
+            <svg viewBox="0 0 40 32" width="40" height="32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true">
+                <path d="M4 6.5C13 4.8 24 7.4 36 5.6"/>
+                <path d="M5 16.4C15 17.6 25 14.8 35 16"/>
+                <path d="M4 26.2C12 24.9 26 27.6 36 25.4"/>
+            </svg>
+        </button>
+        <ul id="menu">
+            <li class="home"><a data-i18n="nav.home" href="./index.html" aria-current="page">Home</a></li>
+            <li><a data-i18n="nav.projects" class="to-projects" href="./projects.html">Projects</a></li>
+            <li><a data-i18n="nav.cv" class="to-cv" href="./cv.html">CV</a></li>
+            <li><a data-i18n="nav.about" class="to-about" href="./about.html">About me</a></li>
+            <li><a data-i18n="nav.contact" href="https://linktr.ee/carmen.ballester">Contact</a></li>
+        </ul>
+    </nav>
 </header>
 
-<div class="spacer"></div>
-<div class="intro-wrapper">
-    <div class="title-rectangle"></div>
-    
-    <div class="title-wrapper">
-        <div class="title-text">
-            <p>WELCOME!<br>I'M CARMEN</p>
-        </div>
+<main>
+
+    <section class="stage" aria-label="Explore">
+    <!-- Provisional drawings: swap the files in imgs/doodles (and their light-on-dark copies in imgs/doodles/dark). doodles.js splits this list into moving rows. -->
+    <ul class="doodles" id="doodles">
+        <li><a class="doodle to-projects" style="--w: 0.8; --light: url('./imgs/doodles/bone.svg'); --dark: url('./imgs/doodles/dark/bone.svg')" href="./projects.html"><span data-i18n="doodle.bone">Bone</span><small data-i18n="go.projects">projects</small></a></li>
+        <li><a class="doodle to-about" style="--w: 0.85; --light: url('./imgs/doodles/little-me.svg'); --dark: url('./imgs/doodles/dark/little-me.svg')" href="./about.html"><span data-i18n="doodle.little-me">Little me</span><small data-i18n="go.about">about me</small></a></li>
+        <li><a class="doodle to-cv" style="--w: 1.4; --light: url('./imgs/doodles/ua.svg'); --dark: url('./imgs/doodles/dark/ua.svg')" href="./cv.html"><span data-i18n="doodle.ua">UA</span><small>CV</small></a></li>
+        <li><a class="doodle to-projects" style="--w: 1.2; --light: url('./imgs/doodles/muscle.svg'); --dark: url('./imgs/doodles/dark/muscle.svg')" href="./projects.html"><span data-i18n="doodle.muscle">Muscle</span><small data-i18n="go.projects">projects</small></a></li>
+        <li><a class="doodle to-projects" style="--w: 1.3; --light: url('./imgs/doodles/soldering-iron.svg'); --dark: url('./imgs/doodles/dark/soldering-iron.svg')" href="./projects.html"><span data-i18n="doodle.soldering-iron">Soldering iron</span><small data-i18n="go.projects">projects</small></a></li>
+        <li><a class="doodle to-about" style="--w: 0.85; --light: url('./imgs/doodles/graduation.svg'); --dark: url('./imgs/doodles/dark/graduation.svg')" href="./about.html"><span data-i18n="doodle.graduation">Graduation</span><small data-i18n="go.about">about me</small></a></li>
+        <li><a class="doodle to-projects" style="--w: 1; --light: url('./imgs/doodles/threads.svg'); --dark: url('./imgs/doodles/dark/threads.svg')" href="./projects.html"><span data-i18n="doodle.threads">Threads</span><small data-i18n="go.projects">projects</small></a></li>
+        <li><a class="doodle to-cv" style="--w: 1.4; --light: url('./imgs/doodles/uc3m.svg'); --dark: url('./imgs/doodles/dark/uc3m.svg')" href="./cv.html"><span data-i18n="doodle.uc3m">UC3M</span><small>CV</small></a></li>
+        <li><a class="doodle to-projects" style="--w: 1.5; --light: url('./imgs/doodles/braid.svg'); --dark: url('./imgs/doodles/dark/braid.svg')" href="./projects.html"><span data-i18n="doodle.braid">Braid</span><small data-i18n="go.projects">projects</small></a></li>
+        <li><a class="doodle to-about" style="--w: 0.85; --light: url('./imgs/doodles/friends.svg'); --dark: url('./imgs/doodles/dark/friends.svg')" href="./about.html"><span data-i18n="doodle.friends">Friends</span><small data-i18n="go.about">about me</small></a></li>
+        <li><a class="doodle to-projects" style="--w: 1; --light: url('./imgs/doodles/sensor.svg'); --dark: url('./imgs/doodles/dark/sensor.svg')" href="./projects.html"><span data-i18n="doodle.sensor">Sensor</span><small data-i18n="go.projects">projects</small></a></li>
+        <li><a class="doodle to-projects" style="--w: 1.1; --light: url('./imgs/doodles/elbow.svg'); --dark: url('./imgs/doodles/dark/elbow.svg')" href="./projects.html"><span data-i18n="doodle.elbow">Elbow</span><small data-i18n="go.projects">projects</small></a></li>
+        <li><a class="doodle to-cv" style="--w: 1.2; --light: url('./imgs/doodles/library.svg'); --dark: url('./imgs/doodles/dark/library.svg')" href="./cv.html"><span data-i18n="doodle.library">Library</span><small>CV</small></a></li>
+        <li><a class="doodle to-about" style="--w: 0.85; --light: url('./imgs/doodles/holidays.svg'); --dark: url('./imgs/doodles/dark/holidays.svg')" href="./about.html"><span data-i18n="doodle.holidays">Holidays</span><small data-i18n="go.about">about me</small></a></li>
+        <li><a class="doodle to-projects" style="--w: 1.5; --light: url('./imgs/doodles/actuator.svg'); --dark: url('./imgs/doodles/dark/actuator.svg')" href="./projects.html"><span data-i18n="doodle.actuator">Actuator</span><small data-i18n="go.projects">projects</small></a></li>
+        <li><a class="doodle to-projects" style="--w: 1.2; --light: url('./imgs/doodles/oscilloscope.svg'); --dark: url('./imgs/doodles/dark/oscilloscope.svg')" href="./projects.html"><span data-i18n="doodle.oscilloscope">Oscilloscope</span><small data-i18n="go.projects">projects</small></a></li>
+        <li><a class="doodle to-cv" style="--w: 1.4; --light: url('./imgs/doodles/campus.svg'); --dark: url('./imgs/doodles/dark/campus.svg')" href="./cv.html"><span data-i18n="doodle.campus">Campus</span><small>CV</small></a></li>
+        <li><a class="doodle to-easter-egg" style="--w: 0.85; --light: url('./imgs/doodles/lab-photo.svg'); --dark: url('./imgs/doodles/dark/lab-photo.svg')" href="./easter-egg.html"><span data-i18n="doodle.lab-photo">Lab photo</span><small>???</small></a></li>
+        <li><a class="doodle to-projects" style="--w: 0.9; --light: url('./imgs/doodles/glove.svg'); --dark: url('./imgs/doodles/dark/glove.svg')" href="./projects.html"><span data-i18n="doodle.glove">Glove</span><small data-i18n="go.projects">projects</small></a></li>
+        <li><a class="doodle to-about" style="--w: 0.85; --light: url('./imgs/doodles/drawing.svg'); --dark: url('./imgs/doodles/dark/drawing.svg')" href="./about.html"><span data-i18n="doodle.drawing">Drawing</span><small data-i18n="go.about">about me</small></a></li>
+    </ul>
+    </section>
+
+    <section class="intro">
+        <p data-i18n="intro">I'm a <mark>robotic engineer</mark> doing a PhD on <mark>soft actuators and sensors</mark> for rehabilitation therapies. Mostly hands-on hardware, with the occasional software detour.</p>
+        <p class="note" data-i18n="note">If you're not having fun, you're doing it wrong!</p>
+    </section>
+</main>
+
+<div class="corner">
+    <div class="languages" hidden>
+        <button type="button" data-lang="en" aria-label="English">en</button>/<button type="button" data-lang="es" aria-label="Español">es</button>
     </div>
-
-    <div class="picture-wrapper">
-        <a href="./easter-egg.html">
-            <img src="./imgs/me.jpg" alt=":)">
-        </a>
-    </div>
+    <button id="theme" type="button" aria-label="Switch between light and dark mode" data-i18n-label="theme" hidden>
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path class="icon-moon" d="M14.6 3.8C10 4.3 6.6 7.8 6.7 12.3C6.8 17 10.6 20.4 15 20.2C17.2 20.1 19 19.2 20.2 17.7C15.8 17.9 12.4 15.4 11.8 11.4C11.4 8.4 12.5 5.6 14.6 3.8Z"/>
+            <path class="icon-sun" d="M12.1 7.8C14.6 7.8 16.3 9.7 16.2 12.1C16.1 14.5 14.4 16.3 11.9 16.2C9.5 16.1 7.8 14.4 7.8 12C7.9 9.6 9.7 7.8 12.1 7.8ZM12 2.4L12.1 4.6M12 19.4L11.9 21.7M2.4 12.1L4.6 12M19.4 12L21.6 11.9M5.2 5.3L6.8 6.8M17.3 17.2L18.8 18.7M18.8 5.2L17.2 6.8M6.7 17.3L5.3 18.8"/>
+        </svg>
+    </button>
+    <button id="pause" type="button" hidden>
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path class="icon-pause" d="M8 4.5C8.4 9 7.7 14 8.1 19.5M16 4.3C15.7 9 16.4 15 16 19.7"/>
+            <path class="icon-play" d="M7 4.4C11 6.8 15 9.2 19.4 12.1C15.4 14.6 11 17 7.2 19.6C6.8 14.5 7.3 9.5 7 4.4Z"/>
+        </svg>
+    </button>
 </div>
 
-<div class="spacer"></div>
-
-<div class="subtitle-wrapper">
-    <div class="subtitle-text">
-        a robotic engineer deep into my PhD journey.
-    </div>
-</div>
-
-<div class="spacer"></div>
-
-<div class="subtitle-wrapper">
-    <a href="https://linktr.ee/carmen.ballester">
-        <div class="button">
-            <div class="button-text">CONTACT</div>
-        </div>
-    </a>
-</div>
-
-<div class="body-wrapper">
-<p>
-	My focus is on <mark>soft actuators and sensors</mark>, for application in rehabilitation therapies.
-</p>
-<p>
-	Most of my work is hands-on hardware, but I took a detour to get this webpage up and running, a cool way to stay connected with software. Here, I share my research, side projects, and the joy of sharing knowledge with peers and the future generations. As they say, <mark>if you're not having fun, you're doing it wrong!</mark>
-</p>
-<p>
-	Explore this space, and don't hesitate to drop me a line. Thanks for stopping by! <3
-</p>
-</div>
-<script src="./scripts/activePage.js"></script><script src="./scripts/onScroll.js"></script><script src="./scripts/resize.js"></script>
 </body>
 </html>
