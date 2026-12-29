@@ -14,7 +14,7 @@ const TEXTS = {
         'go.about': 'sobre mí',
         'intro': 'Me dedico a la <mark>ingeniería robótica</mark> y hago el doctorado en <mark>actuadores y sensores blandos</mark> para terapias de rehabilitación. Sobre todo hardware y trabajo con las manos, con algún que otro desvío al software.',
         'note': 'Si no te lo pasas bien, ¡lo estás haciendo mal!',
-        'wip': '¡En construcción!',
+        'wip': 'En construcción',
         'egg.title': '¡Me has encontrado!',
         'egg.text': 'Este es mi pequeño easter egg :)',
         'pause': 'Pausar',
