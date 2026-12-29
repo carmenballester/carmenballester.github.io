@@ -27,7 +27,7 @@ const TEXTS = {
         'language': 'Cambiar a inglés',
         'theme': 'Cambiar entre modo claro y oscuro',
         'menu': 'Menú',
-        'doodle.bone': 'Hueso',
+        'doodle.pliers': 'Alicates',
         'doodle.little-me': 'Yo de peque',
         'doodle.muscle': 'Músculo',
         'doodle.soldering-iron': 'Soldador',
