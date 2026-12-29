@@ -305,7 +305,7 @@ ul.doodles {
 }
 
 .doodle.to-cv span,
-.doodle.to-projects span {
+.doodle.has-caption span {
     top: auto;
     bottom: -1.15em;
     font-family: var(--mono);
@@ -327,8 +327,8 @@ ul.doodles {
 .doodle:focus-visible small,
 .doodle.to-cv:hover span,
 .doodle.to-cv:focus-visible span,
-.doodle.to-projects:hover span,
-.doodle.to-projects:focus-visible span {
+.doodle.has-caption:hover span,
+.doodle.has-caption:focus-visible span {
     opacity: 1;
 }
 

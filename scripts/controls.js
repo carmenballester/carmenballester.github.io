@@ -35,7 +35,7 @@ const TEXTS = {
         'doodle.sewing-machine': 'Máquina de coser',
         'doodle.nylon': 'Materiales piezorresistivos',
         'doodle.guitar': 'Guitarra',
-        'doodle.elbow': 'Codo',
+        'doodle.elbow': 'Seguimiento de movimiento humano',
         'doodle.tudelft': 'Universidad Técnica de Delft',
         'doodle.holidays': 'Vacaciones',
         'doodle.actuator': 'Actuador',
