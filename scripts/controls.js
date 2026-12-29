@@ -31,7 +31,7 @@ const TEXTS = {
         'doodle.little-me': 'Yo de peque',
         'doodle.muscle': 'Músculo',
         'doodle.soldering-iron': 'Soldador',
-        'doodle.graduation': 'Graduación',
+        'doodle.gifu': 'Gifu',
         'doodle.threads': 'Hilos',
         'doodle.braid': 'Trenza',
         'doodle.guitar': 'Guitarra',
