@@ -24,8 +24,8 @@ Palette (tokens in `style.css`):
 ## Technical constraints
 
 - Static HTML/CSS/JS for GitHub Pages. No build step, no external JS frameworks.
-- Shared nav on every page (header and phone menu).
-- Shared corner controls: dark/light and EN/ES. Pause only on index.
+- Shared 1-row header on every page: all nav links on the left (`Projects`, `CV`, `About me`, `Contact`), `Carmen Ballester` truly centered, and controls on the top right (EN/ES, dark/light, plus pause/play on `index.html`). On phone (`<= 700px`), menu button on the left, name centered, controls on the right.
+- `Contact` points to Linktree for now; a future slice replaces it with a notebook-style `contact.html` hub.
 - Theme and language persist in `localStorage` (`scripts/prefs.js`).
 - Pages stay readable without JavaScript.
 - Paths are relative and case-exact.
@@ -44,10 +44,12 @@ Palette (tokens in `style.css`):
 
 ## Slices (in order)
 
-1. Base and Home polish.
-2. `projects.html`.
-3. `cv.html`.
-4. `about.html`.
+1. Base and Home polish (1-row header + i18n + motion/responsive polish).
+2. `projects.html` (structure first).
+3. `cv.html` (structure first).
+4. `about.html` (structure first).
+5. `contact.html` (structure first, replaces Linktree).
+6. Real content & final doodles (owner-supplied).
 
 ## Settled owner decisions
 

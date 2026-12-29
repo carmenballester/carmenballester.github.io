@@ -8,6 +8,7 @@
 
 ## Settled owner decisions
 
+- **Header layout:** 1-row header on all pages: nav links on the left, `Carmen Ballester` centered, controls (EN/ES, theme, pause on index) on the top right. `Contact` keeps Linktree for now (replaced by `contact.html` in Slice 5).
 - **Structure before content:** build layout and structure of Projects, CV and About with clean placeholders first; real copy is added last.
 - **Doodles:** keep the 20 provisional light/dark SVG pairs during structural slices; final hand-drawn / photo-derived technical SVG doodles (light + dark pairs) replace them later.
 - **Branch and deploy:** all work stays local on `html-css`, via isolated task worktrees merged back into it. No merge to `main` and no deploy until the owner explicitly asks.
