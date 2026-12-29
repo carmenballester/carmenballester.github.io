@@ -42,7 +42,7 @@ const TEXTS = {
         'doodle.oscilloscope': 'Osciloscopio',
         'doodle.lab-photo': 'Foto del laboratorio',
         'doodle.glove': 'Guante',
-        'doodle.drawing': 'Dibujo',
+        'doodle.carmen-lab': 'Laboratorio SMA',
         'doodle.ua': 'UA',
         'doodle.uc3m': 'UC3M',
         'doodle.sensor': 'Sensor',
