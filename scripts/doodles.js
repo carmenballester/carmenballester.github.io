@@ -122,13 +122,15 @@ function animate(now) {
 }
 
 function updatePauseButton() {
-    pauseButton.textContent = paused ? 'play' : 'pause';
+    pauseButton.classList.toggle('paused', paused);
+    pauseButton.setAttribute('aria-label', paused ? translate('play', 'Play') : translate('pause', 'Pause'));
 }
 pauseButton.addEventListener('click', () => {
     paused = !paused;
     updatePauseButton();
 });
 
+document.addEventListener('language', updatePauseButton);
 updatePauseButton();
 pauseButton.hidden = false;
 

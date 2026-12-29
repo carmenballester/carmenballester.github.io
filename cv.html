@@ -10,8 +10,10 @@
     <meta property="og:description" content="CV of Carmen Ballester, robotic engineer and PhD researcher.">
     <meta property="og:url" content="https://carmenballester.github.io/cv.html">
     <meta property="og:image" content="https://carmenballester.github.io/imgs/me.jpg">
+    <script src="./scripts/prefs.js"></script>
     <link rel="stylesheet" href="./style.css">
     <script src="./scripts/menu.js" defer></script>
+    <script src="./scripts/controls.js" defer></script>
 </head>
 <body>
 
@@ -19,24 +21,41 @@
     <a class="name" href="./index.html">Carmen Ballester</a>
 
     <nav class="menu" aria-label="Main">
-        <details>
-            <summary>Menu</summary>
-            <ul>
-                <li><a href="./index.html">Home</a></li>
-                <li><a class="to-projects" href="./projects.html">Projects</a></li>
-                <li><a class="to-cv" href="./cv.html" aria-current="page">CV</a></li>
-                <li><a class="to-about" href="./about.html">About me</a></li>
-            </ul>
-        </details>
+        <button class="toggle" type="button" aria-label="Menu" data-i18n-label="menu" aria-expanded="false" aria-controls="menu" hidden>
+            <svg viewBox="0 0 40 32" width="40" height="32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true">
+                <path d="M4 6.5C13 4.8 24 7.4 36 5.6"/>
+                <path d="M5 16.4C15 17.6 25 14.8 35 16"/>
+                <path d="M4 26.2C12 24.9 26 27.6 36 25.4"/>
+            </svg>
+        </button>
+        <ul id="menu">
+            <li class="home"><a data-i18n="nav.home" href="./index.html">Home</a></li>
+            <li><a data-i18n="nav.projects" class="to-projects" href="./projects.html">Projects</a></li>
+            <li><a data-i18n="nav.cv" class="to-cv" href="./cv.html" aria-current="page">CV</a></li>
+            <li><a data-i18n="nav.about" class="to-about" href="./about.html">About me</a></li>
+            <li><a data-i18n="nav.contact" href="https://linktr.ee/carmen.ballester">Contact</a></li>
+        </ul>
     </nav>
 </header>
 
 <main>
     <section class="text">
         <h1>CV</h1>
-        <p>Work in progress!</p>
+        <p data-i18n="wip">Work in progress!</p>
     </section>
 </main>
+
+<div class="corner">
+    <div class="languages" hidden>
+        <button type="button" data-lang="en" aria-label="English">en</button>/<button type="button" data-lang="es" aria-label="Español">es</button>
+    </div>
+    <button id="theme" type="button" aria-label="Switch between light and dark mode" data-i18n-label="theme" hidden>
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path class="icon-moon" d="M14.6 3.8C10 4.3 6.6 7.8 6.7 12.3C6.8 17 10.6 20.4 15 20.2C17.2 20.1 19 19.2 20.2 17.7C15.8 17.9 12.4 15.4 11.8 11.4C11.4 8.4 12.5 5.6 14.6 3.8Z"/>
+            <path class="icon-sun" d="M12.1 7.8C14.6 7.8 16.3 9.7 16.2 12.1C16.1 14.5 14.4 16.3 11.9 16.2C9.5 16.1 7.8 14.4 7.8 12C7.9 9.6 9.7 7.8 12.1 7.8ZM12 2.4L12.1 4.6M12 19.4L11.9 21.7M2.4 12.1L4.6 12M19.4 12L21.6 11.9M5.2 5.3L6.8 6.8M17.3 17.2L18.8 18.7M18.8 5.2L17.2 6.8M6.7 17.3L5.3 18.8"/>
+        </svg>
+    </button>
+</div>
 
 </body>
 </html>

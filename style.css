@@ -1,26 +1,36 @@
 @font-face {
-    font-family: 'Carmen Handwrite';
-    src: url('./fonts/carmen-handwrite.ttf') format('truetype');
+    font-family: 'Letra de Carmen';
+    src: url('./fonts/LetraDeCarmen-Regular.woff2') format('woff2');
+    font-weight: 400;
     font-display: swap;
-    size-adjust: 135%; /* its letters are small for their point size */
+}
+
+@font-face {
+    font-family: 'Letra de Carmen';
+    src: url('./fonts/LetraDeCarmen-Bold.woff2') format('woff2');
+    font-weight: 700;
+    font-display: swap;
 }
 
 :root {
-    --band: #A3D1E7;
     --background: #FCFBF6;
-    --rule: #A3D1E780;  /* lines printed on the paper */
-    --square: 28px;
     --highlight: #003B50;
     --ink: #2E3638;
     --paper: #FFFFFF;
+    --pencil: #5F7781;  /* for what should go unnoticed */
 
-    /* One accent per section, shared by the menu and the doodles */
-    --projects: #F04E3E;
-    --cv: #F5C400;
-    --about: #0B9A5B;
-
-    --hand: 'Carmen Handwrite', 'Comic Sans MS', cursive;
+    --hand: 'Letra de Carmen', 'Comic Sans MS', cursive;
+    --ink-stroke: url('./imgs/strokes/ink.svg');
     --mono: 'Courier New', Courier, monospace;
+}
+
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --background: #10242E;
+    --highlight: #E3EDEF;
+    --ink: #C4D2D6;
+    --pencil: #8BA3AC;
+    --ink-stroke: url('./imgs/strokes/ink-light.svg');
 }
 
 * {
@@ -30,22 +40,20 @@
 }
 
 body {
-    font-size: 20px;
+    position: relative;
+    min-height: 100vh;
+    font-size: 16px;
     line-height: 1.4;
     font-family: var(--mono);
     color: var(--ink);
     background-color: var(--background);
-    background-image:
-        linear-gradient(var(--rule) 1px, transparent 1px),
-        linear-gradient(90deg, var(--rule) 1px, transparent 1px);
-    background-size: var(--square) var(--square);
 }
 
 h1 {
     font-family: var(--hand);
     font-size: clamp(2.6rem, 7vw, 5.5rem);
     font-weight: normal;
-    line-height: 1.1;
+    line-height: 1.6;
     color: var(--highlight);
 }
 
@@ -60,45 +68,47 @@ mark {
     outline-offset: 4px;
 }
 
-.button,
-.menu summary {
-    display: inline-block;
-    padding: 6px 4px;
-    border: 0;
-    background: none;
-    font-family: var(--hand);
-    font-size: 1.5rem;
-    line-height: 1.3;
-    text-decoration: none;
-    color: var(--highlight);
-    cursor: pointer;
+/* Brush strokes: one per section, ink for the rest */
+.menu a,
+.doodle small {
+    --stroke: var(--ink-stroke);
+    background: bottom / 100% 0 no-repeat;
 }
 
-.button:hover,
-.menu summary:hover {
-    text-decoration: underline;
-    text-decoration-thickness: 3px;
-    text-underline-offset: 6px;
+.to-projects,
+.to-projects small { --stroke: url('./imgs/strokes/projects.svg') !important; }
+.to-cv,
+.to-cv small { --stroke: url('./imgs/strokes/cv.svg') !important; }
+.to-about,
+.to-about small { --stroke: url('./imgs/strokes/about.svg') !important; }
+
+.menu a:hover,
+.menu a[aria-current],
+.doodle small {
+    background-image: var(--stroke);
+    background-size: 100% 0.5em;
 }
 
-.button[hidden] {
-    display: none;
-}
-
-/* ----- HEADER BAND ----- */
+/* ----- HEADER ----- */
 
 .band {
     position: sticky;
     top: 0;
     z-index: 10;
     display: flex;
-    align-items: flex-start;
+    align-items: center;
     justify-content: space-between;
+    min-height: 64px;
     padding: 12px 24px;
-    background-color: var(--band);
+    background-color: var(--background);
 }
 
+/* The name sits in the middle, with two links on each side */
 .name {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
     font-family: var(--hand);
     text-decoration: none;
     color: var(--highlight);
@@ -106,56 +116,51 @@ mark {
 
 .name,
 .name h1 {
-    font-size: 1.9rem;
-    line-height: 1.3;
-}
-
-.name p {
-    font-size: 1.1rem;
+    font-size: 2rem;
+    font-weight: bold;
+    line-height: 1.2;
 }
 
 /* ----- MENU ----- */
 
-.menu summary {
-    list-style: none;
-}
-
-.menu summary::-webkit-details-marker {
-    display: none;
+.menu {
+    flex: 1;
 }
 
 .menu ul {
-    position: absolute;
-    top: 100%;
-    right: 0;
-    padding: 4px 24px 16px 40px;
-    background-color: var(--band);
+    display: flex;
+    gap: 32px;
     list-style: none;
-    text-align: right;
+}
+
+.menu li:nth-child(4) {
+    margin-left: auto;  /* About me and Contact go to the right */
+}
+
+.menu .home {
+    display: none;  /* the name already links there */
 }
 
 .menu a {
     display: block;
-    padding: 6px 4px;
-    font-family: var(--hand);
-    font-size: 1.6rem;
+    width: fit-content;
+    padding: 6px 0 10px;
+    font-size: 0.95rem;
     line-height: 1.3;
     white-space: nowrap;
     text-decoration: none;
     color: var(--highlight);
 }
 
-.menu a:hover,
-.menu a[aria-current] {
-    text-decoration: underline;
-    text-decoration-color: var(--accent, var(--highlight));
-    text-decoration-thickness: 4px;
-    text-underline-offset: 6px;
+.toggle {
+    display: none;
+    padding: 6px 4px;
+    border: 0;
+    background: none;
+    line-height: 0;
+    color: var(--highlight);
+    cursor: pointer;
 }
-
-.to-projects { --accent: var(--projects); }
-.to-cv { --accent: var(--cv); }
-.to-about { --accent: var(--about); }
 
 /* ----- HOME ----- */
 
@@ -166,25 +171,73 @@ mark {
 
 .intro {
     display: flex;
-    align-items: flex-end;
+    align-items: center;
     justify-content: space-between;
-    gap: 16px 48px;
-    padding: 12px 24px 20px;
+    gap: 12px 64px;
+    padding: 12px 24px 48px;  /* leaves the corner to the pause button */
 }
 
 .intro p {
-    max-width: 88ch;
-    margin: 0 0 0.5rem;
+    max-width: 62ch;
 }
 
-.actions {
-    display: flex;
-    gap: 24px;
+.intro .note {
+    flex-shrink: 0;
+    font-family: var(--hand);
+    font-size: 1.35rem;
+    line-height: 1.3;
+    transform: rotate(-1.5deg);
+    color: var(--highlight);
 }
+
+/* ----- CORNER: language, theme and pause ----- */
+
+.corner {
+    position: absolute;
+    right: 16px;
+    bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.85rem;
+    color: var(--pencil);
+}
+
+.corner button {
+    padding: 8px;
+    border: 0;
+    background: none;
+    font: inherit;
+    line-height: 1;
+    color: inherit;
+    cursor: pointer;
+}
+
+.corner svg {
+    display: block;
+}
+
+.corner button:hover {
+    color: var(--highlight);
+}
+
+.languages button[aria-pressed="true"] {
+    font-weight: bold;
+}
+
+.corner [hidden],
+#pause:not(.paused) .icon-play,
+#pause.paused .icon-pause,
+:root[data-theme="dark"] .icon-moon,
+:root:not([data-theme="dark"]) .icon-sun {
+    display: none;
+}
+
+/* ----- DOODLES ----- */
 
 .doodles {
     --max-size: 150px;
-    --size: clamp(80px, (100vh - 335px) / 3, var(--max-size));  /* window minus header and text, in 3 rows */
+    --size: clamp(80px, (100vh - 308px) / 3, var(--max-size));  /* window minus header and text, in 3 rows */
     --gap: 40px;
     --scale: 1;
     list-style: none;
@@ -221,15 +274,15 @@ ul.doodles {
     will-change: transform;
 }
 
-/* Placeholders, until the real doodles are drawn */
+/* Each drawing is set in index.html */
 .doodle {
     position: relative;
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     justify-content: center;
     width: calc(var(--size) * var(--scale) * var(--w));
     height: calc(var(--size) * var(--scale));
-    background: center / 100% 100% no-repeat;
+    background: var(--light) bottom / auto 82% no-repeat;
     font-family: var(--hand);
     font-size: calc(var(--size) * var(--scale) * 0.13);
     line-height: 1.2;
@@ -240,26 +293,29 @@ ul.doodles {
     -webkit-touch-callout: none;
 }
 
-.doodle.to-projects { background-image: url('./imgs/placeholders/projects.svg'); }
-.doodle.to-cv { background-image: url('./imgs/placeholders/cv.svg'); }
-.doodle.to-about,
-.doodle.to-easter-egg { background-image: url('./imgs/placeholders/about.svg'); }
+:root[data-theme="dark"] .doodle {
+    background-image: var(--dark);
+}
 
-/* The name gives way to the destination on hover */
+/* The name is only for screen readers; the destination appears on hover */
+.doodle span,
 .doodle small {
     position: absolute;
-    font-size: 1em;
+    top: 0;
     opacity: 0;
+}
+
+.doodle small {
+    padding: 0 0.3em 0.35em;
+    font-size: 1.15em;
+    font-weight: bold;
+    line-height: 1.1;
+    white-space: nowrap;
 }
 
 .doodle:hover small,
 .doodle:focus-visible small {
     opacity: 1;
-}
-
-.doodle:hover span,
-.doodle:focus-visible span {
-    opacity: 0;
 }
 
 .doodle:hover,
@@ -295,11 +351,70 @@ ul.doodles {
     transform: rotate(-2deg);
 }
 
-@media (max-width: 620px) {
-    /* The open menu covers the full width */
+/* No room for the note next to the text */
+@media (max-width: 1000px) {
+    .intro {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .doodles {
+        --size: clamp(80px, (100vh - 345px) / 3, var(--max-size));
+    }
+}
+
+@media (max-width: 700px) {
+    .toggle:not([hidden]) {
+        display: block;
+    }
+
+    .toggle:not([hidden]) + ul {
+        position: absolute;
+        top: 100%;
+        right: 12px;
+        display: none;
+        padding: 12px 24px 16px 36px;
+        background-color: var(--background);
+        border: 1.5px solid var(--highlight);
+        border-radius: 3px 10px 4px 12px / 10px 3px 12px 4px;
+    }
+
+    .toggle[aria-expanded="true"] + ul {
+        display: block;
+    }
+
     .menu ul {
-        width: 100%;
-        padding: 4px 24px 24px;
+        flex-wrap: wrap;
+    }
+
+    .menu .home {
+        display: block;
+    }
+
+    .menu a {
+        margin-left: auto;
+        padding: 6px 4px 10px;
+        font-family: var(--hand);
+        font-size: 1.5rem;
+        font-weight: bold;
+    }
+
+    .name {
+        position: static;
+        transform: none;
+    }
+
+    .name,
+    .name h1 {
+        font-size: 1.9rem;
+    }
+
+    .menu {
+        flex: none;
+    }
+
+    .intro .note {
+        flex-shrink: 1;
     }
 
     .band {
@@ -309,23 +424,13 @@ ul.doodles {
     .intro {
         flex-direction: column;
         align-items: stretch;
-        padding: 12px 16px;
-        font-size: 17px;
-    }
-
-    .actions {
-        justify-content: space-between;
-    }
-
-    .name p {
-        width: 0;  /* one line, without pushing the menu */
-        white-space: nowrap;
-        font-size: 1rem;
+        padding: 12px 16px 48px;
+        font-size: 15px;
     }
 
     .doodles {
         --scale: 0.75;
-        --size: clamp(80px, (100vh - 465px) / 3 / var(--scale), var(--max-size));
+        --size: clamp(80px, (100vh - 412px) / 3 / var(--scale), var(--max-size));
     }
 }
 
