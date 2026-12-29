@@ -34,7 +34,7 @@ const TEXTS = {
         'doodle.graduation': 'Graduación',
         'doodle.threads': 'Hilos',
         'doodle.braid': 'Trenza',
-        'doodle.friends': 'Amistades',
+        'doodle.guitar': 'Guitarra',
         'doodle.elbow': 'Codo',
         'doodle.library': 'Biblioteca',
         'doodle.holidays': 'Vacaciones',
