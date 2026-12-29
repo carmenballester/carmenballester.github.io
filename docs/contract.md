@@ -24,7 +24,7 @@ Palette (tokens in `style.css`):
 ## Technical constraints
 
 - Static HTML/CSS/JS for GitHub Pages. No build step, no external JS frameworks.
-- Shared 1-row header on every page: all nav links on the left (`Projects`, `CV`, `About me`, `Contact`), `Carmen Ballester` truly centered, and controls on the top right (single globe icon button toggling EN/ES, dark/light toggle, plus pause/play on `index.html`). On phone (`<= 700px`), menu button on the left, name centered, controls on the right.
+- Shared 1-row header on every page: all nav links on the left (`Projects`, `CV`, `About me`, `Contact`), `Carmen Ballester` truly centered, and controls on the top right (single `ES`/`EN` toggle button showing the target language like the sun/moon toggle, dark/light toggle, plus pause/play on `index.html`). On phone (`<= 700px`), menu button on the left, name centered, controls on the right.
 - `Contact` points to Linktree for now; a future slice replaces it with a notebook-style `contact.html` hub.
 - Theme and language persist in `localStorage` (`scripts/prefs.js`).
 - Pages stay readable without JavaScript.
@@ -38,7 +38,7 @@ Palette (tokens in `style.css`):
 - `aria-label`: `data-i18n-label="key"`.
 - `alt`: `data-i18n-alt="key"`.
 - Strings set from JS use `translate(key, english)`.
-- Exceptions: the person's name.
+- Exceptions: the person's name and the `ES`/`EN` label on the language toggle button (its `aria-label`/`title` are translated).
 - Identical words in both languages (e.g. UA, UC3M) still need an ES entry if keyed.
 - `--i18n` does not detect unkeyed text or `aria-label`s: review those by hand.
 
