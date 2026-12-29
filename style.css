@@ -253,7 +253,7 @@ ul.doodles {
 
 .row {
     overflow: hidden;
-    padding: 14px 0;
+    padding: 14px 0 20px;
     cursor: grab;
     touch-action: pan-y;
     user-select: none;
@@ -296,12 +296,22 @@ ul.doodles {
     background-image: var(--dark);
 }
 
-/* The name is only for screen readers; the destination appears on hover */
+/* The name is only for screen readers (except CV landmarks, which show a subtle caption underneath on hover) */
 .doodle span,
 .doodle small {
     position: absolute;
     top: 0;
     opacity: 0;
+}
+
+.doodle.to-cv span {
+    top: auto;
+    bottom: -1.15em;
+    font-family: var(--mono);
+    font-size: 0.56em;
+    line-height: 1.1;
+    color: var(--pencil);
+    white-space: nowrap;
 }
 
 .doodle small {
@@ -313,7 +323,9 @@ ul.doodles {
 }
 
 .doodle:hover small,
-.doodle:focus-visible small {
+.doodle:focus-visible small,
+.doodle.to-cv:hover span,
+.doodle.to-cv:focus-visible span {
     opacity: 1;
 }
 
