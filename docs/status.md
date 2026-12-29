@@ -1,6 +1,6 @@
 # Status
 
-- Current: Slice 1 (1-row header, globe language toggle, i18n & Home polish) merged into `html-css`.
+- Current: Slice 1 (1-row header, `es`/`en` target-language toggle, i18n & Home polish) merged into `html-css`.
 - Base branch: `html-css`.
 - Next: Owner visual check of Slice 1, then Slice 2 (`projects.html` structure in `docs/tasks.md`).
 - Frozen check suite: `tests/check.mjs` (`sha256: a0dc41d9b7b3c60ba302a6d211e443d8244164d51e2fa9634ce236191408ec6e`).

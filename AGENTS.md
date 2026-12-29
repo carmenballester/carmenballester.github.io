@@ -16,7 +16,7 @@ Static HTML/CSS/JS on GitHub Pages. Zero build step, no dependencies.
 - `easter-egg.html`: hidden page (`noindex`).
 - `style.css`: the only stylesheet.
 - `scripts/prefs.js`: theme and language, loaded in `<head>`.
-- `scripts/controls.js`: top-right header controls (globe language toggle, theme toggle) and Spanish texts (`TEXTS.es`).
+- `scripts/controls.js`: top-right header controls (`es`/`en` language toggle, theme toggle) and Spanish texts (`TEXTS.es`).
 - `scripts/menu.js`: phone menu.
 - `scripts/doodles.js`: doodle rows and pause (home only).
 - `fonts/`, `imgs/` (`doodles/`, `doodles/dark/`, `strokes/`).
