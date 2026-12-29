@@ -4,6 +4,7 @@
 
 - Minimalist technical notebook with doodle illustrations.
 - Every doodle is a pair: `imgs/doodles/x.svg` and `imgs/doodles/dark/x.svg`.
+- Letter/number annotations inside doodle SVGs use glyph outlines from `Letra de Carmen` (never stick letters).
 - One brush stroke per section (`imgs/strokes/`): projects, cv, about; ink for the rest.
 
 Palette (tokens in `style.css`):
