@@ -33,7 +33,7 @@ const TEXTS = {
         'doodle.soldering-iron': 'Soldador',
         'doodle.gifu': 'Universidad de Gifu',
         'doodle.threads': 'Hilos',
-        'doodle.braid': 'Trenza',
+        'doodle.nylon': 'Hilo de nylon',
         'doodle.guitar': 'Guitarra',
         'doodle.elbow': 'Codo',
         'doodle.tudelft': 'Universidad Técnica de Delft',
