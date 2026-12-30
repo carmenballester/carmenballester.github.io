@@ -27,8 +27,8 @@
 :root[data-theme="dark"] {
     color-scheme: dark;
     --background: #10242E;
-    --highlight: #A3D1E7;
-    --ink: #F3F1F2;
+    --highlight: #F3F1F2;
+    --ink: #D5E0E4;
     --pencil: #8BA3AC;
     --ink-stroke: url('./imgs/strokes/ink-light.svg');
 }
