@@ -450,3 +450,53 @@ ul.doodles {
         animation: none;
     }
 }
+
+/* ----- UNDER CONSTRUCTION ----- */
+
+.wip {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    color: var(--highlight);
+    text-align: center;
+}
+
+.wip-inline {
+    align-items: flex-start;
+    margin-top: 24px;
+    text-align: left;
+}
+
+.hardhat {
+    width: clamp(110px, 18vw, 160px);
+    height: auto;
+    transform: rotate(-4deg);
+}
+
+.wip-inline .hardhat {
+    width: clamp(92px, 14vw, 128px);
+}
+
+.hardhat-fill {
+    fill: #E3AE2B;
+    opacity: 0.4;
+}
+
+:root[data-theme="dark"] .hardhat-fill {
+    opacity: 0.3;
+}
+
+.wip-title {
+    font-family: var(--hand);
+    font-size: clamp(2.1rem, 5.5vw, 3.4rem);
+    font-weight: normal;
+    line-height: 1.2;
+    transform: rotate(-1.2deg);
+    color: var(--highlight);
+}
+
+.wip-inline .wip-title {
+    margin: 0;
+    font-size: clamp(1.8rem, 4.5vw, 2.6rem);
+}
