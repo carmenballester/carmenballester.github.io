@@ -5,17 +5,20 @@
 - Minimalist technical notebook with doodle illustrations.
 - Every doodle is a pair: `imgs/doodles/x.svg` and `imgs/doodles/dark/x.svg`.
 - Letter/number annotations inside doodle SVGs use glyph outlines from `Letra de Carmen` (never stick letters).
-- One brush stroke per section (`imgs/strokes/`): projects, cv, about; ink for the rest.
+- One brush stroke per section (`imgs/strokes/`): projects, cv, about; ink for the rest. projects, cv and about are all `#84BEAC`; `ink-light.svg` is `#A3D1E7`.
+
+Brand colors: `#003B50` navy, `#3384A9` ocean (spare accent, 3.7:1 on light: not for small text), `#84BEAC` sage, `#A3D1E7` sky, `#F3F1F2` off-white.
+Light doodle tints are `#A3D1E7` (`fill-opacity="0.45"` on fills).
 
 Palette (tokens in `style.css`):
 
 | token | light | dark |
 |---|---|---|
-| `--background` | `#FCFBF6` | `#10242E` |
-| `--highlight` | `#003B50` | `#E3EDEF` |
-| `--ink` | `#2E3638` | `#C4D2D6` |
+| `--background` | `#F3F1F2` | `#10242E` |
+| `--highlight` | `#003B50` | `#A3D1E7` |
+| `--ink` | `#2E3638` | `#F3F1F2` |
 | `--paper` | `#FFFFFF` | (same) |
-| `--pencil` | `#5F7781` | `#8BA3AC` |
+| `--pencil` | `#5A717B` | `#8BA3AC` |
 
 - `--hand`: `'Letra de Carmen', 'Comic Sans MS', cursive` (woff2 400 and 700). Headings, names, notes, doodle labels.
 - `--mono`: `'Courier New', Courier, monospace`. Body text.

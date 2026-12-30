@@ -13,11 +13,11 @@
 }
 
 :root {
-    --background: #FCFBF6;
+    --background: #F3F1F2;
     --highlight: #003B50;
     --ink: #2E3638;
     --paper: #FFFFFF;
-    --pencil: #5F7781;  /* for what should go unnoticed */
+    --pencil: #5A717B;  /* for what should go unnoticed */
 
     --hand: 'Letra de Carmen', 'Comic Sans MS', cursive;
     --ink-stroke: url('./imgs/strokes/ink.svg');
@@ -27,8 +27,8 @@
 :root[data-theme="dark"] {
     color-scheme: dark;
     --background: #10242E;
-    --highlight: #E3EDEF;
-    --ink: #C4D2D6;
+    --highlight: #A3D1E7;
+    --ink: #F3F1F2;
     --pencil: #8BA3AC;
     --ink-stroke: url('./imgs/strokes/ink-light.svg');
 }
