@@ -228,7 +228,7 @@ main:has(> .stage) {
 
 .doodles {
     --max-size: 240px;
-    --size: clamp(80px, (100svh - 200px) / 3, var(--max-size));  /* window minus header and row padding, in 3 rows */
+    --size: clamp(80px, (100svh - 100px) / 3.81 / var(--scale), var(--max-size));  /* window minus header, in 3 rows of 1.27 drawings */
     --gap: 40px;
     --scale: 1;
     list-style: none;
@@ -244,12 +244,21 @@ ul.doodles {
 }
 
 .row {
-    overflow: hidden;
-    padding: 14px 0 20px;
+    position: relative;
+    overflow-x: hidden;  /* older browsers */
+    overflow-x: clip;    /* cuts only the sides, so hovered drawings and captions stay whole */
+    /* room for a tilted drawing and its caption; grows with the drawings */
+    padding: calc(var(--size) * var(--scale) * 0.08) 0 calc(var(--size) * var(--scale) * 0.19);
     cursor: grab;
     touch-action: pan-y;
     user-select: none;
     -webkit-user-select: none;
+}
+
+/* The row in use paints over its neighbors */
+.row:hover,
+.row:focus-within {
+    z-index: 1;
 }
 
 .row:active {
@@ -326,6 +335,7 @@ ul.doodles {
 
 .doodle:hover,
 .doodle:focus-visible {
+    z-index: 1;
     animation: wiggle 0.5s steps(2, jump-none) infinite alternate;
 }
 
@@ -431,11 +441,6 @@ ul.doodles {
     .doodles {
         --scale: 0.75;
         --max-size: min(210px, 52vw);  /* narrow screens: keep more than one drawing in view */
-        --size: clamp(80px, (100svh - 250px) / 3 / var(--scale), var(--max-size));
-    }
-
-    .row {
-        padding: 24px 0 30px;
     }
 }
 
