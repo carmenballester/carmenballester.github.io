@@ -19,7 +19,7 @@ Palette (tokens in `style.css`):
 
 - `--hand`: `'Letra de Carmen', 'Comic Sans MS', cursive` (woff2 400 and 700). Headings, names, notes, doodle labels.
 - `--mono`: `'Courier New', Courier, monospace`. Body text.
-- Breakpoints: `max-width: 1000px` (note stacks under intro), `max-width: 700px` (phone menu, smaller doodles).
+- Breakpoints: `max-width: 700px` (phone menu, smaller doodles).
 - `prefers-reduced-motion: reduce`: no wiggle, doodle rows start paused.
 
 ## Technical constraints

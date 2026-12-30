@@ -3,7 +3,6 @@
 
 const settings = {
     rows: 3,
-    size: 150,  // maximum row height in px (smaller on phones and short windows, see style.css)
     speed: 40,  // px per second
     gap: 40,    // px between doodles
 };
@@ -101,7 +100,6 @@ function fillRow(row) {
 }
 
 function applySettings() {
-    container.style.setProperty('--max-size', settings.size + 'px');
     container.style.setProperty('--gap', settings.gap + 'px');
     if (rows.length !== settings.rows) {
         // Deal the doodles like cards, so that every row mixes topics
