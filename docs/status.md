@@ -1,0 +1,15 @@
+# Status
+
+- Current: Slice 1 (1-row header, `es`/`en` target-language toggle, i18n & Home polish) + 20/20 custom doodles complete (`mano-ua`, `puente-eps`, `sabatini-uc3m`, `tudelft`, `gifu`, `little-me` 2004, `guitar` 2021, `carmen-lab` 2022, `lab-photo` 2026, `nylon`, `elbow`, `sensor`, `sewing-machine`, `soldering-iron`, `pliers`, `muscle`, `uncertainty`, `actuator` humerus + SMA, `sma-phase`, `holidays` 2020 beach Polaroid) on `html-css`. All Polaroids link to `about.html`.
+- Base branch: `html-css`.
+- Home shows only header + carousel (intro removed; `intro`/`note` ES texts kept in `controls.js` for the final copy). Row size is set only in `style.css`.
+- Next: Owner visual check of Slice 1, then Slice 2 (`projects.html` structure in `docs/tasks.md`).
+- Frozen check suite: `tests/check.mjs` (`sha256: a0dc41d9b7b3c60ba302a6d211e443d8244164d51e2fa9634ce236191408ec6e`).
+- `node tests/check.mjs --i18n` passes (5/5).
+
+## Settled owner decisions
+
+- **Header layout:** 1-row header on all pages: nav links on the left, `Carmen Ballester` centered, controls (EN/ES, theme, pause on index) on the top right. `Contact` keeps Linktree for now (replaced by `contact.html` in Slice 5).
+- **Structure before content:** build layout and structure of Projects, CV and About with clean placeholders first; real copy is added last.
+- **Doodles:** all 20 light/dark SVG pairs are final.
+- **Branch and deploy:** all work stays local on `html-css`, via isolated task worktrees merged back into it. No merge to `main` and no deploy until the owner explicitly asks.

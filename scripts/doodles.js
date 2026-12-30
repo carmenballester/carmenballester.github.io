@@ -3,7 +3,6 @@
 
 const settings = {
     rows: 3,
-    size: 150,  // maximum row height in px (smaller on phones and short windows, see style.css)
     speed: 40,  // px per second
     gap: 40,    // px between doodles
 };
@@ -20,10 +19,16 @@ container.className = 'doodles moving';
 list.replaceWith(container);
 
 const pauseButton = document.getElementById('pause');
-items.forEach((item, i) => item.style.setProperty('--tilt', TILTS[i % TILTS.length] + 'deg'));
+items.forEach((item, i) => {
+    if (!item.style.getPropertyValue('--tilt')) {
+        item.style.setProperty('--tilt', TILTS[i % TILTS.length] + 'deg');
+    }
+});
 
 let rows = [];
-let paused = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+let paused = reducedMotion.matches;
+let pausedByUser = false;
 
 function createRow(rowItems, index) {
     const el = document.createElement('div');
@@ -44,6 +49,7 @@ function createRow(rowItems, index) {
     el.addEventListener('focusin', (e) => {
         if (!e.target.matches(':focus-visible')) return;
         row.focus = true;
+        el.scrollLeft = 0;  // focusing may scroll the row natively, on top of the transform
         // Bring the focused doodle into view
         const item = e.target.closest('li');
         row.x = item.offsetLeft - (el.clientWidth - item.offsetWidth) / 2;
@@ -94,7 +100,6 @@ function fillRow(row) {
 }
 
 function applySettings() {
-    container.style.setProperty('--max-size', settings.size + 'px');
     container.style.setProperty('--gap', settings.gap + 'px');
     if (rows.length !== settings.rows) {
         // Deal the doodles like cards, so that every row mixes topics
@@ -127,6 +132,14 @@ function updatePauseButton() {
 }
 pauseButton.addEventListener('click', () => {
     paused = !paused;
+    pausedByUser = paused;
+    updatePauseButton();
+});
+
+// Follows the system setting while the page is open; a manual pause stays
+reducedMotion.addEventListener('change', () => {
+    paused = reducedMotion.matches || pausedByUser;
+    if (reducedMotion.matches) rows.forEach((row) => { row.velocity = 0; });
     updatePauseButton();
 });
 
