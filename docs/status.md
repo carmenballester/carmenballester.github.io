@@ -2,6 +2,7 @@
 
 - Current: Slice 1 (1-row header, `es`/`en` target-language toggle, i18n & Home polish) + 20/20 custom doodles complete (`mano-ua`, `puente-eps`, `sabatini-uc3m`, `tudelft`, `gifu`, `little-me` 2004, `guitar` 2021, `carmen-lab` 2022, `lab-photo` 2026, `nylon`, `elbow`, `sensor`, `sewing-machine`, `soldering-iron`, `pliers`, `muscle`, `uncertainty`, `actuator` humerus + SMA, `sma-phase`, `holidays` 2020 beach Polaroid) on `html-css`. All Polaroids link to `about.html`.
 - Base branch: `html-css`.
+- Favicon: `favicon.svg` (handwritten `CB`, light/dark), linked from all 5 pages.
 - Home shows only header + carousel (intro removed; `intro`/`note` ES texts kept in `controls.js` for the final copy). Row size is set only in `style.css`.
 - Next: Owner visual check of Slice 1, then Slice 2 (`projects.html` structure in `docs/tasks.md`).
 - Frozen check suite: `tests/check.mjs` (`sha256: a0dc41d9b7b3c60ba302a6d211e443d8244164d51e2fa9634ce236191408ec6e`).
