@@ -675,6 +675,12 @@ ul.doodles {
     margin-top: 0;
 }
 
+.story-text .wip-inline {
+    align-items: center;
+    margin-top: 0;
+    text-align: center;
+}
+
 .about section:last-child {
     margin-top: 48px;
 }
@@ -859,6 +865,10 @@ ul.doodles {
         flex-basis: auto;
         width: 100%;
         max-width: 420px;
+    }
+
+    .story-text:empty {
+        display: none;
     }
 
     /* From one screen edge to the other */
