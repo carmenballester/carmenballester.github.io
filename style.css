@@ -427,6 +427,7 @@ ul.doodles {
     flex-wrap: wrap;
     align-items: center;
     gap: 4px 14px;
+    width: fit-content;  /* keeps "Copied!" under the button */
     margin-top: 8px;
 }
 
@@ -518,7 +519,7 @@ ul.doodles {
     display: block;
     width: fit-content;
     margin-top: 8px;
-    padding: 11px 0;
+    padding: 12px 0;
     font-size: 0.9rem;
 }
 

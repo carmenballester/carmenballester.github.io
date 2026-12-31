@@ -6,7 +6,7 @@ let copiedTimer;
 
 copyButton.addEventListener('click', async () => {
     try {
-        await navigator.clipboard.writeText(address.getAttribute('href').replace('mailto:', ''));
+        await navigator.clipboard.writeText(address.getAttribute('href').replace(/^mailto:/i, '').split('?')[0]);
     } catch {
         getSelection().selectAllChildren(address);  // not allowed: leave it selected, ready to copy by hand
         return;
@@ -17,4 +17,4 @@ copyButton.addEventListener('click', async () => {
 });
 
 // Browsers only offer the clipboard on https and localhost
-copyButton.hidden = !navigator.clipboard;
+copyButton.hidden = !navigator.clipboard?.writeText;
