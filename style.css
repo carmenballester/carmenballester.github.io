@@ -406,14 +406,26 @@ ul.doodles {
     flex-shrink: 0;
 }
 
-/* Neighboring links get different strokes; lists cycle through all six */
+/* Neighboring links get different strokes; lists cycle through all twelve */
 .hub .more { --stroke: url('./imgs/strokes/contact.svg'); }
-.hub li:nth-child(6n + 1) { --stroke: url('./imgs/strokes/cv.svg'); }
-.hub li:nth-child(6n + 2) { --stroke: url('./imgs/strokes/about.svg'); }
-.hub li:nth-child(6n + 3) { --stroke: url('./imgs/strokes/line-5.svg'); }
-.hub li:nth-child(6n + 4) { --stroke: url('./imgs/strokes/line-6.svg'); }
-.hub li:nth-child(6n + 5) { --stroke: url('./imgs/strokes/projects.svg'); }
-.hub li:nth-child(6n + 6) { --stroke: url('./imgs/strokes/contact.svg'); }
+.hub li:nth-child(12n + 1) { --stroke: url('./imgs/strokes/cv.svg'); }
+.hub li:nth-child(12n + 2) { --stroke: url('./imgs/strokes/about.svg'); }
+.hub li:nth-child(12n + 3) { --stroke: url('./imgs/strokes/contact.svg'); }
+.hub li:nth-child(12n + 4) { --stroke: url('./imgs/strokes/line-5.svg'); }
+.hub li:nth-child(12n + 5) { --stroke: url('./imgs/strokes/line-6.svg'); }
+.hub li:nth-child(12n + 6) { --stroke: url('./imgs/strokes/line-7.svg'); }
+.hub li:nth-child(12n + 7) { --stroke: url('./imgs/strokes/line-8.svg'); }
+.hub li:nth-child(12n + 8) { --stroke: url('./imgs/strokes/line-9.svg'); }
+.hub li:nth-child(12n + 9) { --stroke: url('./imgs/strokes/line-10.svg'); }
+.hub li:nth-child(12n + 10) { --stroke: url('./imgs/strokes/line-11.svg'); }
+.hub li:nth-child(12n + 11) { --stroke: url('./imgs/strokes/line-12.svg'); }
+.hub li:nth-child(12n + 12) { --stroke: url('./imgs/strokes/projects.svg'); }
+
+/* Profiles start further along the cycle, so they do not repeat the cards above */
+.hub .profiles li:nth-child(4n + 1) { --stroke: url('./imgs/strokes/line-7.svg'); }
+.hub .profiles li:nth-child(4n + 2) { --stroke: url('./imgs/strokes/line-8.svg'); }
+.hub .profiles li:nth-child(4n + 3) { --stroke: url('./imgs/strokes/line-9.svg'); }
+.hub .profiles li:nth-child(4n + 4) { --stroke: url('./imgs/strokes/line-10.svg'); }
 
 /* The brush stroke goes under each line of the text */
 .stroke {
