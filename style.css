@@ -553,6 +553,11 @@ ul.doodles {
     font-size: 0.9rem;
 }
 
+/* No conference: the link stands alone under the email, with room for "Copied!" */
+.hub > .more {
+    margin-top: 16px;
+}
+
 /* Lines of a notebook */
 .profiles li {
     border-bottom: 1px dashed var(--pencil);

@@ -8,6 +8,7 @@
 - Favicon: `favicon.svg` (handwritten `CB`, light/dark), linked from all pages.
 - Home shows only header + carousel (intro removed; `intro`/`note` ES texts kept in `controls.js` for the final copy). Row size is set only in `style.css`.
 - Slice 5 structure (branch `slice-5-contact`): `contact.html` hub (email + copy button in `scripts/contact.js`, conference spotlight, profiles), nav `Contact` -> `./contact.html` on all pages. Email, spotlight and profile URLs are `example.com` placeholders: replace them before printing a QR. Pending: S5.3 visual check (layout not checked in a browser).
+- Conference CLI: `node tools/conference.mjs` updates the spotlight block of `contact.html` (guide in Spanish: `tools/README.md`). It holds placeholders now. `--publish` merges the whole current branch into `main` and pushes: the first run from `html-css` puts the full redesign online.
 - Next: Owner visual check of Slice 1, then Slice 2 (`projects.html` structure in `docs/tasks.md`).
 - Frozen check suite: `tests/check.mjs` (`sha256: a0dc41d9b7b3c60ba302a6d211e443d8244164d51e2fa9634ce236191408ec6e`).
 - `node tests/check.mjs --i18n` passes (5/5).

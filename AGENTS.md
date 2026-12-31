@@ -20,6 +20,7 @@ Static HTML/CSS/JS on GitHub Pages. Zero build step, no dependencies.
 - `scripts/menu.js`: phone menu.
 - `scripts/doodles.js`: doodle rows and pause (home only).
 - `scripts/contact.js`: copy-email button (contact only).
+- `tools/conference.mjs`: CLI that updates the conference block of `contact.html` (guide: `tools/README.md`).
 - `fonts/`, `imgs/` (`doodles/`, `doodles/dark/`, `strokes/`).
 - `docs/`, `tests/`.
 
@@ -27,6 +28,7 @@ Static HTML/CSS/JS on GitHub Pages. Zero build step, no dependencies.
 
 - Checks: `node tests/check.mjs`
 - Checks + i18n: `node tests/check.mjs --i18n`
+- Conference links: `node tools/conference.mjs --help` (`--publish` pushes to `main`: owner only)
 - Preview: `python3 -m http.server <port>`, then open `http://localhost:<port>/`.
 
 ## Rules
