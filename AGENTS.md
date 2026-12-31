@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Personal site of Carmen Ballester (`carmenballester.github.io`): a minimalist technical notebook with hand-drawn doodles.
+Personal site of Carmen Ballester (`carmenballester.me`): a minimalist technical notebook with hand-drawn doodles.
 Static HTML/CSS/JS on GitHub Pages. Zero build step, no dependencies.
 
 ## Start here
