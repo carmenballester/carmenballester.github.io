@@ -624,12 +624,13 @@ ul.doodles {
         font-size: clamp(1.05rem, 5.6vw, 1.9rem);
     }
 
+    /* Spacing grows with the screen; at 320px it still fits beside the name */
     .controls {
-        gap: 0;
+        gap: clamp(2px, calc(8vw - 24px), 10px);
     }
 
     .controls button {
-        padding: 8px 3px;
+        padding: 8px clamp(3px, calc(3vw - 6px), 8px);
     }
 
     .band {
