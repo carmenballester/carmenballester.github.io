@@ -30,7 +30,7 @@ const TEXTS = {
         'spot.poster.title': 'Último artículo y diapositivas del póster',
         'spot.poster.meta': 'Póster / Artículo',
         'spot.more': 'Ver todas las demos y vídeos en Proyectos',
-        'links.heading': 'Encuéntrame',
+        'links.heading': 'Por aquí también',
         'link.scholar': 'Google Scholar',
         'link.orcid': 'ORCID',
         'link.github': 'GitHub',
