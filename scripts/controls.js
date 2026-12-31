@@ -30,7 +30,7 @@ const TEXTS = {
         'about.clothesline': 'Fotos colgadas en un tendedero',
         'about.photo.2026': 'Polaroid de 2026: Carmen en el laboratorio con una herramienta eléctrica',
         'about.photo.2004': 'Polaroid de 2004: Carmen de pequeña, sonriendo, con un birrete dibujado encima',
-        'about.photo.2020': 'Polaroid de 2020: Carmen riéndose en vacaciones, con un sol y una ola',
+        'about.photo.2020': 'Polaroid de 2020: Carmen riéndose en vacaciones, con una ola',
         'about.photo.2021': 'Polaroid de 2021: Carmen tocando la guitarra, con un dibujo de sus armónicos',
         'about.photo.2022': 'Polaroid de 2022: Carmen en el laboratorio, con una celda cristalina de Nitinol',
         'contact.hello': '¡Hola caracola!',
