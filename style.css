@@ -13,6 +13,7 @@
 }
 
 :root {
+    color-scheme: light dark;
     --background: #F3F1F2;
     --highlight: #003B50;
     --ink: #2E3638;
@@ -25,6 +26,11 @@
     --mono: 'Courier New', Courier, monospace;
 }
 
+:root[data-theme="light"] {
+    color-scheme: light;
+    color-scheme: only light;
+}
+
 :root[data-theme="dark"] {
     color-scheme: dark;
     --background: #10242E;
@@ -33,6 +39,18 @@
     --pencil: #8BA3AC;
     --tint: rgba(51, 132, 169, 0.35);  /* #3384A9 */
     --ink-stroke: url('./imgs/strokes/ink-light.svg');
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+        color-scheme: dark;
+        --background: #10242E;
+        --highlight: #F3F1F2;
+        --ink: #D5E0E4;
+        --pencil: #8BA3AC;
+        --tint: rgba(51, 132, 169, 0.35);  /* #3384A9 */
+        --ink-stroke: url('./imgs/strokes/ink-light.svg');
+    }
 }
 
 * {
@@ -297,6 +315,12 @@ ul.doodles {
 
 :root[data-theme="dark"] .doodle {
     background-image: var(--dark);
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .doodle {
+        background-image: var(--dark);
+    }
 }
 
 /* The name is only for screen readers (except CV and Projects, which show a subtle caption underneath on hover) */
@@ -614,6 +638,15 @@ ul.doodles {
     display: none;
 }
 
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .about .for-light {
+        display: none;
+    }
+    :root:not([data-theme="light"]) .about .for-dark {
+        display: block;
+    }
+}
+
 /* The photo always comes first in the HTML; wide screens mirror every other row.
    --drop: height of the string where the peg holds it
    --pin: where the peg holds the photo, from the photo's left edge */
@@ -804,6 +837,12 @@ ul.doodles {
 
 :root[data-theme="dark"] .peg-shade {
     fill-opacity: 1;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .peg-shade {
+        fill-opacity: 1;
+    }
 }
 
 /* The bit of string that enters the notch follows the string (--slope), not the peg */
@@ -1004,6 +1043,12 @@ ul.doodles {
 
 :root[data-theme="dark"] .hardhat-fill {
     opacity: 0.3;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .hardhat-fill {
+        opacity: 0.3;
+    }
 }
 
 .wip-title {
