@@ -383,7 +383,8 @@ ul.doodles {
     line-height: 1.2;
 }
 
-.hub h2 {
+.hub h2,
+.about h2 {
     margin: 28px 0 10px;
     font-family: var(--hand);
     font-size: 1.6rem;
@@ -583,6 +584,305 @@ ul.doodles {
     }
 }
 
+/* Read by screen readers, not shown */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+/* ----- ABOUT ----- */
+
+.about {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 24px 24px 64px;
+}
+
+.about img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* Each photo has a light and a dark drawing; the theme button picks one */
+:root:not([data-theme="dark"]) .about .for-dark,
+:root[data-theme="dark"] .about .for-light {
+    display: none;
+}
+
+/* The photo always comes first in the HTML; wide screens mirror every other row.
+   --drop: height of the string where the peg holds it
+   --pin: where the peg holds the photo, from the photo's left edge */
+.story {
+    --photo: clamp(260px, 34vw, 310px);
+    --drop: 44px;
+    --pin: 56%;  /* right of the lightning bolt */
+    --tilt: -5deg;
+    --lean: -8deg;
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: clamp(24px, 6vw, 72px);
+    margin-top: 24px;
+    padding-top: var(--drop);
+}
+
+.story-mirrored {
+    --pin: 15%;  /* the corner that the graduation cap leaves free */
+    --tilt: 6deg;
+    --lean: 6deg;
+    --flip: -1;
+    flex-direction: row-reverse;
+}
+
+.about h1 + .story {
+    margin-top: 0;
+}
+
+.story + .story {
+    margin-top: 40px;
+}
+
+/* The margins put the peg at the lowest point of the string: 24% and 66% of the row */
+.polaroid {
+    flex-shrink: 0;
+    width: var(--photo);
+    margin-left: calc(24% - var(--photo) * 0.56);
+}
+
+.story-mirrored .polaroid {
+    margin: 0 calc(34% - var(--photo) * 0.85) 0 0;
+}
+
+.story-text {
+    flex: 0 1 420px;
+    min-width: 0;
+    padding-top: 16px;  /* clear of the string */
+    text-align: center;
+}
+
+.story-text .hardhat {
+    display: block;
+    margin: 0 auto;
+    color: var(--highlight);
+}
+
+.story-text h2 {
+    margin-top: 0;
+}
+
+.story-text .wip-inline {
+    align-items: center;
+    margin-top: 0;
+    text-align: center;
+}
+
+.about section:last-child {
+    margin-top: 48px;
+}
+
+/* Scrolls sideways when the line does not fit; the padding keeps the pegs and the tilted corners whole */
+.clothesline {
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x proximity;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    scrollbar-color: var(--pencil) transparent;
+    padding: 30px 12px 24px;
+}
+
+.clothesline:focus-visible {
+    outline-offset: -3px;  /* outside it would be cut by the screen edges */
+}
+
+.line {
+    --photo: clamp(190px, 28vw, 260px);
+    position: relative;
+}
+
+.string,
+.peg {
+    color: var(--highlight);
+}
+
+.string-narrow {
+    display: none;
+}
+
+.string {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 60px;
+}
+
+.line ul {
+    position: relative;  /* over the string */
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    list-style: none;
+}
+
+/* --drop: height of the string at the middle of each photo */
+.line li {
+    --drop: 32px;
+    --tilt: 4.5deg;  /* follows the string down, so that the corner stays clear of it */
+    --lean: -5deg;
+    --slope: 7deg;
+    padding-top: var(--drop);
+    scroll-snap-align: center;
+}
+
+.line li:nth-child(2) {
+    --drop: 52px;
+    --tilt: 2.5deg;
+    --lean: 7deg;
+    --flip: -1;
+    --slope: 0deg;
+}
+
+.line li:nth-child(3) {
+    --tilt: -3deg;
+    --lean: -4deg;
+    --slope: -7deg;
+}
+
+/* Hangs from the point where the peg holds the string; flow-root keeps the image's negative margin inside */
+.hanging {
+    display: flow-root;
+    position: relative;
+    width: var(--photo);
+    margin: 0 auto;
+    transform: rotate(var(--tilt));
+    transform-origin: var(--pin, 50%) 0;
+}
+
+/* In the drawings the card starts at 19.5 of 85 units: pull it up to just under the string */
+.hanging img {
+    position: relative;
+    z-index: 1;  /* between the two legs of the peg */
+    margin-top: calc(var(--photo) * -0.229 + 14px);
+}
+
+/* The cap stands out above the card: hang it a bit lower, so that it does not touch the string */
+.story-mirrored .hanging img {
+    margin-top: calc(var(--photo) * -0.243 + 20px);
+}
+
+/* --lean: tilt of the peg on the page, whatever the tilt of its photo; --flip: -1 mirrors it */
+.peg {
+    position: absolute;
+    top: -52px;
+    left: calc(var(--pin, 50%) - 17px);
+    overflow: visible;
+    transform: rotate(calc(var(--lean) - var(--tilt))) scaleX(var(--flip, 1));
+    transform-origin: 17px 52px;
+}
+
+.peg-back {
+    z-index: 0;
+}
+
+.peg-front {
+    z-index: 2;
+}
+
+.peg-wood {
+    fill: var(--background);
+}
+
+.peg-shade {
+    fill: var(--tint);
+    fill-opacity: 0.45;
+}
+
+:root[data-theme="dark"] .peg-shade {
+    fill-opacity: 1;
+}
+
+/* The bit of string that enters the notch follows the string (--slope), not the peg */
+.peg-string {
+    transform: rotate(calc((var(--slope, 0deg) - var(--lean)) * var(--flip, 1)));
+    transform-origin: 17px 52px;
+}
+
+.polaroid:hover .hanging,
+.line li:hover .hanging {
+    animation: sway 1.6s ease-in-out infinite;
+}
+
+@keyframes sway {
+    0%, 100% { transform: rotate(var(--tilt)); }
+    25% { transform: rotate(calc(var(--tilt) + 2.5deg)); }
+    75% { transform: rotate(calc(var(--tilt) - 2.5deg)); }
+}
+
+@media (max-width: 700px) {
+    .story,
+    .story-mirrored {
+        --photo: min(280px, 82vw);
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    /* From one screen edge to the other */
+    .story .string {
+        left: -24px;
+        width: calc(100% + 48px);
+    }
+
+    .string-wide {
+        display: none;
+    }
+
+    .string-narrow {
+        display: inline;
+    }
+
+    .story + .story {
+        margin-top: 48px;
+    }
+
+    /* Tilting around the peg moves the photo sideways: --shift centers it again */
+    .polaroid,
+    .story-mirrored .polaroid {
+        position: relative;
+        left: var(--shift, -14px);
+        margin: 0;
+    }
+
+    .story-mirrored {
+        --shift: 12px;
+    }
+
+    .story-text {
+        flex-basis: auto;
+        width: 100%;
+        max-width: 420px;
+    }
+
+    .story-text:empty {
+        display: none;
+    }
+
+    /* From one screen edge to the other */
+    .clothesline {
+        margin: 0 -24px;
+        padding-inline: 0;
+    }
+
+    .line {
+        --photo: 226px;
+        width: 730px;
+    }
+}
+
 /* Narrow windows that still show every link: tighten the header so that they fit on one line */
 @media (min-width: 701px) and (max-width: 800px) {
     .band {
@@ -663,7 +963,9 @@ ul.doodles {
 
 @media (prefers-reduced-motion: reduce) {
     .doodle:hover,
-    .doodle:focus-visible {
+    .doodle:focus-visible,
+    .polaroid:hover .hanging,
+    .line li:hover .hanging {
         animation: none;
     }
 }
