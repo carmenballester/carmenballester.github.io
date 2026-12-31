@@ -18,6 +18,7 @@
     --ink: #2E3638;
     --paper: #FFFFFF;
     --pencil: #5A717B;  /* for what should go unnoticed */
+    --tint: #A3D1E7;
 
     --hand: 'Letra de Carmen', 'Comic Sans MS', cursive;
     --ink-stroke: url('./imgs/strokes/ink.svg');
@@ -30,6 +31,7 @@
     --highlight: #F3F1F2;
     --ink: #D5E0E4;
     --pencil: #8BA3AC;
+    --tint: rgba(51, 132, 169, 0.35);  /* #3384A9 */
     --ink-stroke: url('./imgs/strokes/ink-light.svg');
 }
 
@@ -80,6 +82,7 @@ mark {
 .to-cv small { --stroke: url('./imgs/strokes/cv.svg') !important; }
 .to-about,
 .to-about small { --stroke: url('./imgs/strokes/about.svg') !important; }
+.to-contact { --stroke: url('./imgs/strokes/contact.svg') !important; }
 
 .menu a:hover,
 .menu a[aria-current],
@@ -364,6 +367,175 @@ ul.doodles {
     border-bottom-width: 44px;
     box-shadow: 0 0 0 2px var(--highlight);
     transform: rotate(-2deg);
+}
+
+/* ----- CONTACT ----- */
+
+.hub {
+    --stroke: url('./imgs/strokes/contact.svg');
+    max-width: 580px;
+    margin: 0 auto;
+    padding: 24px 20px 64px;
+}
+
+.hub h1 {
+    font-size: 2.6rem;
+    line-height: 1.2;
+}
+
+.hub h2 {
+    margin: 28px 0 10px;
+    font-family: var(--hand);
+    font-size: 1.6rem;
+    font-weight: bold;
+    line-height: 1.2;
+    color: var(--highlight);
+}
+
+.hub ul {
+    list-style: none;
+}
+
+.hub a {
+    overflow-wrap: anywhere;
+    text-decoration: none;
+    color: var(--highlight);
+}
+
+.icon {
+    flex-shrink: 0;
+}
+
+/* The brush stroke goes under each line of the text */
+.stroke {
+    padding-bottom: 0.25em;
+    background: bottom / 100% 0 no-repeat;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+}
+
+.hub a:hover .stroke,
+.hub a:active .stroke,
+.hub a:focus-visible .stroke {
+    background-image: var(--stroke);
+    background-size: 100% 0.45em;
+}
+
+.email {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 14px;
+    margin-top: 8px;
+}
+
+.address {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    min-height: 44px;
+}
+
+.copy,
+.card {
+    border: 1.5px solid var(--highlight);
+    border-radius: 3px 10px 4px 12px / 10px 3px 12px 4px;
+}
+
+.copy {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 6px 12px;
+    background: none;
+    font: inherit;
+    font-size: 0.9rem;
+    color: var(--highlight);
+    cursor: pointer;
+}
+
+.copy:hover,
+.copy:active {
+    background-color: var(--tint);
+}
+
+/* Out of the flow, so that nothing moves when it appears */
+.copied {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    font-family: var(--hand);
+    font-size: 1.2rem;
+    line-height: 1.2;
+    color: var(--highlight);
+}
+
+.cards {
+    display: grid;
+    gap: 14px;
+}
+
+.card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 4px 12px;
+    padding: 12px 14px;
+}
+
+.cards li:nth-child(even) .card {
+    border-radius: 11px 4px 9px 3px / 4px 12px 3px 10px;
+}
+
+.tag {
+    justify-self: start;
+    padding: 1px 8px;
+    border-radius: 2px 6px 3px 7px / 6px 2px 7px 3px;
+    background-color: var(--tint);
+    font-size: 0.8rem;
+}
+
+.card .arrow {
+    grid-row: 1;
+    grid-column: 2;
+}
+
+.card-title,
+.card-meta {
+    grid-column: 1 / -1;
+}
+
+.card-title {
+    font-weight: bold;
+}
+
+.card-meta {
+    font-size: 0.85rem;
+    color: var(--pencil);
+}
+
+.more {
+    display: block;
+    width: fit-content;
+    margin-top: 8px;
+    padding: 11px 0;
+    font-size: 0.9rem;
+}
+
+/* Lines of a notebook */
+.profiles li {
+    border-bottom: 1px dashed var(--pencil);
+}
+
+.profile {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-height: 52px;
+}
+
+.profile .arrow {
+    margin-left: auto;
 }
 
 /* Narrow windows that still show every link: tighten the header so that they fit on one line */

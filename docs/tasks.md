@@ -32,8 +32,8 @@ Every task also requires `node tests/check.mjs` to exit 0.
 
 ## Slice 5: Contact (structure first, replaces Linktree)
 
-- [ ] S5.1 Create `contact.html` (notebook-style links/contact hub: email, socials, featured videos/links with clean placeholders) and point the nav `Contact` link to `contact.html` across all pages.
-- [ ] S5.2 All visible strings are translated EN/ES. Check: `node tests/check.mjs --i18n` exits 0.
+- [x] S5.1 Create `contact.html` (notebook-style links/contact hub: email, socials, featured videos/links with clean placeholders) and point the nav `Contact` link to `contact.html` across all pages.
+- [x] S5.2 All visible strings are translated EN/ES. Check: `node tests/check.mjs --i18n` exits 0.
 - [ ] S5.3 Accept: readable at 1280, 900 and 375 px in light and dark, no horizontal scroll.
 
 ## Slice 6: Real content & final doodles (owner-supplied)

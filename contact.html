@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title data-i18n="title.contact">Contact | Carmen Ballester</title>
+    <meta name="description" content="Contact, profiles and conference links of Carmen Ballester.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Contact | Carmen Ballester">
+    <meta property="og:description" content="Contact, profiles and conference links of Carmen Ballester.">
+    <meta property="og:url" content="https://carmenballester.me/contact.html">
+    <script src="./scripts/prefs.js"></script>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./style.css">
+    <script src="./scripts/menu.js" defer></script>
+    <script src="./scripts/controls.js" defer></script>
+    <script src="./scripts/contact.js" defer></script>
+</head>
+<body>
+
+<header class="band">
+    <nav class="menu" aria-label="Main" data-i18n-label="nav.label">
+        <button class="toggle" type="button" aria-label="Menu" data-i18n-label="menu" aria-expanded="false" aria-controls="menu" hidden>
+            <svg viewBox="0 0 40 32" width="40" height="32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true">
+                <path d="M4 6.5C13 4.8 24 7.4 36 5.6"/>
+                <path d="M5 16.4C15 17.6 25 14.8 35 16"/>
+                <path d="M4 26.2C12 24.9 26 27.6 36 25.4"/>
+            </svg>
+        </button>
+        <ul id="menu">
+            <li class="home"><a data-i18n="nav.home" href="./index.html">Home</a></li>
+            <li><a data-i18n="nav.projects" class="to-projects" href="./projects.html">Projects</a></li>
+            <li><a data-i18n="nav.cv" class="to-cv" href="./cv.html">CV</a></li>
+            <li><a data-i18n="nav.about" class="to-about" href="./about.html">About me</a></li>
+            <li><a data-i18n="nav.contact" class="to-contact" href="./contact.html" aria-current="page">Contact</a></li>
+        </ul>
+    </nav>
+
+    <a class="name" href="./index.html">Carmen Ballester</a>
+
+    <div class="controls">
+        <button id="language" type="button" aria-label="Switch to Spanish" title="Switch to Spanish" data-i18n-label="language" hidden>
+            <span class="lang-es" aria-hidden="true">es</span><span class="lang-en" aria-hidden="true">en</span>
+        </button>
+        <button id="theme" type="button" aria-label="Switch between light and dark mode" data-i18n-label="theme" hidden>
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path class="icon-moon" d="M14.6 3.8C10 4.3 6.6 7.8 6.7 12.3C6.8 17 10.6 20.4 15 20.2C17.2 20.1 19 19.2 20.2 17.7C15.8 17.9 12.4 15.4 11.8 11.4C11.4 8.4 12.5 5.6 14.6 3.8Z"/>
+                <path class="icon-sun" d="M12.1 7.8C14.6 7.8 16.3 9.7 16.2 12.1C16.1 14.5 14.4 16.3 11.9 16.2C9.5 16.1 7.8 14.4 7.8 12C7.9 9.6 9.7 7.8 12.1 7.8ZM12 2.4L12.1 4.6M12 19.4L11.9 21.7M2.4 12.1L4.6 12M19.4 12L21.6 11.9M5.2 5.3L6.8 6.8M17.3 17.2L18.8 18.7M18.8 5.2L17.2 6.8M6.7 17.3L5.3 18.8"/>
+            </svg>
+        </button>
+    </div>
+</header>
+
+<main class="hub">
+    <h1 data-i18n="nav.contact">Contact</h1>
+    <p data-i18n="contact.tagline">Robotics &amp; soft actuators: quick links and conference demos.</p>
+
+    <!-- EMAIL (placeholder): change it twice, in the mailto: and in the visible text. "Copy" reads the mailto:. -->
+    <div class="email">
+        <a class="address" href="mailto:carmen@example.com">
+            <svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2.9 5.8C9 5.3 15 5.6 21 5.4C21.4 9.8 21.2 14.2 21.1 18.4C15 18.8 9 18.5 3.1 18.7C2.6 14.4 2.7 10 2.9 5.8Z"/>
+                <path d="M3.2 6.2C6 8.9 9 11.4 12.1 13.6C15.1 11.3 18.1 8.7 20.8 5.8"/>
+            </svg>
+            <span class="stroke">carmen@example.com</span>
+        </a>
+        <button class="copy" type="button" aria-label="Copy email address" data-i18n-label="contact.copy.label" hidden><span data-i18n="contact.copy">Copy</span></button>
+        <span class="copied" aria-live="polite"></span>
+    </div>
+
+    <section aria-labelledby="now">
+        <h2 id="now" data-i18n="spot.heading">Now / At the conference</h2>
+
+        <!-- ==========================================================
+             BEFORE A CONFERENCE (10 seconds)
+             1. Change the href="..." of the card below: that is all a new
+                video or paper needs. The QR points to this page, so the
+                printed poster never changes.
+                Video: href="https://youtu.be/VIDEO_ID"
+                Paper: href="https://doi.org/DOI"
+             2. Only if the text changes too: edit the English here AND the
+                Spanish in scripts/controls.js (same data-i18n key, for
+                example 'spot.1.title').
+             3. Publish and open contact.html on a phone to test the link.
+             ========================================================== -->
+        <ul class="cards">
+            <li>
+                <a class="card" href="https://example.com/conference-video">
+                    <span class="tag" data-i18n="spot.video">Video</span>
+                    <span class="card-title"><span class="stroke" data-i18n="spot.1.title">Conference demo — Self-sensing SMA actuator</span></span>
+                    <span class="card-meta" data-i18n="spot.1.meta">YouTube · 2 min demo (placeholder)</span>
+                    <span class="arrow" aria-hidden="true">↗</span>
+                </a>
+            </li>
+            <li>
+                <a class="card" href="https://example.com/conference-poster">
+                    <span class="tag" data-i18n="spot.poster">Poster</span>
+                    <span class="card-title"><span class="stroke" data-i18n="spot.2.title">Latest paper &amp; poster slides</span></span>
+                    <span class="card-meta" data-i18n="spot.2.meta">PDF / DOI (placeholder)</span>
+                    <span class="arrow" aria-hidden="true">↗</span>
+                </a>
+            </li>
+        </ul>
+
+        <a class="more" href="./projects.html"><span class="stroke" data-i18n="spot.more">See all demos &amp; videos in Projects</span> <span aria-hidden="true">→</span></a>
+    </section>
+
+    <section aria-labelledby="find-me">
+        <h2 id="find-me" data-i18n="links.heading">Find me</h2>
+
+        <!-- PROFILES: every https://example.com/... is a placeholder, replace it with the real profile URL. -->
+        <ul class="profiles">
+            <li>
+                <a class="profile" href="https://example.com/google-scholar">
+                    <svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M2.4 9.6C5.6 7.9 8.8 6.4 12.1 4.8C15.2 6.2 18.5 7.8 21.7 9.4C18.6 11.1 15.3 12.7 12 14.3C8.8 12.8 5.5 11.3 2.4 9.6Z"/>
+                        <path d="M6.4 11.8C6.3 13.4 6.4 15 6.5 16.5C9.8 19.2 14.3 19.1 17.6 16.3C17.7 14.8 17.6 13.3 17.5 11.7"/>
+                        <path d="M21.5 9.6C21.4 11.9 21.6 14.1 21.4 16.4"/>
+                    </svg>
+                    <span class="stroke" data-i18n="link.scholar">Google Scholar</span>
+                    <span class="arrow" aria-hidden="true">↗</span>
+                </a>
+            </li>
+            <li>
+                <a class="profile" href="https://example.com/orcid">
+                    <svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M3.2 5.4C9 4.9 15 5.2 20.7 5C21.2 9.6 21 14.3 20.8 18.8C15 19.2 9 19 3.4 19.1C2.9 14.6 3 10 3.2 5.4Z"/>
+                        <path d="M8.6 8.4C10 8.3 10.8 9.2 10.7 10.4C10.6 11.6 9.7 12.3 8.6 12.2C7.5 12.1 6.8 11.3 6.9 10.2C7 9.1 7.6 8.5 8.6 8.4Z"/>
+                        <path d="M5.8 16.1C6.8 13.9 10.5 13.8 11.7 16"/>
+                        <path d="M14.2 10.1C15.5 9.9 16.7 10.1 17.9 10"/>
+                        <path d="M14.3 13.8C15.4 13.9 16.6 13.6 17.8 13.8"/>
+                    </svg>
+                    <span class="stroke" data-i18n="link.orcid">ORCID</span>
+                    <span class="arrow" aria-hidden="true">↗</span>
+                </a>
+            </li>
+            <li>
+                <a class="profile" href="https://example.com/github">
+                    <svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M6.6 8C6.5 10.8 6.7 13.4 6.6 16"/>
+                        <path d="M17.3 8.2C17.5 12.2 12 11.4 6.8 13.9"/>
+                        <path d="M6.7 3.6C8 3.6 8.9 4.6 8.8 5.8C8.7 7.1 7.8 7.9 6.6 7.9C5.3 7.8 4.5 6.9 4.5 5.7C4.6 4.4 5.4 3.6 6.7 3.6Z"/>
+                        <path d="M17.4 3.8C18.6 3.8 19.5 4.7 19.5 5.9C19.4 7.2 18.5 8.1 17.3 8C16 8 15.2 7.1 15.2 5.9C15.3 4.6 16.2 3.8 17.4 3.8Z"/>
+                        <path d="M6.7 16.1C7.9 16.1 8.8 17 8.8 18.2C8.7 19.5 7.8 20.3 6.6 20.3C5.3 20.2 4.5 19.3 4.5 18.1C4.6 16.9 5.4 16.1 6.7 16.1Z"/>
+                    </svg>
+                    <span class="stroke" data-i18n="link.github">GitHub</span>
+                    <span class="arrow" aria-hidden="true">↗</span>
+                </a>
+            </li>
+            <li>
+                <a class="profile" href="https://example.com/linkedin">
+                    <svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M8.4 5C10 4.9 11.1 6.1 11 7.7C10.9 9.3 9.8 10.4 8.3 10.3C6.8 10.2 5.8 9.1 5.9 7.5C6 6 7 5 8.4 5Z"/>
+                        <path d="M2.7 18.9C2.8 15.2 5 13.1 8.4 13.2C11.8 13.2 13.9 15.3 14 18.8"/>
+                        <path d="M15.2 5.4C16.9 5.3 18 6.4 17.9 7.9C17.8 9.4 16.8 10.4 15.3 10.3"/>
+                        <path d="M16.8 13.4C19.6 13.8 21.3 15.7 21.4 18.7"/>
+                    </svg>
+                    <span class="stroke" data-i18n="link.linkedin">LinkedIn</span>
+                    <span class="arrow" aria-hidden="true">↗</span>
+                </a>
+            </li>
+            <li>
+                <a class="profile" href="https://example.com/youtube">
+                    <svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M3.6 6.4C9.1 5.3 15 5.4 20.5 6.2C21.6 10 21.5 14.2 20.6 17.8C15 18.8 9 18.7 3.5 17.9C2.4 14.1 2.5 10.1 3.6 6.4Z"/>
+                        <path d="M10 9C11.8 9.9 13.6 11 15.3 12.1C13.6 13.2 11.8 14.2 10.1 15.2C9.9 13.1 9.9 11.1 10 9Z"/>
+                    </svg>
+                    <span class="stroke" data-i18n="link.youtube">YouTube</span>
+                    <span class="arrow" aria-hidden="true">↗</span>
+                </a>
+            </li>
+        </ul>
+    </section>
+</main>
+
+</body>
+</html>
