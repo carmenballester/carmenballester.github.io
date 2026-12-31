@@ -53,11 +53,25 @@
 <main class="about">
     <h1 data-i18n="about.hello">Hi, I'm Carmen</h1>
 
+    <!-- STORY: each photo hangs from its own string; the lowest point of the string is where the peg goes,
+         so wide and narrow screens use a different curve -->
     <!-- STORY: placeholder texts; each one also has its Spanish version in scripts/controls.js -->
     <section class="story" aria-labelledby="story-now">
+        <svg class="string" viewBox="0 0 900 60" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path class="string-wide" vector-effect="non-scaling-stroke" d="M3 8.5C52 24.5 124 43.6 216 44C402 44.6 668 31.5 897 9"/>
+            <path class="string-narrow" vector-effect="non-scaling-stroke" d="M3 8.5C128 28 322 44.4 490 44C642 43.6 786 27 897 9"/>
+        </svg>
         <div class="polaroid">
-            <img class="for-light" src="./imgs/doodles/lab-photo.svg" width="170" height="200" alt="Polaroid from 2026: Carmen in the lab holding a power tool" data-i18n-alt="about.photo.2026">
-            <img class="for-dark" src="./imgs/doodles/dark/lab-photo.svg" width="170" height="200" alt="Polaroid from 2026: Carmen in the lab holding a power tool" data-i18n-alt="about.photo.2026" loading="lazy">
+            <div class="hanging">
+                <img class="for-light" src="./imgs/about/lab-photo.svg" width="170" height="200" alt="Polaroid from 2026: Carmen in the lab holding a power tool" data-i18n-alt="about.photo.2026">
+                <img class="for-dark" src="./imgs/about/dark/lab-photo.svg" width="170" height="200" alt="Polaroid from 2026: Carmen in the lab holding a power tool" data-i18n-alt="about.photo.2026" loading="lazy">
+                <svg class="peg" viewBox="0 0 24 64" width="24" height="64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path class="peg-wood" d="M7.2 2.6C8.7 2 10.3 2.2 11.7 2.5C13.3 2.1 15.2 2.1 16.9 2.7C17.8 11 18.6 19 18.9 27.5C19 38 18.3 49 17.2 60.8C15.4 61.7 13.7 61.6 12.2 60.9C10.4 61.7 8.6 61.6 6.9 60.7C5.7 49 5 38 5.2 27.4C5.5 19 6.3 11 7.2 2.6Z"/>
+                    <path d="M11.8 3C12.3 13 11.7 22 12.1 31C12.3 41 11.8 51 12.1 60.4"/>
+                    <path d="M4.2 28.6C9 27.3 15 29.3 20 27.9M4.3 32.2C9.2 31 15 32.9 19.9 31.5"/>
+                    <path d="M8.6 9.5C8.4 13 8.1 16.5 8 20M15.7 39C15.7 43.5 15.5 48 15.2 52.5" stroke-width="0.8"/>
+                </svg>
+            </div>
         </div>
         <div class="story-text">
             <h2 id="story-now"><span data-i18n="about.now.heading">These days</span></h2>
@@ -67,9 +81,21 @@
     </section>
 
     <section class="story story-mirrored" aria-labelledby="story-start">
+        <svg class="string" viewBox="0 0 900 60" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path class="string-wide" vector-effect="non-scaling-stroke" d="M3 9C226 30.5 408 44.5 594 44C716 43.6 822 26 897 8.5"/>
+            <path class="string-narrow" vector-effect="non-scaling-stroke" d="M3 8.5C52 24.5 124 43.6 216 44C402 44.6 668 31.5 897 9"/>
+        </svg>
         <div class="polaroid">
-            <img class="for-light" src="./imgs/doodles/little-me.svg" width="170" height="200" alt="Polaroid from 2004: Carmen as a smiling child, with a graduation cap drawn on top" data-i18n-alt="about.photo.2004">
-            <img class="for-dark" src="./imgs/doodles/dark/little-me.svg" width="170" height="200" alt="Polaroid from 2004: Carmen as a smiling child, with a graduation cap drawn on top" data-i18n-alt="about.photo.2004" loading="lazy">
+            <div class="hanging">
+                <img class="for-light" src="./imgs/about/little-me.svg" width="170" height="200" alt="Polaroid from 2004: Carmen as a smiling child, with a graduation cap drawn on top" data-i18n-alt="about.photo.2004">
+                <img class="for-dark" src="./imgs/about/dark/little-me.svg" width="170" height="200" alt="Polaroid from 2004: Carmen as a smiling child, with a graduation cap drawn on top" data-i18n-alt="about.photo.2004" loading="lazy">
+                <svg class="peg" viewBox="0 0 24 64" width="24" height="64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path class="peg-wood" d="M7.2 2.6C8.7 2 10.3 2.2 11.7 2.5C13.3 2.1 15.2 2.1 16.9 2.7C17.8 11 18.6 19 18.9 27.5C19 38 18.3 49 17.2 60.8C15.4 61.7 13.7 61.6 12.2 60.9C10.4 61.7 8.6 61.6 6.9 60.7C5.7 49 5 38 5.2 27.4C5.5 19 6.3 11 7.2 2.6Z"/>
+                    <path d="M11.8 3C12.3 13 11.7 22 12.1 31C12.3 41 11.8 51 12.1 60.4"/>
+                    <path d="M4.2 28.6C9 27.3 15 29.3 20 27.9M4.3 32.2C9.2 31 15 32.9 19.9 31.5"/>
+                    <path d="M8.6 9.5C8.4 13 8.1 16.5 8 20M15.7 39C15.7 43.5 15.5 48 15.2 52.5" stroke-width="0.8"/>
+                </svg>
+            </div>
         </div>
         <div class="story-text">
             <h2 id="story-start"><span data-i18n="about.start.heading">How it all started</span></h2>

@@ -616,32 +616,47 @@ ul.doodles {
     display: none;
 }
 
-/* The photo always comes first in the HTML; wide screens mirror every other row */
+/* The photo always comes first in the HTML; wide screens mirror every other row.
+   --drop: height of the string where the peg holds it
+   --pin: where the peg holds the photo, from the photo's left edge */
 .story {
+    --photo: clamp(260px, 34vw, 310px);
+    --drop: 44px;
+    --pin: 56%;  /* right of the lightning bolt */
+    --tilt: -5deg;
+    position: relative;
     display: flex;
     align-items: center;
-    justify-content: center;
     gap: clamp(24px, 6vw, 72px);
     margin-top: 24px;
+    padding-top: var(--drop);
 }
 
 .story-mirrored {
+    --pin: 15%;  /* the corner that the graduation cap leaves free */
+    --tilt: 6deg;
     flex-direction: row-reverse;
 }
 
+.story + .story {
+    margin-top: 40px;
+}
+
+/* The margins put the peg at the lowest point of the string: 24% and 66% of the row */
 .polaroid {
     flex-shrink: 0;
-    width: clamp(260px, 34vw, 310px);
-    transform: rotate(-4.5deg);  /* the drawings lean about 2deg the other way */
+    width: var(--photo);
+    margin-left: calc(24% - var(--photo) * 0.56);
 }
 
 .story-mirrored .polaroid {
-    transform: rotate(4.5deg);
+    margin: 0 calc(34% - var(--photo) * 0.85) 0 0;
 }
 
 .story-text {
     flex: 0 1 420px;
     min-width: 0;
+    padding-top: 16px;  /* long texts stay clear of the string */
 }
 
 .story-text h2 {
@@ -674,7 +689,15 @@ ul.doodles {
 .line {
     --photo: clamp(190px, 28vw, 260px);
     position: relative;
+}
+
+.string,
+.peg {
     color: var(--highlight);
+}
+
+.string-narrow {
+    display: none;
 }
 
 .string {
@@ -716,7 +739,7 @@ ul.doodles {
     width: var(--photo);
     margin: 0 auto;
     transform: rotate(var(--tilt));
-    transform-origin: top center;
+    transform-origin: var(--pin, 50%) 0;
 }
 
 /* In the drawings the card starts at 19.5 of 85 units: pull it up to just under the string */
@@ -724,10 +747,15 @@ ul.doodles {
     margin-top: calc(var(--photo) * -0.229 + 14px);
 }
 
+/* The cap stands out above the card: hang it a bit lower, so that it does not touch the string */
+.story-mirrored .hanging img {
+    margin-top: calc(var(--photo) * -0.243 + 20px);
+}
+
 .peg {
     position: absolute;
     top: -30px;
-    left: calc(50% - 12px);
+    left: calc(var(--pin, 50%) - 12px);
 }
 
 .peg-wood {
@@ -738,6 +766,7 @@ ul.doodles {
     fill: #6B5A3C;
 }
 
+.polaroid:hover .hanging,
 .line li:hover .hanging {
     animation: sway 1.6s ease-in-out infinite;
 }
@@ -751,16 +780,39 @@ ul.doodles {
 @media (max-width: 700px) {
     .story,
     .story-mirrored {
+        --photo: min(280px, 82vw);
         flex-direction: column;
         gap: 8px;
+    }
+
+    /* From one screen edge to the other */
+    .story .string {
+        left: -24px;
+        width: calc(100% + 48px);
+    }
+
+    .string-wide {
+        display: none;
+    }
+
+    .string-narrow {
+        display: inline;
     }
 
     .story + .story {
         margin-top: 48px;
     }
 
-    .polaroid {
-        width: min(280px, 82vw);
+    /* Tilting around the peg moves the photo sideways: --shift centers it again */
+    .polaroid,
+    .story-mirrored .polaroid {
+        position: relative;
+        left: var(--shift, -14px);
+        margin: 0;
+    }
+
+    .story-mirrored {
+        --shift: 12px;
     }
 
     .story-text {
@@ -862,6 +914,7 @@ ul.doodles {
 @media (prefers-reduced-motion: reduce) {
     .doodle:hover,
     .doodle:focus-visible,
+    .polaroid:hover .hanging,
     .line li:hover .hanging {
         animation: none;
     }
