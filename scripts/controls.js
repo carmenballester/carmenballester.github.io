@@ -19,7 +19,7 @@ const TEXTS = {
         'intro': 'Me dedico a la <mark>ingeniería robótica</mark> y hago el doctorado en <mark>actuadores y sensores blandos</mark> para terapias de rehabilitación. Sobre todo hardware y trabajo con las manos, con algún que otro desvío al software.',
         'note': 'Si no te lo pasas bien, ¡lo estás haciendo mal!',
         'wip': '¡En construcción!',
-        'contact.hello': '¡Hola, hola, hola!',
+        'contact.hello': '¡Hola caracola!',
         'contact.copy.label': 'Copiar correo',
         'contact.copied': '¡Copiado!',
         'spot.heading': 'Congreso 2026',

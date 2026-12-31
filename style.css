@@ -372,7 +372,7 @@ ul.doodles {
 /* ----- CONTACT ----- */
 
 .hub {
-    --stroke: url('./imgs/strokes/contact.svg');
+    --stroke: url('./imgs/strokes/projects.svg');
     max-width: 580px;
     margin: 0 auto;
     padding: 24px 20px 64px;
@@ -405,6 +405,15 @@ ul.doodles {
 .icon {
     flex-shrink: 0;
 }
+
+/* Neighboring links get different strokes; lists cycle through all six */
+.hub .more { --stroke: url('./imgs/strokes/contact.svg'); }
+.hub li:nth-child(6n + 1) { --stroke: url('./imgs/strokes/cv.svg'); }
+.hub li:nth-child(6n + 2) { --stroke: url('./imgs/strokes/about.svg'); }
+.hub li:nth-child(6n + 3) { --stroke: url('./imgs/strokes/line-5.svg'); }
+.hub li:nth-child(6n + 4) { --stroke: url('./imgs/strokes/line-6.svg'); }
+.hub li:nth-child(6n + 5) { --stroke: url('./imgs/strokes/projects.svg'); }
+.hub li:nth-child(6n + 6) { --stroke: url('./imgs/strokes/contact.svg'); }
 
 /* The brush stroke goes under each line of the text */
 .stroke {
