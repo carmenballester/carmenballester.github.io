@@ -13,7 +13,6 @@ Static HTML/CSS/JS on GitHub Pages. Zero build step, no dependencies.
 
 - `index.html`: home with moving doodles.
 - `projects.html`, `cv.html`, `about.html`: text pages.
-- `easter-egg.html`: hidden page (`noindex`).
 - `style.css`: the only stylesheet.
 - `scripts/prefs.js`: theme and language, loaded in `<head>`.
 - `scripts/controls.js`: top-right header controls (`es`/`en` language toggle, theme toggle) and Spanish texts (`TEXTS.es`).

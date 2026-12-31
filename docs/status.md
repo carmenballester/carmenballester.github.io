@@ -4,8 +4,8 @@
 - Palette: brand palette applied as a live trial (all section strokes `#84BEAC`); tokens in `docs/contract.md`. Pending owner visual check.
 - Dark mode main ink is off-white `#F3F1F2` (headings, doodles, `ink-light.svg`), body text `#D5E0E4`. The 5 underline strokes are redrawn as organic Bézier shapes.
 - Base branch: `html-css`.
-- Domain: custom domain `carmenballester.me` configured in `CNAME` and `og:url` metadata across all 5 pages.
-- Favicon: `favicon.svg` (handwritten `CB`, light/dark), linked from all 5 pages.
+- Domain: custom domain `carmenballester.me` configured in `CNAME` and `og:url` metadata across all 4 pages (`easter-egg.html` removed).
+- Favicon: `favicon.svg` (handwritten `CB`, light/dark), linked from all 4 pages.
 - Home shows only header + carousel (intro removed; `intro`/`note` ES texts kept in `controls.js` for the final copy). Row size is set only in `style.css`.
 - Next: Owner visual check of Slice 1, then Slice 2 (`projects.html` structure in `docs/tasks.md`).
 - Frozen check suite: `tests/check.mjs` (`sha256: a0dc41d9b7b3c60ba302a6d211e443d8244164d51e2fa9634ce236191408ec6e`).

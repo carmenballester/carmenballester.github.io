@@ -80,7 +80,6 @@ mark {
 .to-cv small { --stroke: url('./imgs/strokes/cv.svg') !important; }
 .to-about,
 .to-about small { --stroke: url('./imgs/strokes/about.svg') !important; }
-.to-easter-egg small { --stroke: var(--ink-stroke); }  /* hidden page: no section, so ink */
 
 .menu a:hover,
 .menu a[aria-current],
