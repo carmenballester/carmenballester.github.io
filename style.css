@@ -378,8 +378,7 @@ ul.doodles {
     padding: 24px 20px 64px;
 }
 
-.hub h1,
-.about h1 {
+.hub h1 {
     font-size: 2.6rem;
     line-height: 1.2;
 }
@@ -585,6 +584,16 @@ ul.doodles {
     }
 }
 
+/* Read by screen readers, not shown */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
 /* ----- ABOUT ----- */
 
 .about {
@@ -592,16 +601,6 @@ ul.doodles {
     margin: 0 auto;
     padding: 24px 24px 64px;
 }
-
-/* A brush stroke under each heading */
-.about h2 span {
-    padding-bottom: 0.25em;
-    background: url('./imgs/strokes/about.svg') bottom / 100% 0.4em no-repeat;
-    -webkit-box-decoration-break: clone;
-    box-decoration-break: clone;
-}
-
-.about section:nth-of-type(2) h2 span { background-image: url('./imgs/strokes/line-7.svg'); }
 
 .about img {
     display: block;
@@ -640,6 +639,10 @@ ul.doodles {
     flex-direction: row-reverse;
 }
 
+.about h1 + .story {
+    margin-top: 0;
+}
+
 .story + .story {
     margin-top: 40px;
 }
@@ -658,15 +661,18 @@ ul.doodles {
 .story-text {
     flex: 0 1 420px;
     min-width: 0;
-    padding-top: 16px;  /* long texts stay clear of the string */
+    padding-top: 16px;  /* clear of the string */
+    text-align: center;
+}
+
+.story-text .hardhat {
+    display: block;
+    margin: 0 auto;
+    color: var(--highlight);
 }
 
 .story-text h2 {
     margin-top: 0;
-}
-
-.story-text p {
-    margin-top: 1rem;
 }
 
 .about section:last-child {

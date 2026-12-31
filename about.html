@@ -55,11 +55,10 @@
          .peg-front (front leg, spring and string) over it. The string crosses the pin at (17, 52).
          The five copies are identical: change them together -->
 
-    <h1 data-i18n="about.hello">Hi, I'm Carmen</h1>
+    <h1 class="sr-only" data-i18n="nav.about">About me</h1>
 
     <!-- STORY: each photo hangs from its own string; the lowest point of the string is where the peg goes,
          so wide and narrow screens use a different curve -->
-    <!-- STORY: placeholder texts; each one also has its Spanish version in scripts/controls.js -->
     <section class="story" aria-labelledby="story-now">
         <svg class="string" viewBox="0 0 900 60" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
             <path class="string-wide" vector-effect="non-scaling-stroke" d="M3 8.5C52 24.5 124 43.6 216 44C402 44.6 668 31.5 897 9"/>
@@ -89,7 +88,7 @@
         </div>
     </section>
 
-    <section class="story story-mirrored" aria-labelledby="story-start">
+    <section class="story story-mirrored">
         <svg class="string" viewBox="0 0 900 60" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
             <path class="string-wide" vector-effect="non-scaling-stroke" d="M3 9C226 30.5 408 44.5 594 44C716 43.6 822 26 897 8.5"/>
             <path class="string-narrow" vector-effect="non-scaling-stroke" d="M3 8.5C52 24.5 124 43.6 216 44C402 44.6 668 31.5 897 9"/>
@@ -114,9 +113,14 @@
             </div>
         </div>
         <div class="story-text">
-            <h2 id="story-start"><span data-i18n="about.start.heading">How it all started</span></h2>
-            <p data-i18n="about.start.text">Placeholder: a couple of sentences about how it all began.</p>
-            <p data-i18n="about.start.more">Placeholder: one more short paragraph about life outside the lab.</p>
+            <svg class="hardhat" viewBox="0 0 144 96" width="120" height="80" fill="none" aria-hidden="true">
+                <path class="hardhat-fill" d="M27 68 C26 39, 46 23, 70 23 C93 23, 109 39, 111 66 C121 67, 128 69, 126 73 C121 76, 52 77, 21 73 C18 71, 20 68, 27 68 Z"/>
+                <path d="M24 66 C23 36, 44 20, 68 20 C91 20, 107 36, 109 64" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M56 22 C59 16, 65 15, 69 20 C75 29, 78 44, 79 62" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M65 16 C73 16, 79 20, 83 28 C88 38, 90 49, 91 62" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M20 67 C48 64, 84 62, 114 64 C122 65, 127 67, 125 70 C121 73, 108 73, 92 73 C54 74, 21 75, 18 70 C16 69, 17 67, 20 67 Z" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M36 46 C39 37, 45 31, 51 29" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
         </div>
     </section>
 
