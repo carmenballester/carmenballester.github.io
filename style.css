@@ -597,6 +597,8 @@ ul.doodles {
 .about h2 span {
     padding-bottom: 0.25em;
     background: url('./imgs/strokes/about.svg') bottom / 100% 0.4em no-repeat;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
 }
 
 .about section:nth-of-type(2) h2 span { background-image: url('./imgs/strokes/line-7.svg'); }
