@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Personal site of Carmen Ballester (`carmenballester.github.io`): a minimalist technical notebook with hand-drawn doodles.
+Personal site of Carmen Ballester (`carmenballester.me`): a minimalist technical notebook with hand-drawn doodles.
 Static HTML/CSS/JS on GitHub Pages. Zero build step, no dependencies.
 
 ## Start here
@@ -13,12 +13,14 @@ Static HTML/CSS/JS on GitHub Pages. Zero build step, no dependencies.
 
 - `index.html`: home with moving doodles.
 - `projects.html`, `cv.html`, `about.html`: text pages.
-- `easter-egg.html`: hidden page (`noindex`).
+- `contact.html`: link hub (its URL is on printed QR codes).
 - `style.css`: the only stylesheet.
 - `scripts/prefs.js`: theme and language, loaded in `<head>`.
 - `scripts/controls.js`: top-right header controls (`es`/`en` language toggle, theme toggle) and Spanish texts (`TEXTS.es`).
 - `scripts/menu.js`: phone menu.
 - `scripts/doodles.js`: doodle rows and pause (home only).
+- `scripts/contact.js`: copy-email button (contact only).
+- `tools/conference.mjs`: CLI that updates the conference block of `contact.html` (guide: `tools/README.md`).
 - `fonts/`, `imgs/` (`doodles/`, `doodles/dark/`, `strokes/`).
 - `docs/`, `tests/`.
 
@@ -26,6 +28,7 @@ Static HTML/CSS/JS on GitHub Pages. Zero build step, no dependencies.
 
 - Checks: `node tests/check.mjs`
 - Checks + i18n: `node tests/check.mjs --i18n`
+- Conference links: `node tools/conference.mjs --help` (`--publish` pushes to `main`: owner only)
 - Preview: `python3 -m http.server <port>`, then open `http://localhost:<port>/`.
 
 ## Rules
