@@ -602,7 +602,6 @@ ul.doodles {
 }
 
 .about section:nth-of-type(2) h2 span { background-image: url('./imgs/strokes/line-7.svg'); }
-.about section:nth-of-type(3) h2 span { background-image: url('./imgs/strokes/line-9.svg'); }
 
 .about img {
     display: block;
@@ -754,6 +753,8 @@ ul.doodles {
 
 /* In the drawings the card starts at 19.5 of 85 units: pull it up to just under the string */
 .hanging img {
+    position: relative;
+    z-index: 1;  /* between the two legs of the peg */
     margin-top: calc(var(--photo) * -0.229 + 14px);
 }
 
@@ -772,17 +773,25 @@ ul.doodles {
     transform-origin: 17px 52px;
 }
 
+.peg-back {
+    z-index: 0;
+}
+
+.peg-front {
+    z-index: 2;
+}
+
 .peg-wood {
     fill: var(--background);
 }
 
 .peg-shade {
     fill: var(--tint);
-    opacity: 0.45;
+    fill-opacity: 0.45;
 }
 
 :root[data-theme="dark"] .peg-shade {
-    opacity: 1;
+    fill-opacity: 1;
 }
 
 /* The bit of string that enters the notch follows the string (--slope), not the peg */
