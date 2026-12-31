@@ -50,19 +50,82 @@
     </div>
 </header>
 
-<main>
-    <section class="text">
-        <h1 data-i18n="nav.about">About me</h1>
-        <div class="wip wip-inline">
-            <svg class="hardhat" viewBox="0 0 144 96" width="120" height="80" fill="none" aria-hidden="true">
-                <path class="hardhat-fill" d="M27 68 C26 39, 46 23, 70 23 C93 23, 109 39, 111 66 C121 67, 128 69, 126 73 C121 76, 52 77, 21 73 C18 71, 20 68, 27 68 Z"/>
-                <path d="M24 66 C23 36, 44 20, 68 20 C91 20, 107 36, 109 64" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-                <path d="M56 22 C59 16, 65 15, 69 20 C75 29, 78 44, 79 62" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-                <path d="M65 16 C73 16, 79 20, 83 28 C88 38, 90 49, 91 62" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-                <path d="M20 67 C48 64, 84 62, 114 64 C122 65, 127 67, 125 70 C121 73, 108 73, 92 73 C54 74, 21 75, 18 70 C16 69, 17 67, 20 67 Z" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-                <path d="M36 46 C39 37, 45 31, 51 29" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
-            </svg>
-            <p class="wip-title" data-i18n="wip">Work in progress!</p>
+<main class="about">
+    <h1 data-i18n="about.hello">Hi, I'm Carmen</h1>
+
+    <!-- STORY: placeholder texts; each one also has its Spanish version in scripts/controls.js -->
+    <section class="story" aria-labelledby="story-now">
+        <div class="polaroid">
+            <img class="for-light" src="./imgs/doodles/lab-photo.svg" width="170" height="200" alt="Polaroid from 2026: Carmen in the lab holding a power tool" data-i18n-alt="about.photo.2026">
+            <img class="for-dark" src="./imgs/doodles/dark/lab-photo.svg" width="170" height="200" alt="Polaroid from 2026: Carmen in the lab holding a power tool" data-i18n-alt="about.photo.2026" loading="lazy">
+        </div>
+        <div class="story-text">
+            <h2 id="story-now"><span data-i18n="about.now.heading">These days</span></h2>
+            <p data-i18n="about.now.text">Placeholder: a couple of sentences about what I work on today.</p>
+            <p data-i18n="about.now.more">Placeholder: one more short paragraph, maybe with a favorite project.</p>
+        </div>
+    </section>
+
+    <section class="story story-mirrored" aria-labelledby="story-start">
+        <div class="polaroid">
+            <img class="for-light" src="./imgs/doodles/little-me.svg" width="170" height="200" alt="Polaroid from 2004: Carmen as a smiling child, with a graduation cap drawn on top" data-i18n-alt="about.photo.2004">
+            <img class="for-dark" src="./imgs/doodles/dark/little-me.svg" width="170" height="200" alt="Polaroid from 2004: Carmen as a smiling child, with a graduation cap drawn on top" data-i18n-alt="about.photo.2004" loading="lazy">
+        </div>
+        <div class="story-text">
+            <h2 id="story-start"><span data-i18n="about.start.heading">How it all started</span></h2>
+            <p data-i18n="about.start.text">Placeholder: a couple of sentences about how it all began.</p>
+            <p data-i18n="about.start.more">Placeholder: one more short paragraph about life outside the lab.</p>
+        </div>
+    </section>
+
+    <section aria-labelledby="snapshots">
+        <h2 id="snapshots"><span data-i18n="about.snapshots">Snapshots</span></h2>
+
+        <!-- CLOTHESLINE: narrow screens scroll it sideways; tabindex lets the arrow keys do it too -->
+        <div class="clothesline" role="region" tabindex="0" aria-label="Photos on a clothesline" data-i18n-label="about.clothesline">
+            <div class="line">
+                <svg class="string" viewBox="0 0 900 60" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+                    <path vector-effect="non-scaling-stroke" d="M3 8.5C60 18.5 104 26.5 150 32.5C250 45 350 52.3 450 52C552 52.3 652 44.5 750 32.5C798 26.4 842 18 897 8"/>
+                </svg>
+                <ul>
+                    <li>
+                        <div class="hanging">
+                            <img class="for-light" src="./imgs/about/holidays.svg" width="170" height="200" alt="Polaroid from 2020: Carmen laughing on holiday, with a sun and a wave" data-i18n-alt="about.photo.2020">
+                            <img class="for-dark" src="./imgs/about/dark/holidays.svg" width="170" height="200" alt="Polaroid from 2020: Carmen laughing on holiday, with a sun and a wave" data-i18n-alt="about.photo.2020">
+                            <svg class="peg" viewBox="0 0 24 64" width="24" height="64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path class="peg-wood" d="M7.2 2.6C8.7 2 10.3 2.2 11.7 2.5C13.3 2.1 15.2 2.1 16.9 2.7C17.8 11 18.6 19 18.9 27.5C19 38 18.3 49 17.2 60.8C15.4 61.7 13.7 61.6 12.2 60.9C10.4 61.7 8.6 61.6 6.9 60.7C5.7 49 5 38 5.2 27.4C5.5 19 6.3 11 7.2 2.6Z"/>
+                                <path d="M11.8 3C12.3 13 11.7 22 12.1 31C12.3 41 11.8 51 12.1 60.4"/>
+                                <path d="M4.2 28.6C9 27.3 15 29.3 20 27.9M4.3 32.2C9.2 31 15 32.9 19.9 31.5"/>
+                                <path d="M8.6 9.5C8.4 13 8.1 16.5 8 20M15.7 39C15.7 43.5 15.5 48 15.2 52.5" stroke-width="0.8"/>
+                            </svg>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="hanging">
+                            <img class="for-light" src="./imgs/about/guitar.svg" width="170" height="200" alt="Polaroid from 2021: Carmen playing the guitar, with a sketch of its harmonics" data-i18n-alt="about.photo.2021">
+                            <img class="for-dark" src="./imgs/about/dark/guitar.svg" width="170" height="200" alt="Polaroid from 2021: Carmen playing the guitar, with a sketch of its harmonics" data-i18n-alt="about.photo.2021">
+                            <svg class="peg" viewBox="0 0 24 64" width="24" height="64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path class="peg-wood" d="M7.2 2.6C8.7 2 10.3 2.2 11.7 2.5C13.3 2.1 15.2 2.1 16.9 2.7C17.8 11 18.6 19 18.9 27.5C19 38 18.3 49 17.2 60.8C15.4 61.7 13.7 61.6 12.2 60.9C10.4 61.7 8.6 61.6 6.9 60.7C5.7 49 5 38 5.2 27.4C5.5 19 6.3 11 7.2 2.6Z"/>
+                                <path d="M11.8 3C12.3 13 11.7 22 12.1 31C12.3 41 11.8 51 12.1 60.4"/>
+                                <path d="M4.2 28.6C9 27.3 15 29.3 20 27.9M4.3 32.2C9.2 31 15 32.9 19.9 31.5"/>
+                                <path d="M8.6 9.5C8.4 13 8.1 16.5 8 20M15.7 39C15.7 43.5 15.5 48 15.2 52.5" stroke-width="0.8"/>
+                            </svg>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="hanging">
+                            <img class="for-light" src="./imgs/about/carmen-lab.svg" width="170" height="200" alt="Polaroid from 2022: Carmen in the lab, with a Nitinol crystal cell" data-i18n-alt="about.photo.2022">
+                            <img class="for-dark" src="./imgs/about/dark/carmen-lab.svg" width="170" height="200" alt="Polaroid from 2022: Carmen in the lab, with a Nitinol crystal cell" data-i18n-alt="about.photo.2022">
+                            <svg class="peg" viewBox="0 0 24 64" width="24" height="64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path class="peg-wood" d="M7.2 2.6C8.7 2 10.3 2.2 11.7 2.5C13.3 2.1 15.2 2.1 16.9 2.7C17.8 11 18.6 19 18.9 27.5C19 38 18.3 49 17.2 60.8C15.4 61.7 13.7 61.6 12.2 60.9C10.4 61.7 8.6 61.6 6.9 60.7C5.7 49 5 38 5.2 27.4C5.5 19 6.3 11 7.2 2.6Z"/>
+                                <path d="M11.8 3C12.3 13 11.7 22 12.1 31C12.3 41 11.8 51 12.1 60.4"/>
+                                <path d="M4.2 28.6C9 27.3 15 29.3 20 27.9M4.3 32.2C9.2 31 15 32.9 19.9 31.5"/>
+                                <path d="M8.6 9.5C8.4 13 8.1 16.5 8 20M15.7 39C15.7 43.5 15.5 48 15.2 52.5" stroke-width="0.8"/>
+                            </svg>
+                        </div>
+                    </li>
+                </ul>
+            </div>
         </div>
     </section>
 </main>

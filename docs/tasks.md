@@ -26,8 +26,8 @@ Every task also requires `node tests/check.mjs` to exit 0.
 
 ## Slice 4: About (structure first)
 
-- [ ] S4.1 `about.html` implements the approved minimalist technical-notebook layout with clean structural placeholders.
-- [ ] S4.2 All visible strings are translated EN/ES. Check: `node tests/check.mjs --i18n` exits 0.
+- [x] S4.1 `about.html` implements the approved minimalist technical-notebook layout with clean structural placeholders.
+- [x] S4.2 All visible strings are translated EN/ES. Check: `node tests/check.mjs --i18n` exits 0.
 - [ ] S4.3 Accept: readable at 1280, 900 and 375 px in light and dark, no horizontal scroll.
 
 ## Slice 5: Contact (structure first, replaces Linktree)
