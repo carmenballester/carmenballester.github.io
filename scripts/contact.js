@@ -16,5 +16,10 @@ copyButton.addEventListener('click', async () => {
     copiedTimer = setTimeout(() => { copiedNote.textContent = ''; }, 2000);
 });
 
+// The tooltip follows the label, which controls.js translates
+const titleCopyButton = () => { copyButton.title = copyButton.getAttribute('aria-label'); };
+document.addEventListener('language', titleCopyButton);
+titleCopyButton();
+
 // Browsers only offer the clipboard on https and localhost
 copyButton.hidden = !navigator.clipboard?.writeText;

@@ -426,7 +426,7 @@ ul.doodles {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 4px 14px;
+    gap: 4px 6px;
     width: fit-content;  /* keeps "Copied!" under the button */
     margin-top: 8px;
 }
@@ -439,26 +439,35 @@ ul.doodles {
     min-height: 44px;
 }
 
-.copy,
 .card {
     border: 1.5px solid var(--highlight);
     border-radius: 3px 10px 4px 12px / 10px 3px 12px 4px;
 }
 
+/* Icon only: looks small, stays easy to tap */
 .copy {
+    display: grid;
+    place-items: center;
     min-width: 44px;
     min-height: 44px;
-    padding: 6px 12px;
+    padding: 0;
+    border: 0;
+    border-radius: 6px;
     background: none;
-    font: inherit;
-    font-size: 0.9rem;
-    color: var(--highlight);
+    color: var(--pencil);
     cursor: pointer;
+    transition: color 0.15s;
+}
+
+/* display: grid would otherwise override the hidden attribute */
+.copy[hidden] {
+    display: none;
 }
 
 .copy:hover,
-.copy:active {
-    background-color: var(--tint);
+.copy:active,
+.copy:focus-visible {
+    color: var(--highlight);
 }
 
 /* Out of the flow, so that nothing moves when it appears */
@@ -537,6 +546,15 @@ ul.doodles {
 
 .profile .arrow {
     margin-left: auto;
+}
+
+/* Four profiles: 2x2 where there is room */
+@media (min-width: 481px) {
+    .profiles {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: 28px;
+    }
 }
 
 /* Narrow windows that still show every link: tighten the header so that they fit on one line */
