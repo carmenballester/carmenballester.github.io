@@ -19,7 +19,7 @@ Palette (tokens in `style.css`):
 | `--ink` | `#2E3638` | `#D5E0E4` |
 | `--paper` | `#FFFFFF` | (same) |
 | `--pencil` | `#5A717B` | `#8BA3AC` |
-| `--tint` | `#A3D1E7` | `#3384A9` at 35% |
+| `--tint` | `#A3D1E7` at 45% | `#3384A9` at 35% |
 
 - `--hand`: `'Letra de Carmen', 'Comic Sans MS', cursive` (woff2 400 and 700). Headings, names, notes, doodle labels.
 - `--mono`: `'Courier New', Courier, monospace`. Body text.

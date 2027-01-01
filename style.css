@@ -19,7 +19,7 @@
     --ink: #2E3638;
     --paper: #FFFFFF;
     --pencil: #5A717B;  /* for what should go unnoticed */
-    --tint: #A3D1E7;
+    --tint: rgba(163, 209, 231, 0.45);  /* #A3D1E7 at 45%, matching the light doodles */
     --sage: #84BEAC;  /* accents only: borders and fills without text */
 
     --hand: 'Letra de Carmen', 'Comic Sans MS', cursive;
@@ -840,17 +840,6 @@ ul.doodles {
 
 .peg-shade {
     fill: var(--tint);
-    fill-opacity: 0.45;
-}
-
-:root[data-theme="dark"] .peg-shade {
-    fill-opacity: 1;
-}
-
-@media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) .peg-shade {
-        fill-opacity: 1;
-    }
 }
 
 /* The bit of string that enters the notch follows the string (--slope), not the peg */
