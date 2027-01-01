@@ -1188,7 +1188,7 @@ ul.doodles {
 .projects {
     max-width: 960px;
     margin: 0 auto;
-    padding: 64px 24px;  /* the top leaves room for the first seal */
+    padding: 24px 24px 64px;
 }
 
 .project {
@@ -1213,24 +1213,19 @@ ul.doodles {
     }
 }
 
-/* A video in a crisp ink border. Black, like the YouTube player that goes inside */
-.screen {
-    position: relative;  /* the seal hangs from here, because the frame cuts what sticks out */
-}
-
+/* A video mounted on a strip of paper with a dashed ink cut line, like a Polaroid in a notebook */
 .frame {
-    position: relative;
-    aspect-ratio: 16 / 9;
-    overflow: hidden;
-    border: 1.5px solid var(--highlight);
+    padding: 8px;
+    border: 1.5px dashed var(--highlight);
     border-radius: 6px;
-    background-color: #0B0D0F;
+    background-color: var(--background);
 }
 
 /* One video per slide: swipe or scroll sideways. scripts/projects.js adds arrows */
 .slides {
     display: flex;
-    height: 100%;
+    aspect-ratio: 16 / 9;  /* black, like the YouTube player that goes inside */
+    background-color: #0B0D0F;
     overflow-x: auto;
     overscroll-behavior-x: contain;  /* swiping past the end does not leave the page */
     scroll-snap-type: x mandatory;
@@ -1278,35 +1273,6 @@ ul.doodles {
     transform: translate(-50%, -50%);
     color: #F3F1F2;  /* same in both themes: the video is always black */
     opacity: 0.75;
-}
-
-/* The project's doodle, as a paper sticker perched on a top corner of the video,
-   clear of the player's control bar. It hangs out less than the page margin */
-.seal {
-    --seal: clamp(64px, 17%, 84px);
-    position: absolute;
-    top: 0;
-    right: -14px;
-    width: var(--seal);
-    padding: 5px;
-    border: 1.5px solid var(--highlight);
-    border-radius: 6px;
-    background-color: var(--background);
-    box-shadow: 0 0 0 3px var(--background);  /* halo: sets it apart from the black */
-    transform: translateY(-72%) rotate(5deg);  /* mostly above the frame */
-    pointer-events: none;  /* clicks go through to the video */
-}
-
-.project:nth-of-type(even) .seal {
-    right: auto;
-    left: -14px;
-    transform: translateY(-72%) rotate(-5deg);
-}
-
-.seal img {
-    display: block;
-    width: 100%;
-    height: auto;
 }
 
 /* Arrows and counter, mirrored with the row */
@@ -1361,7 +1327,7 @@ ul.doodles {
     display: block;
 }
 
-/* With arrows, the caption goes below the seal and only the active one shows.
+/* With arrows, the caption goes below the arrows and only the active one shows.
    They share one cell, so changing video never moves the page */
 .project .turn:not([hidden]) + figcaption {
     display: grid;
