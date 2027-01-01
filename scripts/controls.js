@@ -27,8 +27,6 @@ const TEXTS = {
         'about.photo.2020': 'Polaroid de 2020: Carmen riéndose en vacaciones, con una ola',
         'about.photo.2021': 'Polaroid de 2021: Carmen tocando la guitarra, con un dibujo de sus armónicos',
         'about.photo.2022': 'Polaroid de 2022: Carmen en el laboratorio, con una celda cristalina de Nitinol',
-        'cv.heading': 'Mi recorrido',
-        'cv.summary': 'Investigación predoctoral en robótica blanda: músculos artificiales, sensores wearables y el control que los conecta.',
         'cv.journey': 'Trayectoria',
         'cv.publications': 'Publicaciones',
         'cv.present': 'actualidad',

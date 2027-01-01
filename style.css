@@ -404,8 +404,7 @@ ul.doodles {
     padding: 24px 20px 64px;
 }
 
-.hub h1,
-.cv h1 {
+.hub h1 {
     font-size: 2.6rem;
     line-height: 1.2;
 }
@@ -942,6 +941,11 @@ ul.doodles {
     scroll-margin-top: 80px;  /* clear of the sticky header */
 }
 
+/* The page title is only for screen readers, so the Journey starts right below the header */
+.cv h1 + section {
+    margin-top: 0;
+}
+
 .cv h3 {
     font-size: 1.1rem;
     line-height: 1.3;
@@ -960,11 +964,6 @@ ul.doodles {
 
 .cv strong {
     color: var(--highlight);
-}
-
-.summary {
-    max-width: 62ch;
-    margin-top: 8px;
 }
 
 /* Each section and paper gets a different stroke */
@@ -1127,6 +1126,13 @@ ul.doodles {
 
 .fold summary::-webkit-details-marker {
     display: none;
+}
+
+.fold summary h3 {
+    font-family: var(--hand);
+    font-size: 1.7rem;
+    font-weight: bold;
+    line-height: 1.2;
 }
 
 .fold summary .tag {
