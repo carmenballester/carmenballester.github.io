@@ -1187,6 +1187,23 @@ ul.doodles {
     object-fit: cover;
 }
 
+/* Lab photos, gently matched to the palette; true colors in the lightbox */
+.projects .still img {
+    filter: saturate(0.88) contrast(1.03);
+}
+
+/* The arm is wider than 3:4: keep the markers and the sensor in the frame */
+.still .screen.arm > img {
+    object-position: 20% bottom;
+}
+
+/* Object shots: the whole cutout, with room around it */
+.still .screen.cutout > img {
+    box-sizing: border-box;
+    padding: 10%;
+    object-fit: contain;
+}
+
 /* Stand-ins, in the center until the real media arrives */
 .screen > .play,
 .screen > span {
@@ -1357,6 +1374,15 @@ img.lightbox-media {
     max-width: 92vw;
     max-height: 82vh;
     object-fit: contain;
+}
+
+.lightbox img {
+    filter: none;
+}
+
+/* Transparent cutouts need a light backing on the dark backdrop */
+.lightbox img.lightbox-media[src$=".png"] {
+    background-color: #E6E3E4;
 }
 
 /* Stand-in: as large as a photo of that shape could be */
