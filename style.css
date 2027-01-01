@@ -1124,14 +1124,6 @@ ul.doodles {
     line-height: 1.2;
 }
 
-/* How many there are: as quiet as the copy icon in Contact */
-.count {
-    position: relative;
-    top: -0.6em;
-    font-size: 0.85rem;
-    color: var(--pencil);
-}
-
 @media (max-width: 700px) {
     /* The line moves to the left edge; drawings and titles go above their text */
     .cv {
