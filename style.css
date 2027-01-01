@@ -101,6 +101,7 @@ mark {
 .to-cv small { --stroke: url('./imgs/strokes/cv.svg') !important; }
 .to-about,
 .to-about small { --stroke: url('./imgs/strokes/about.svg') !important; }
+.to-alumni { --stroke: url('./imgs/strokes/line-5.svg') !important; }
 .to-contact { --stroke: url('./imgs/strokes/contact.svg') !important; }
 
 .menu a:hover,
@@ -1183,14 +1184,38 @@ ul.doodles {
 }
 
 /* Narrow windows that still show every link: tighten the header so that they fit on one line */
-@media (min-width: 701px) and (max-width: 800px) {
+@media (min-width: 701px) and (max-width: 1100px) {
     .band {
         column-gap: 10px;
         padding: 12px 16px;
     }
 
     .menu ul {
-        column-gap: 10px;
+        column-gap: 12px;
+    }
+
+    .menu a {
+        font-size: clamp(0.75rem, 1.35vw, 0.95rem);
+    }
+}
+
+@media (min-width: 701px) and (max-width: 800px) {
+    .band {
+        column-gap: 8px;
+        padding: 12px;
+    }
+
+    .menu ul {
+        column-gap: 6px;
+    }
+
+    .menu a {
+        font-size: 0.7rem;
+    }
+
+    .name,
+    .name h1 {
+        font-size: 1.35rem;
     }
 }
 
