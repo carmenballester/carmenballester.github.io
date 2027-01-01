@@ -20,6 +20,7 @@
     --paper: #FFFFFF;
     --pencil: #5A717B;  /* for what should go unnoticed */
     --tint: #A3D1E7;
+    --sage: #84BEAC;  /* accents only: borders and fills without text */
 
     --hand: 'Letra de Carmen', 'Comic Sans MS', cursive;
     --ink-stroke: url('./imgs/strokes/ink.svg');
@@ -962,9 +963,8 @@ ul.doodles {
 }
 
 .cv h3 {
-    font-family: var(--hand);
-    font-size: 1.4rem;
-    line-height: 1.2;
+    font-size: 1.1rem;
+    line-height: 1.3;
     color: var(--highlight);
 }
 
@@ -1058,7 +1058,7 @@ ul.doodles {
 }
 
 .stop-now::before {
-    background-color: #84BEAC;
+    background-color: var(--sage);
 }
 
 .sketch img {
@@ -1076,9 +1076,14 @@ ul.doodles {
 }
 
 .when {
+    width: fit-content;
+    margin-bottom: 6px;
+    padding: 0 10px;
+    border: 1px solid var(--sage);
+    border-radius: 3px 10px 4px 12px / 10px 3px 12px 4px;
+    background-color: color-mix(in srgb, var(--tint) 35%, transparent);
     font-size: 0.9rem;
-    line-height: 27px;  /* level with the dot */
-    color: var(--pencil);
+    line-height: 25px;  /* with the border, level with the dot */
 }
 
 .cv .meta {
@@ -1102,6 +1107,17 @@ ul.doodles {
 
 .cv .card > p {
     grid-column: 1 / -1;
+}
+
+/* A little warmth; full ink on the fill keeps the small print readable */
+.cv .card {
+    border-left: 6px solid var(--sage);
+    background-color: color-mix(in srgb, var(--tint) 30%, transparent);
+}
+
+.cv .card-date,
+.cv .card-meta {
+    color: var(--ink);
 }
 
 .paper {
