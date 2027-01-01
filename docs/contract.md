@@ -29,7 +29,7 @@ Palette (tokens in `style.css`):
 ## Technical constraints
 
 - Static HTML/CSS/JS for GitHub Pages. No build step, no external JS frameworks.
-- Shared 1-row header on every page: all nav links on the left (`Projects`, `CV`, `About me`, `Alumni`, `Contact`), `Carmen Ballester` truly centered, and controls on the top right (single `ES`/`EN` toggle button showing the target language like the sun/moon toggle, dark/light toggle, plus pause/play on `index.html`). On phone (`<= 700px`), menu button on the left, name centered, controls on the right.
+- Shared 1-row header on every page: all nav links on the left (`Projects`, `CV`, `Alumni`, `About me`, `Contact`), `Carmen Ballester` truly centered, and controls on the top right (single `ES`/`EN` toggle button showing the target language like the sun/moon toggle, dark/light toggle, plus pause/play on `index.html`). On phone (`<= 700px`), menu button on the left, name centered, controls on the right.
 - `Contact` points to `./contact.html`, the link hub that replaces Linktree. Its URL is printed in poster QR codes: never rename or move it. The conference links are swapped in its spotlight cards with `tools/conference.mjs`, which generates the block between the `conference:start` / `conference:end` markers.
 - Theme and language persist in `localStorage` (`scripts/prefs.js`).
 - Pages stay readable without JavaScript.
