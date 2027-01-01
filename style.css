@@ -416,8 +416,7 @@ ul.doodles {
 }
 
 .hub a,
-.cv a,
-.project-text a {
+.cv a {
     overflow-wrap: anywhere;
     text-decoration: none;
     color: var(--highlight);
@@ -461,10 +460,7 @@ ul.doodles {
 .hub a:focus-visible .stroke,
 .cv a:hover .stroke,
 .cv a:active .stroke,
-.cv a:focus-visible .stroke,
-.project-text a:hover .stroke,
-.project-text a:active .stroke,
-.project-text a:focus-visible .stroke {
+.cv a:focus-visible .stroke {
     background-image: var(--stroke);
     background-size: 100% 0.45em;
 }
@@ -1222,92 +1218,181 @@ ul.doodles {
     }
 }
 
-/* A lab figure: ink border, a thin tinted mount and the drawing, photo or video inside */
+/* A video in a hand-drawn ink border. Black, like the YouTube player that goes inside */
+.screen {
+    position: relative;  /* the seal hangs from here, because the frame cuts what sticks out */
+}
+
 .frame {
-    --mount: 8px;
     position: relative;
-    aspect-ratio: 16 / 10;
+    aspect-ratio: 16 / 9;
     overflow: hidden;
-    padding: var(--mount);
     border: 1.5px solid var(--highlight);
     border-radius: 3px 10px 4px 12px / 10px 3px 12px 4px;
-    background:
-        linear-gradient(var(--background), var(--background)) content-box,
-        linear-gradient(var(--tint), var(--tint)) padding-box;
+    background-color: #0B0D0F;
 }
 
 .project:nth-of-type(even) .frame {
     border-radius: 11px 4px 9px 3px / 4px 12px 3px 10px;
 }
 
-/* Graph paper */
-.blueprint {
-    background:
-        repeating-linear-gradient(var(--tint) 0 1px, transparent 1px 20px) content-box,
-        repeating-linear-gradient(90deg, var(--tint) 0 1px, transparent 1px 20px) content-box,
-        linear-gradient(var(--background), var(--background)) content-box,
-        linear-gradient(var(--tint), var(--tint)) padding-box;
+/* One video per slide: swipe or scroll sideways. scripts/projects.js adds arrows */
+.slides {
+    display: flex;
+    height: 100%;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;  /* swiping past the end does not leave the page */
+    scroll-snap-type: x mandatory;
+    list-style: none;
 }
 
-/* Photos and videos fill the mount and are cropped; drawings are shown whole */
-.frame > *,
-.frame > a > * {
+.slides:focus-visible {
+    outline-color: #F3F1F2;
+    outline-offset: -5px;  /* outside it would be cut by the frame */
+}
+
+.turns .slides {
+    scrollbar-width: none;  /* the arrows and the counter replace it */
+}
+
+.turns .slides::-webkit-scrollbar {
+    display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .slides {
+        scroll-behavior: smooth;
+    }
+}
+
+.slide {
+    position: relative;
+    flex: 0 0 100%;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+}
+
+.slide > iframe {
     position: absolute;
-    top: var(--mount);
-    left: var(--mount);
-    width: calc(100% - 2 * var(--mount));
-    height: calc(100% - 2 * var(--mount));
-    object-fit: cover;
-}
-
-.frame > a > img {
-    top: 0;
-    left: 0;
+    inset: 0;
     width: 100%;
     height: 100%;
+    border: 0;
 }
 
-.frame > a:focus-visible {
-    outline-offset: -4px;  /* outside it would be cut by the frame */
-}
-
-.frame > .drawing {
-    padding: 4%;
-    object-fit: contain;
-}
-
-.frame > .faint {
-    opacity: 0.22;
-}
-
-.frame .play {
+.slide > .play {
+    position: absolute;
     top: 50%;
     left: 50%;
-    width: 72px;
-    height: 72px;
     transform: translate(-50%, -50%);
-    color: var(--highlight);
+    color: #F3F1F2;  /* same in both themes: the video is always black */
+    opacity: 0.75;
 }
 
-.play-disc {
-    fill: var(--background);
+/* The project's doodle, as a paper sticker over a bottom corner of the video.
+   It hangs out less than the page margin, so it never makes the page scroll sideways */
+.seal {
+    --seal: clamp(84px, 24%, 116px);
+    position: absolute;
+    right: -12px;
+    bottom: -30px;
+    width: var(--seal);
+    padding: 7px 9px;
+    border: 1.5px solid var(--highlight);
+    border-radius: 14px 9px 16px 10px / 10px 15px 9px 14px;
+    background-color: var(--background);
+    box-shadow: 0 0 0 4px var(--background);  /* halo: sets it apart from the black */
+    transform: rotate(5deg);
+    pointer-events: none;  /* clicks go through to the video controls */
 }
 
-.crop {
+.project:nth-of-type(even) .seal {
+    right: auto;
+    left: -12px;
+    transform: rotate(-5deg);
+}
+
+.seal img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* Arrows and counter, on the side away from the seal */
+.turn {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-left: -6px;  /* lines the arrow up with the frame */
     color: var(--pencil);
 }
 
+.turn[hidden] {
+    display: none;
+}
+
+.project:nth-of-type(even) .turn {
+    justify-content: flex-end;
+    margin: 0 -6px 0 0;
+}
+
+.turn button {
+    display: grid;
+    place-items: center;
+    width: 44px;  /* easy to tap */
+    height: 44px;
+    border: 0;
+    background: none;
+    color: var(--highlight);
+    cursor: pointer;
+}
+
+.turn button[aria-disabled="true"] {
+    opacity: 0.3;
+    cursor: default;
+}
+
+.turn .count {
+    min-width: 3.4em;
+    font-size: 0.85rem;
+    text-align: center;
+    color: inherit;
+}
+
+/* The caption leaves room for the seal */
 .plate figcaption {
+    min-height: 2.8em;
     margin-top: 10px;
+    padding-right: clamp(92px, 24% + 8px, 124px);
     font-size: 0.85rem;
     color: var(--pencil);
 }
 
-.accent {
+.project:nth-of-type(even) figcaption {
+    padding-right: 0;
+    padding-left: clamp(92px, 24% + 8px, 124px);
+}
+
+.plate figcaption span {
     display: block;
-    width: auto;
-    height: 84px;
-    margin-bottom: 8px;
+}
+
+/* With arrows, the caption goes below the seal and only the active one shows.
+   They share one cell, so changing video never moves the page */
+.project .turn:not([hidden]) + figcaption {
+    display: grid;
+    min-height: 0;
+    margin-top: 2px;
+    padding: 0;
+}
+
+.turns figcaption span {
+    grid-area: 1 / 1;
+    visibility: hidden;
+}
+
+.turns figcaption .active {
+    visibility: visible;
 }
 
 .projects h2 {
@@ -1319,23 +1404,6 @@ ul.doodles {
     width: fit-content;
     margin-bottom: 8px;
 }
-
-.project-text .paper-links {
-    row-gap: 0;  /* the tap height already sets the lines apart */
-    margin-top: 10px;
-    list-style: none;
-}
-
-/* Nine links, nine strokes */
-.paper-links li:nth-child(1) { --stroke: url('./imgs/strokes/cv.svg'); }
-.paper-links li:nth-child(2) { --stroke: url('./imgs/strokes/line-6.svg'); }
-.paper-links li:nth-child(3) { --stroke: url('./imgs/strokes/line-8.svg'); }
-.project:nth-of-type(2) li:nth-child(1) { --stroke: url('./imgs/strokes/line-9.svg'); }
-.project:nth-of-type(2) li:nth-child(2) { --stroke: url('./imgs/strokes/about.svg'); }
-.project:nth-of-type(2) li:nth-child(3) { --stroke: url('./imgs/strokes/line-10.svg'); }
-.project:nth-of-type(3) li:nth-child(1) { --stroke: url('./imgs/strokes/line-7.svg'); }
-.project:nth-of-type(3) li:nth-child(2) { --stroke: url('./imgs/strokes/line-12.svg'); }
-.project:nth-of-type(3) li:nth-child(3) { --stroke: url('./imgs/strokes/contact.svg'); }
 
 @media (max-width: 700px) {
     .projects {

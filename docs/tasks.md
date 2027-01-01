@@ -40,3 +40,4 @@ Every task also requires `node tests/check.mjs` to exit 0.
 
 - [ ] S6.1 Replace structural placeholders in `projects.html`, `cv.html`, `about.html`, and `contact.html` with owner-provided content (EN/ES). Check: `node tests/check.mjs --i18n` exits 0.
 - [ ] S6.2 Replace provisional SVGs with final hand-drawn / photo-derived technical doodles (light + dark pairs). Check: `node tests/check.mjs` exits 0.
+- [ ] S6.3 Record/polish better demo videos for the 3 projects and embed the YouTube links in `projects.html` (`<iframe>` inside each `.slide`, with a `title` in EN/ES). Check: `node tests/check.mjs --i18n` exits 0.

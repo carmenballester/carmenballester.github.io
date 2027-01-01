@@ -15,6 +15,7 @@
     <link rel="stylesheet" href="./style.css">
     <script src="./scripts/menu.js" defer></script>
     <script src="./scripts/controls.js" defer></script>
+    <script src="./scripts/projects.js" defer></script>
 </head>
 <body>
 
@@ -57,89 +58,137 @@
 
     <!-- One article per research line. The figure always comes first in the HTML; wide screens mirror every other row -->
 
+    <!-- VIDEOS: to show a real one, replace the .play drawing of its .slide with this (put the video's id in VIDEO_ID):
+         <iframe src="https://www.youtube-nocookie.com/embed/VIDEO_ID" title="Describe the video" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+         One .slide per video, and one <span> per video in the figcaption, in the same order (Spanish text in scripts/controls.js).
+         A project with several videos also needs the .turn block (arrows and counter) -->
+
     <!-- PROJECT 1 -->
     <article class="project" aria-labelledby="muscles">
         <figure class="plate">
-            <!-- VIDEO: nothing plays yet. Replace everything inside .frame with one of these:
-                 a) MP4 file, with a poster image shown until it is played:
-                    <video src="./videos/sma.mp4" poster="./imgs/projects/sma.jpg" controls muted loop playsinline preload="none"></video>
-                 b) YouTube, as a thumbnail that links to the video (no iframe). Keep the .play drawing inside the link:
-                    <a href="https://youtu.be/VIDEO_ID"><img src="./imgs/projects/sma.jpg" alt="Play the SMA demo" data-i18n-alt="projects.muscles.alt"> (.play svg) </a>
-                 Any new data-i18n-alt key needs its Spanish text in scripts/controls.js -->
-            <div class="frame blueprint">
-                <img class="drawing faint for-light" src="./imgs/doodles/actuator.svg" width="220" height="200" alt="">
-                <img class="drawing faint for-dark" src="./imgs/doodles/dark/actuator.svg" width="220" height="200" alt="" loading="lazy">
-                <svg class="play" viewBox="0 0 72 72" width="72" height="72" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path class="play-disc" d="M37 5C55 5.4 67.4 18.6 67 36.6C66.6 54.4 53.4 67.3 35.4 67C17.6 66.6 4.8 53.6 5 35.6C5.3 17.8 18.6 4.6 37 5Z"/>
-                    <path d="M29.4 23.2C36 27.2 42.600 31.300 49 35.800C42.700 40.400 36.200 44.700 29.700 48.800C29 40.300 29 31.700 29.400 23.200Z"/>
-                </svg>
+            <div class="screen">
+                <div class="frame">
+                    <ul class="slides" tabindex="0" aria-label="Videos" data-i18n-label="projects.videos">
+                        <li class="slide">
+                            <svg class="play" viewBox="0 0 72 72" width="56" height="56" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M37 5C55 5.4 67.4 18.6 67 36.6C66.6 54.4 53.4 67.3 35.4 67C17.6 66.6 4.8 53.6 5 35.6C5.3 17.8 18.6 4.6 37 5Z"/>
+                                <path fill="currentColor" d="M29.4 23.2C36 27.2 42.6 31.3 49 35.8C42.7 40.4 36.2 44.7 29.7 48.8C29 40.3 29 31.7 29.4 23.2Z"/>
+                            </svg>
+                        </li>
+                        <li class="slide">
+                            <svg class="play" viewBox="0 0 72 72" width="56" height="56" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M37 5C55 5.4 67.4 18.6 67 36.6C66.6 54.4 53.4 67.3 35.4 67C17.6 66.6 4.8 53.6 5 35.6C5.3 17.8 18.6 4.6 37 5Z"/>
+                                <path fill="currentColor" d="M29.4 23.2C36 27.2 42.6 31.3 49 35.8C42.7 40.4 36.2 44.7 29.7 48.8C29 40.3 29 31.7 29.4 23.2Z"/>
+                            </svg>
+                        </li>
+                    </ul>
+                </div>
+                <div class="seal">
+                    <img class="for-light" src="./imgs/doodles/actuator.svg" width="220" height="200" alt="">
+                    <img class="for-dark" src="./imgs/doodles/dark/actuator.svg" width="220" height="200" alt="" loading="lazy">
+                </div>
             </div>
-            <figcaption data-i18n="projects.muscles.caption">Fig. 1 — Video demo placeholder · SMA test bench</figcaption>
+            <div class="turn" hidden>
+                <button type="button" aria-label="Previous video" data-i18n-label="projects.previous">
+                    <svg viewBox="0 0 32 24" width="32" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M28 11.6C20.5 12.7 12.5 11.5 4.4 12.3M11.2 5.2C9.2 7.9 6.9 10.3 4.4 12.3C7.1 14 9.6 16.2 11.8 18.9"/></svg>
+                </button>
+                <span class="count" role="status"></span>
+                <button type="button" aria-label="Next video" data-i18n-label="projects.next">
+                    <svg viewBox="0 0 32 24" width="32" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.4C11.5 11.3 19.5 12.5 27.6 11.7M20.8 5.1C22.8 7.8 25.1 9.9 27.6 11.7C24.9 13.6 22.4 16 20.3 18.8"/></svg>
+                </button>
+            </div>
+            <figcaption>
+                <span data-i18n="projects.muscles.caption">Fig. 1 — Video placeholder · Bio-inspired SMA actuator</span>
+                <span data-i18n="projects.muscles.caption2">Fig. 1 — Video placeholder · Second video</span>
+            </figcaption>
         </figure>
         <div class="project-text">
-            <img class="accent for-light" src="./imgs/doodles/actuator.svg" width="220" height="200" alt="">
-            <img class="accent for-dark" src="./imgs/doodles/dark/actuator.svg" width="220" height="200" alt="" loading="lazy">
-            <h2 id="muscles" data-i18n="projects.muscles.title">Self-sensing SMA Artificial Muscles</h2>
+            <h2 id="muscles" data-i18n="projects.muscles.title">Bio-inspired SMA Actuators</h2>
             <p class="tag" data-i18n="projects.placeholder">Placeholder text</p>
-            <p data-i18n="projects.muscles.text">Two or three sentences about artificial muscles made with shape memory alloy (SMA) wires. First, the problem they solve. Then, how the same wires can move and sense at once.</p>
-            <ul class="paper-links" aria-label="Related papers" data-i18n-label="projects.papers">
-                <li><a href="https://doi.org/10.1088/1361-665X/ae3aec"><span class="stroke" lang="en">Smart Mater. Struct. 2026</span> <span aria-hidden="true">↗</span></a></li>
-                <li><a href="https://doi.org/10.1109/RoboSoft63089.2025.11020938"><span class="stroke" lang="en">IEEE RoboSoft 2025</span> <span aria-hidden="true">↗</span></a></li>
-                <li><a href="https://doi.org/10.3390/act12040159"><span class="stroke" lang="en">Actuators 2023</span> <span aria-hidden="true">↗</span></a></li>
-            </ul>
+            <p data-i18n="projects.muscles.text">Two or three sentences about actuators made with shape memory alloy (SMA) wires and inspired by living muscles. First, the problem they solve. Then, what they take from biology.</p>
         </div>
     </article>
 
     <!-- PROJECT 2 -->
     <article class="project" aria-labelledby="textiles">
         <figure class="plate">
-            <!-- PHOTO: replace everything inside .frame with one image. It is cropped to fill the frame:
-                 <img src="./imgs/projects/sensor.jpg" width="1600" height="1000" alt="Describe the photo" data-i18n-alt="projects.textiles.alt">
-                 Update the Spanish alt in scripts/controls.js too -->
-            <div class="frame">
-                <img class="drawing for-light" src="./imgs/doodles/elbow.svg" width="240" height="200" alt="Drawing of an arm bending at the elbow" data-i18n-alt="projects.textiles.alt">
-                <img class="drawing for-dark" src="./imgs/doodles/dark/elbow.svg" width="240" height="200" alt="Drawing of an arm bending at the elbow" data-i18n-alt="projects.textiles.alt" loading="lazy">
-                <svg class="crop" viewBox="0 0 160 100" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 4" aria-hidden="true">
-                    <path vector-effect="non-scaling-stroke" d="M8 24V8H24M136 8H152V24M152 76V92H136M24 92H8V76"/>
-                </svg>
+            <div class="screen">
+                <div class="frame">
+                    <ul class="slides" tabindex="0" aria-label="Videos" data-i18n-label="projects.videos">
+                        <li class="slide">
+                            <svg class="play" viewBox="0 0 72 72" width="56" height="56" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M37 5C55 5.4 67.4 18.6 67 36.6C66.6 54.4 53.4 67.3 35.4 67C17.6 66.6 4.8 53.6 5 35.6C5.3 17.8 18.6 4.6 37 5Z"/>
+                                <path fill="currentColor" d="M29.4 23.2C36 27.2 42.6 31.3 49 35.8C42.7 40.4 36.2 44.7 29.7 48.8C29 40.3 29 31.7 29.4 23.2Z"/>
+                            </svg>
+                        </li>
+                        <li class="slide">
+                            <svg class="play" viewBox="0 0 72 72" width="56" height="56" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M37 5C55 5.4 67.4 18.6 67 36.6C66.6 54.4 53.4 67.3 35.4 67C17.6 66.6 4.8 53.6 5 35.6C5.3 17.8 18.6 4.6 37 5Z"/>
+                                <path fill="currentColor" d="M29.4 23.2C36 27.2 42.6 31.3 49 35.8C42.7 40.4 36.2 44.7 29.7 48.8C29 40.3 29 31.7 29.4 23.2Z"/>
+                            </svg>
+                        </li>
+                        <li class="slide">
+                            <svg class="play" viewBox="0 0 72 72" width="56" height="56" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M37 5C55 5.4 67.4 18.6 67 36.6C66.6 54.4 53.4 67.3 35.4 67C17.6 66.6 4.8 53.6 5 35.6C5.3 17.8 18.6 4.6 37 5Z"/>
+                                <path fill="currentColor" d="M29.4 23.2C36 27.2 42.6 31.3 49 35.8C42.7 40.4 36.2 44.7 29.7 48.8C29 40.3 29 31.7 29.4 23.2Z"/>
+                            </svg>
+                        </li>
+                    </ul>
+                </div>
+                <div class="seal">
+                    <img class="for-light" src="./imgs/doodles/sensor.svg" width="250" height="200" alt="">
+                    <img class="for-dark" src="./imgs/doodles/dark/sensor.svg" width="250" height="200" alt="" loading="lazy">
+                </div>
             </div>
-            <figcaption data-i18n="projects.textiles.caption">Fig. 2 — Photo placeholder · Sewn strain sensor on arm</figcaption>
+            <div class="turn" hidden>
+                <button type="button" aria-label="Previous video" data-i18n-label="projects.previous">
+                    <svg viewBox="0 0 32 24" width="32" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M28 11.6C20.5 12.7 12.5 11.5 4.4 12.3M11.2 5.2C9.2 7.9 6.9 10.3 4.4 12.3C7.1 14 9.6 16.2 11.8 18.9"/></svg>
+                </button>
+                <span class="count" role="status"></span>
+                <button type="button" aria-label="Next video" data-i18n-label="projects.next">
+                    <svg viewBox="0 0 32 24" width="32" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.4C11.5 11.3 19.5 12.5 27.6 11.7M20.8 5.1C22.8 7.8 25.1 9.9 27.6 11.7C24.9 13.6 22.4 16 20.3 18.8"/></svg>
+                </button>
+            </div>
+            <figcaption>
+                <span data-i18n="projects.textiles.caption">Fig. 2 — Video placeholder · Wearable strain sensor</span>
+                <span data-i18n="projects.textiles.caption2">Fig. 2 — Video placeholder · Second video</span>
+                <span data-i18n="projects.textiles.caption3">Fig. 2 — Video placeholder · Third video</span>
+            </figcaption>
         </figure>
         <div class="project-text">
-            <img class="accent for-light" src="./imgs/doodles/sensor.svg" width="250" height="200" alt="">
-            <img class="accent for-dark" src="./imgs/doodles/dark/sensor.svg" width="250" height="200" alt="" loading="lazy">
             <h2 id="textiles" data-i18n="projects.textiles.title">Wearable Textile Sensors &amp; Motion Tracking</h2>
             <p class="tag" data-i18n="projects.placeholder">Placeholder text</p>
             <p data-i18n="projects.textiles.text">Two or three sentences about strain sensors sewn into fabric. First, what they measure and why they are worn. Then, how they follow the movement of the body.</p>
-            <ul class="paper-links" aria-label="Related papers" data-i18n-label="projects.papers">
-                <li><a href="https://doi.org/10.1109/BioRob66782.2026.11681312"><span class="stroke" lang="en">IEEE BioRob 2026</span> <span aria-hidden="true">↗</span></a></li>
-                <li><a href="https://doi.org/10.1016/j.sna.2024.115058"><span class="stroke" lang="en">Sensors &amp; Actuators A 2024</span> <span aria-hidden="true">↗</span></a></li>
-                <li><a href="https://doi.org/10.64117/simposioscea.v2i2.217"><span class="stroke" lang="en">RBVM 2026</span> <span aria-hidden="true">↗</span></a></li>
-            </ul>
         </div>
     </article>
 
     <!-- PROJECT 3 -->
     <article class="project" aria-labelledby="modeling">
         <figure class="plate">
-            <!-- DIAGRAM: no photo or video needed. Keep class="drawing", so that it is shown whole, and a light and a dark version -->
-            <div class="frame">
-                <img class="drawing for-light" src="./imgs/doodles/uncertainty.svg" width="260" height="200" alt="Drawing of a model curve with its uncertainty band" data-i18n-alt="projects.modeling.alt">
-                <img class="drawing for-dark" src="./imgs/doodles/dark/uncertainty.svg" width="260" height="200" alt="Drawing of a model curve with its uncertainty band" data-i18n-alt="projects.modeling.alt" loading="lazy">
+            <div class="screen">
+                <div class="frame">
+                    <ul class="slides">
+                        <li class="slide">
+                            <svg class="play" viewBox="0 0 72 72" width="56" height="56" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M37 5C55 5.4 67.4 18.6 67 36.6C66.6 54.4 53.4 67.3 35.4 67C17.6 66.6 4.8 53.6 5 35.6C5.3 17.8 18.6 4.6 37 5Z"/>
+                                <path fill="currentColor" d="M29.4 23.2C36 27.2 42.6 31.3 49 35.8C42.7 40.4 36.2 44.7 29.7 48.8C29 40.3 29 31.7 29.4 23.2Z"/>
+                            </svg>
+                        </li>
+                    </ul>
+                </div>
+                <div class="seal">
+                    <img class="for-light" src="./imgs/doodles/uncertainty.svg" width="260" height="200" alt="">
+                    <img class="for-dark" src="./imgs/doodles/dark/uncertainty.svg" width="260" height="200" alt="" loading="lazy">
+                </div>
             </div>
-            <figcaption data-i18n="projects.modeling.caption">Fig. 3 — Epistemic uncertainty &amp; physical limits</figcaption>
+            <figcaption>
+                <span data-i18n="projects.modeling.caption">Fig. 3 — Video placeholder · POMDP with uncertainty on SMA bench</span>
+            </figcaption>
         </figure>
         <div class="project-text">
-            <img class="accent for-light" src="./imgs/doodles/nylon.svg" width="300" height="200" alt="">
-            <img class="accent for-dark" src="./imgs/doodles/dark/nylon.svg" width="300" height="200" alt="" loading="lazy">
-            <h2 id="modeling" data-i18n="projects.modeling.title">Uncertainty-Aware Sensor Modeling</h2>
+            <h2 id="modeling" data-i18n="projects.modeling.title">Self-Sensing &amp; Uncertainty-Aware Control</h2>
             <p class="tag" data-i18n="projects.placeholder">Placeholder text</p>
-            <p data-i18n="projects.modeling.text">Two or three sentences about models that turn a sensor signal into a measurement. First, why soft sensors are hard to model. Then, what is gained when the model also says how sure it is.</p>
-            <ul class="paper-links" aria-label="Related papers" data-i18n-label="projects.papers">
-                <li><a href="https://doi.org/10.1109/JSEN.2026.3757425"><span class="stroke" lang="en">IEEE Sensors Journal 2026</span> <span aria-hidden="true">↗</span></a></li>
-                <li><a href="https://doi.org/10.1016/j.sna.2025.117216"><span class="stroke" lang="en">Sensors &amp; Actuators A 2025</span> <span aria-hidden="true">↗</span></a></li>
-                <li><a href="https://doi.org/10.1016/j.neucom.2025.129455"><span class="stroke" lang="en">Neurocomputing 2025</span> <span aria-hidden="true">↗</span></a></li>
-            </ul>
+            <p data-i18n="projects.modeling.text">Two or three sentences about SMA wires that sense their own movement, and about controllers that know how sure they are. First, why this is hard. Then, what is gained when uncertainty is part of the control.</p>
         </div>
     </article>
 </main>
