@@ -27,7 +27,6 @@ const TEXTS = {
         'about.photo.2022': 'Polaroid de 2022: Carmen en el laboratorio, con una celda cristalina de Nitinol',
         'cv.heading': 'Mi recorrido',
         'cv.summary': 'Investigación predoctoral en robótica blanda: músculos artificiales, sensores wearables y el control que los conecta.',
-        'cv.jump': 'Secciones del CV',
         'cv.journey': 'Trayectoria',
         'cv.publications': 'Publicaciones',
         'cv.present': 'actualidad',

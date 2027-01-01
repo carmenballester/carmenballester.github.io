@@ -941,10 +941,6 @@ ul.doodles {
     scroll-margin-top: 80px;  /* clear of the sticky header */
 }
 
-.cv .jump + section {
-    margin-top: 32px;
-}
-
 .cv h3 {
     font-size: 1.1rem;
     line-height: 1.3;
@@ -970,23 +966,9 @@ ul.doodles {
     margin-top: 8px;
 }
 
-.jump ul {
-    display: flex;
-    flex-wrap: wrap;
-    column-gap: 28px;
-    margin-top: 8px;
-}
-
-.jump a {
-    display: flex;
-    align-items: center;
-    min-height: 44px;
-}
-
-/* Each section and each link gets a different stroke */
+/* Each section and paper gets a different stroke */
 .cv { --stroke: url('./imgs/strokes/cv.svg'); }
 #publications { --stroke: url('./imgs/strokes/line-7.svg'); }
-.jump li:nth-child(2),
 .paper:nth-child(5n + 1) { --stroke: url('./imgs/strokes/line-6.svg'); }
 .paper:nth-child(5n + 2) { --stroke: url('./imgs/strokes/line-8.svg'); }
 .paper:nth-child(5n + 3) { --stroke: url('./imgs/strokes/line-10.svg'); }
