@@ -1121,20 +1121,24 @@ ul.doodles {
 /* ----- PROJECTS ----- */
 
 /* A lookbook: rows of videos and photos with different columns, all as wide as the page. No frames */
-.projects {
+.projects,
+.lightbox {
     --still: #E6E3E4;
+}
+
+.projects {
     --gap: 16px;
     max-width: 1160px;
     margin: 0 auto;
     padding: 48px 40px 140px;
 }
 
-:root[data-theme="dark"] .projects {
+:root[data-theme="dark"] :is(.projects, .lightbox) {
     --still: #172E3A;
 }
 
 @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) .projects {
+    :root:not([data-theme="light"]) :is(.projects, .lightbox) {
         --still: #172E3A;
     }
 }
@@ -1187,8 +1191,8 @@ ul.doodles {
     object-fit: cover;
 }
 
-/* Lab photos, gently matched to the palette; true colors in the lightbox */
-.projects .still img {
+/* Lab photos, gently matched to the palette; true colors in the lightbox. Drawings already use it */
+.projects .still img:not(.for-light, .for-dark) {
     filter: saturate(0.88) contrast(1.03);
 }
 
@@ -1383,6 +1387,13 @@ img.lightbox-media {
 /* Transparent cutouts need a light backing on the dark backdrop */
 .lightbox img.lightbox-media[src$=".png"] {
     background-color: #E6E3E4;
+}
+
+/* Drawings grow to the same size as a photo, on the background of their theme */
+img.lightbox-media.drawing {
+    width: min(92vw, 82vh * 3 / 4);
+    height: auto;
+    background-color: var(--still);
 }
 
 /* Stand-in: as large as a photo of that shape could be */

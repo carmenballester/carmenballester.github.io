@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400" width="300" height="400" fill="none" stroke="#F3F1F2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Substrate fabric -->
+  <path d="M20 198H280V246H20Z" fill="#3384A9" fill-opacity="0.35" stroke="none"/>
+  <!-- Take-up lever -->
+  <path d="M170.5 39.5C150 40 126 46 107 55a6 6 0 0 0 5 11C130 58 148 55 167 56A11 11 0 1 0 170.5 39.5Z"/>
+  <circle cx="176" cy="49" r="4"/>
+  <!-- Thread spool -->
+  <circle cx="238" cy="116" r="26"/>
+  <circle cx="238" cy="116" r="11"/>
+  <circle cx="238" cy="116" r="4" fill="#F3F1F2" stroke="none"/>
+  <!-- Needle -->
+  <path d="M176 126H188V170L185.5 179V282L182 294L178.5 282V179L176 170Z"/>
+  <!-- Bobbin and its hook -->
+  <path d="M204.7 321.7A37 37 0 1 0 214.8 362.7"/>
+  <circle cx="180" cy="350" r="7"/>
+  <!-- Conductive bobbin thread -->
+  <g stroke="#84BEAC" stroke-width="3.5">
+    <circle cx="180" cy="350" r="23"/>
+    <circle cx="180" cy="350" r="15" stroke-width="2"/>
+    <path d="M20 246H26.5q3 0 3 -3V220a5 5 0 0 1 10 0V243q0 3 3 3H58.5q3 0 3 -3V220a5 5 0 0 1 10 0V243q0 3 3 3H90.5q3 0 3 -3V220a5 5 0 0 1 10 0V243q0 3 3 3H122.5q3 0 3 -3V220a5 5 0 0 1 10 0V240C135.5 266 162 264 164 292C165 312 157 326 157 350"/>
+  </g>
+  <!-- Needle thread -->
+  <g stroke-width="2.5">
+    <path d="M264 20V116A26 26 0 0 1 214.6 127.4L176 49L194 126V244C194 258 186 263 182 274"/>
+    <path d="M20 198H21.5q3 0 3 3V224a5 5 0 0 0 10 0V201q0 -3 3 -3H53.5q3 0 3 3V224a5 5 0 0 0 10 0V201q0 -3 3 -3H85.5q3 0 3 3V224a5 5 0 0 0 10 0V201q0 -3 3 -3H117.5q3 0 3 3V224a5 5 0 0 0 10 0V201q0 -3 3 -3H165q3 0 3 3V246C168 262 149 274 150 291C151 306 172 302 182 274"/>
+  </g>
+  <!-- Where the bobbin thread passes over the needle thread -->
+  <path d="M29.5 233V225M61.5 233V225M93.5 233V225M125.5 233V225M152.3 268.3C155.8 271.7 159.1 275.5 161.4 280.6" stroke="#84BEAC" stroke-width="3.5" stroke-linecap="butt"/>
+</svg>

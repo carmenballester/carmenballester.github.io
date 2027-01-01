@@ -7,12 +7,15 @@ if (lightbox?.showModal) {
 
     // A copy of the photo, uncropped; or, until it arrives, an empty frame of the same shape
     const enlarge = (screen) => {
-        const photo = screen.querySelector('img');
+        // A light and dark pair: the one that the theme shows
+        const photos = [...screen.querySelectorAll('img')];
+        const photo = photos.find((img) => getComputedStyle(img).display !== 'none') ?? photos[0];
         const large = document.createElement(photo ? 'img' : 'div');
         large.className = 'lightbox-media';
         if (photo) {
             large.src = photo.currentSrc || photo.src;
             large.alt = photo.alt;
+            if (photo.matches('.for-light, .for-dark')) large.classList.add('drawing');
         } else {
             large.style.setProperty('--ratio', screen.clientWidth / screen.clientHeight);
             large.textContent = screen.querySelector('span')?.textContent ?? '';
