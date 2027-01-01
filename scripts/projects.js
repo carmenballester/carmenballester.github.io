@@ -3,7 +3,6 @@ const lightbox = document.querySelector('.lightbox');
 
 if (lightbox?.showModal) {
     const figure = lightbox.querySelector('figure');
-    const caption = lightbox.querySelector('figcaption');
 
     // A copy of the photo, uncropped; or, until it arrives, an empty frame of the same shape
     const enlarge = (screen) => {
@@ -20,12 +19,12 @@ if (lightbox?.showModal) {
         }
         figure.querySelector('.lightbox-media')?.remove();
         figure.prepend(large);
-        caption.textContent = screen.closest('figure').querySelector('figcaption').textContent;
+        lightbox.setAttribute('aria-label', large.alt || large.textContent);
         lightbox.showModal();
     };
 
     document.querySelectorAll('.still .screen').forEach((screen, index) => {
-        const description = screen.closest('figure').querySelector('figcaption');
+        const description = screen.querySelector('img, span');
         description.id ||= `still-${index + 1}`;
 
         const button = document.createElement('button');
@@ -38,8 +37,8 @@ if (lightbox?.showModal) {
         screen.append(button);
     });
 
-    // Anywhere but the photo and its caption closes: the × and the dark around them. Esc is built in
+    // Anywhere but the photo closes: the × and the dark around them. Esc is built in
     lightbox.addEventListener('click', (event) => {
-        if (!event.target.closest('.lightbox-media, figcaption')) lightbox.close();
+        if (!event.target.closest('.lightbox-media')) lightbox.close();
     });
 }

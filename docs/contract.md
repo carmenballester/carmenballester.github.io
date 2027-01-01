@@ -58,6 +58,7 @@ Palette (tokens in `style.css`):
 
 ## Settled owner decisions
 
+- **No middle dots:** never use `·` (U+00B7) in any text of the site, including `alt`, `aria-label` and `TEXTS.es`. Use a comma, a colon or parentheses. Check: `grep -rn '·' *.html scripts/*.js` finds nothing.
 - **Structure before content:** build layout and structure of Projects, CV and About with clean placeholders first; real copy is added last.
 - **Doodles:** keep the 20 provisional light/dark SVG pairs during structural slices; final hand-drawn / photo-derived technical SVG doodles (light + dark pairs) replace them later.
 - **Branch and deploy:** all work stays local on `html-css`, via isolated task worktrees merged back into it. No merge to `main` and no deploy until the owner explicitly asks.

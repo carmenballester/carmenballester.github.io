@@ -1229,7 +1229,6 @@ ul.doodles {
 }
 
 .still span,
-.media figcaption,
 .project .number {
     font-size: 0.72rem;
     letter-spacing: 0.08em;
@@ -1245,10 +1244,6 @@ ul.doodles {
     line-height: 1;
     letter-spacing: 0;
     color: var(--highlight);
-}
-
-.media figcaption {
-    margin-top: 10px;
 }
 
 /* One line above the row: number, title and tag */
@@ -1299,8 +1294,8 @@ ul.doodles {
     margin: 4px 0 0 auto;
 }
 
-.gallery-more:not([open]) .stroke + .stroke,
-.gallery-more[open] .stroke:first-child {
+.gallery-more:not([open]) summary .stroke + .stroke,
+.gallery-more[open] summary .stroke:first-child {
     display: none;
 }
 
@@ -1333,10 +1328,11 @@ ul.doodles {
     background-size: 100% 0.45em;
 }
 
-/* The last line: where the papers are */
-.results {
-    margin-top: clamp(64px, 7vw, 88px);
-    font-size: 0.9rem;
+/* Under the extra row: where the papers are */
+.gallery-more .results {
+    margin-top: 12px;
+    padding: 0;
+    font-size: 0.85rem;
     line-height: 20px;
     color: var(--pencil);
 }
@@ -1395,14 +1391,6 @@ ul.doodles {
     flex-direction: column;
     align-items: center;
     gap: 12px;
-}
-
-.lightbox figcaption {
-    max-width: 92vw;
-    text-align: center;
-    font-size: 0.8rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
 }
 
 img.lightbox-media {
