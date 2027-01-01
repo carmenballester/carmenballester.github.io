@@ -1013,7 +1013,7 @@ ul.doodles {
     content: '';
     position: absolute;
     top: 6px;
-    left: calc(var(--margin) + var(--gutter) / 2 - 8px);
+    left: calc(var(--margin) + var(--gutter) / 2 - 10px + var(--dot-shift, 0px));  /* 20px wide with its border */
     width: 16px;
     height: 15px;
     border: 2px solid var(--highlight);
@@ -1024,6 +1024,14 @@ ul.doodles {
 .stop-now::before {
     background-color: var(--sage);
 }
+
+/* Each dot strays a little from the line, each in its own way */
+.stop:nth-child(1) { --dot-shift: -2px; }
+.stop:nth-child(2) { --dot-shift: 1.5px; }
+.stop:nth-child(3) { --dot-shift: -0.5px; }
+.stop:nth-child(4) { --dot-shift: 2px; }
+.stop:nth-child(5) { --dot-shift: -1.5px; }
+.stop:nth-child(6) { --dot-shift: 1px; }
 
 .sketch img {
     display: block;
@@ -1142,7 +1150,7 @@ ul.doodles {
     }
 
     .stop::before {
-        left: 0;
+        left: calc(-2px + var(--dot-shift, 0px));
     }
 
     .sketch {
