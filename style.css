@@ -945,9 +945,15 @@ ul.doodles {
     margin-top: 32px;
 }
 
+/* Quiet section labels, so that the title and the journey dates stand out */
 .cv h2 {
     margin-top: 0;
+    font-family: var(--mono);
+    font-size: 0.85rem;
     line-height: 1.6;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--pencil);
 }
 
 .cv h3 {
@@ -1063,11 +1069,14 @@ ul.doodles {
     grid-column: 2;
 }
 
-.when {
+/* Handwritten, like notes above each stop */
+.stop .when {
     margin-bottom: 6px;
-    font-size: 0.85rem;
-    color: var(--pencil);
-    line-height: 27px;  /* level with the dot */
+    padding-top: 2px;  /* level with the dot */
+    font-family: var(--hand);
+    font-size: 1.35rem;
+    line-height: 1.15;
+    color: var(--highlight);
 }
 
 .cv .meta {
