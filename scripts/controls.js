@@ -76,6 +76,8 @@ const TEXTS = {
         'cv.date.sep2026': 'sep 2026',
         'cv.conf.ja47': 'XLVII Jornadas de Automática',
         'cv.place.cordoba': 'Córdoba, España',
+        'cv.date.aug2026': 'ago 2026',
+        'cv.place.edmonton': 'Edmonton, Canadá',
         'cv.conf.cea': 'Simposios del Comité Español de Automática (RBVM2026)',
         'cv.place.bilbao': 'Bilbao, España',
         'cv.date.may2026': 'may. 2026',
