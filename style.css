@@ -1120,9 +1120,10 @@ ul.doodles {
 
 /* ----- PROJECTS ----- */
 
-/* A lookbook: big videos and photos, uneven columns and a lot of empty space. No frames */
+/* A lookbook: rows of videos and photos, all the same height, with different columns. No frames */
 .projects {
     --still: #E6E3E4;
+    --gap: 16px;
     max-width: 1160px;
     margin: 0 auto;
     padding: 48px 40px 140px;
@@ -1139,30 +1140,24 @@ ul.doodles {
 }
 
 .project + .project {
-    margin-top: clamp(110px, 12vw, 150px);
+    margin-top: clamp(88px, 9vw, 104px);
 }
 
+/* Columns follow the proportions of the media (16:9 and 3:4 are 64 to 27), so both end at the same height */
 .spread {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
+    display: grid;
+    gap: var(--gap);
+    align-items: start;
 }
 
-/* 01: wide video, and a photo that starts halfway down it */
-.lead .video { width: 66%; }
-.lead .still { width: 31%; margin-top: 200px; }
+.lead .spread { grid-template-columns: minmax(0, 64fr) minmax(0, 27fr); }
+.pair .spread { grid-template-columns: minmax(0, 27fr) minmax(0, 64fr); }
 
-/* 02: photo first, video a step lower */
-.pair .still { width: 40%; }
-.pair .video { width: 50%; margin-top: 96px; }
-
-/* 03: one video alone in the middle, with its line of text on the same left edge */
+/* One video alone in the middle, as big as the videos of the other rows */
 .solo {
-    width: 66%;
+    width: calc((100% - var(--gap)) * 64 / 91);
     margin-inline: auto;
 }
-
-.solo .video { width: 100%; }
 
 .screen {
     position: relative;
@@ -1216,31 +1211,41 @@ ul.doodles {
     margin-top: 10px;
 }
 
-/* One line under the spread: number, title and notes */
+/* One line above the row: number and title on the left, notes on the right */
 .label {
+    position: relative;
     display: grid;
-    grid-template-columns: auto auto minmax(0, 1fr);
+    grid-template-columns: auto minmax(0, 1fr);
     align-items: baseline;
-    column-gap: 16px;
-    margin-top: 28px;
+    column-gap: 14px;
+    margin-bottom: 4px;
 }
 
 .projects h2 {
     margin: 0;
-    font-size: 1.4rem;
+    padding: 12px 76px 12px 0;  /* room for the notes button */
+    font-family: var(--mono);
+    font-size: 1rem;
+    font-weight: bold;
+    line-height: 20px;
+    letter-spacing: 0.02em;
 }
 
+/* The description opens under the title and pushes the row down */
 .note {
-    margin-left: 12px;
+    grid-column: 2;
 }
 
 /* Looks small, stays easy to tap */
 .note summary {
-    display: inline-block;
+    position: absolute;
+    top: 1px;  /* same baseline as the title */
+    right: 0;
     min-width: 44px;
     padding: 12px 0;
     font-size: 0.8rem;
     line-height: 20px;
+    text-align: right;
     list-style: none;
     color: var(--pencil);
     cursor: pointer;
@@ -1274,50 +1279,25 @@ ul.doodles {
 }
 
 .note p {
-    max-width: 52ch;
-    padding-top: 4px;
-    font-size: 0.9rem;
+    max-width: 72ch;
+    padding: 2px 0 20px;
+    font-size: 0.85rem;
     line-height: 1.6;
 }
 
-/* Phone: one column; photos are narrower and change sides */
+/* Phone: one column, everything full width */
 @media (max-width: 700px) {
     .projects {
         padding: 24px 20px 96px;
     }
 
-    .spread {
-        flex-direction: column;
-        row-gap: 36px;
+    .project .spread {
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: 28px;
     }
 
-    .solo,
-    .project .video {
+    .solo {
         width: 100%;
-    }
-
-    .project .video {
-        margin-top: 0;
-    }
-
-    .project .still {
-        width: 78%;
-        margin-top: 0;
-    }
-
-    .lead .still {
-        margin-left: auto;
-    }
-
-    .label {
-        grid-template-columns: auto minmax(0, 1fr);
-        column-gap: 12px;
-    }
-
-    /* Under the title */
-    .note {
-        grid-column: 2;
-        margin-left: 0;
     }
 }
 

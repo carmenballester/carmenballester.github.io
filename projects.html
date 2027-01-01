@@ -55,8 +55,8 @@
 <main class="projects">
     <h1 class="sr-only" data-i18n="nav.projects">Projects</h1>
 
-    <!-- One article per research line: a spread of videos and photos, and one quiet line under it.
-         The description opens with "Notes +" -->
+    <!-- One article per research line: one quiet line, and under it a row of videos and photos, all the same height.
+         The description opens with "Notes +", between the line and the row -->
 
     <!-- REAL MEDIA: replace what is inside each .screen (the play drawing or the "Photo" word).
          Video (put its id in VIDEO_ID):
@@ -66,6 +66,14 @@
 
     <!-- PROJECT 1 -->
     <article class="project lead" aria-labelledby="muscles">
+        <div class="label">
+            <p class="number">01</p>
+            <h2 id="muscles" data-i18n="projects.muscles.title">Bio-inspired SMA Actuators</h2>
+            <details class="note">
+                <summary><span class="stroke" data-i18n="projects.notes">Notes</span></summary>
+                <p data-i18n="projects.muscles.text">Two or three sentences about actuators made with shape memory alloy (SMA) wires and inspired by living muscles. First, the problem they solve. Then, what they take from biology.</p>
+            </details>
+        </div>
         <div class="spread">
             <figure class="media video">
                 <div class="screen">
@@ -78,18 +86,18 @@
                 <figcaption data-i18n="projects.muscles.photo">Still · Hinge prototype</figcaption>
             </figure>
         </div>
-        <div class="label">
-            <p class="number">01</p>
-            <h2 id="muscles" data-i18n="projects.muscles.title">Bio-inspired SMA Actuators</h2>
-            <details class="note">
-                <summary><span class="stroke" data-i18n="projects.notes">Notes</span></summary>
-                <p data-i18n="projects.muscles.text">Two or three sentences about actuators made with shape memory alloy (SMA) wires and inspired by living muscles. First, the problem they solve. Then, what they take from biology.</p>
-            </details>
-        </div>
     </article>
 
     <!-- PROJECT 2 -->
     <article class="project pair" aria-labelledby="textiles">
+        <div class="label">
+            <p class="number">02</p>
+            <h2 id="textiles" data-i18n="projects.textiles.title">Wearable Textile Sensors</h2>
+            <details class="note">
+                <summary><span class="stroke" data-i18n="projects.notes">Notes</span></summary>
+                <p data-i18n="projects.textiles.text">Two or three sentences about strain sensors sewn into fabric. First, what they measure and why they are worn. Then, how they follow the movement of the body.</p>
+            </details>
+        </div>
         <div class="spread">
             <figure class="media still">
                 <div class="screen"><span data-i18n="projects.photo">Photo · 3:4</span></div>
@@ -102,26 +110,10 @@
                 <figcaption data-i18n="projects.textiles.video">Video · Arm motion tracking</figcaption>
             </figure>
         </div>
-        <div class="label">
-            <p class="number">02</p>
-            <h2 id="textiles" data-i18n="projects.textiles.title">Wearable Textile Sensors</h2>
-            <details class="note">
-                <summary><span class="stroke" data-i18n="projects.notes">Notes</span></summary>
-                <p data-i18n="projects.textiles.text">Two or three sentences about strain sensors sewn into fabric. First, what they measure and why they are worn. Then, how they follow the movement of the body.</p>
-            </details>
-        </div>
     </article>
 
     <!-- PROJECT 3 -->
     <article class="project solo" aria-labelledby="modeling">
-        <div class="spread">
-            <figure class="media video">
-                <div class="screen">
-                    <svg class="play" viewBox="0 0 40 40" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><path d="M12 7L33 20L12 33Z"/></svg>
-                </div>
-                <figcaption data-i18n="projects.modeling.video">Video · Self-sensing SMA wire</figcaption>
-            </figure>
-        </div>
         <div class="label">
             <p class="number">03</p>
             <h2 id="modeling" data-i18n="projects.modeling.title">Self-Sensing &amp; Uncertainty</h2>
@@ -129,6 +121,14 @@
                 <summary><span class="stroke" data-i18n="projects.notes">Notes</span></summary>
                 <p data-i18n="projects.modeling.text">Two or three sentences about SMA wires that sense their own movement, and controllers that know how sure they are. First, why this is hard. Then, what uncertainty adds to the control.</p>
             </details>
+        </div>
+        <div class="spread">
+            <figure class="media video">
+                <div class="screen">
+                    <svg class="play" viewBox="0 0 40 40" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><path d="M12 7L33 20L12 33Z"/></svg>
+                </div>
+                <figcaption data-i18n="projects.modeling.video">Video · Self-sensing SMA wire</figcaption>
+            </figure>
         </div>
     </article>
 </main>
