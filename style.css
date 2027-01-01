@@ -1181,18 +1181,24 @@ ul.doodles {
     aspect-ratio: 4 / 3;
 }
 
+.halves.portraits .screen {
+    aspect-ratio: 3 / 4;
+}
+
 .screen > iframe,
-.screen > img {
+.screen > img,
+.screen > video {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
     border: 0;
     object-fit: cover;
+    display: block;
 }
 
-/* Lab photos, gently matched to the palette; true colors in the lightbox. Drawings already use it */
-.projects .still img:not(.for-light, .for-dark) {
+/* Lab photos, gently matched to the palette; true colors in the lightbox */
+.projects .still img {
     filter: saturate(0.88) contrast(1.03);
 }
 
@@ -1327,6 +1333,32 @@ ul.doodles {
     background-size: 100% 0.45em;
 }
 
+/* The last line: where the papers are */
+.results {
+    margin-top: clamp(64px, 7vw, 88px);
+    font-size: 0.9rem;
+    line-height: 20px;
+    color: var(--pencil);
+}
+
+.results a {
+    display: inline-block;
+    padding: 12px 0;
+    text-decoration: none;
+    color: var(--highlight);
+}
+
+.results .stroke {
+    --stroke: url('./imgs/strokes/projects.svg');
+}
+
+.results a:hover .stroke,
+.results a:active .stroke,
+.results a:focus-visible .stroke {
+    background-image: var(--stroke);
+    background-size: 100% 0.45em;
+}
+
 /* The whole photo is the button */
 .zoom {
     position: absolute;
@@ -1387,13 +1419,6 @@ img.lightbox-media {
 /* Transparent cutouts need a light backing on the dark backdrop */
 .lightbox img.lightbox-media[src$=".png"] {
     background-color: #E6E3E4;
-}
-
-/* Drawings grow to the same size as a photo, on the background of their theme */
-img.lightbox-media.drawing {
-    width: min(92vw, 82vh * 3 / 4);
-    height: auto;
-    background-color: var(--still);
 }
 
 /* Stand-in: as large as a photo of that shape could be */

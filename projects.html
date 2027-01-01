@@ -58,7 +58,7 @@
 
     <!-- One article per research line: one quiet line, and under it a row of videos and photos that end at the same height.
          "More +", under the row, opens the description and one more row.
-         Columns of a row: .video-photo, .photo-video, .thirds (three 3:4 photos), .halves (two 4:3 photos) or nothing (one wide video) -->
+         Columns of a row: .video-photo, .photo-video, .thirds (three 3:4 photos), .halves (two 4:3 photos; with .portraits, 3:4) or nothing (one wide video) -->
 
     <!-- REAL MEDIA: replace what is inside each .screen (the play drawing or the "Photo" word).
          Video (put its id in VIDEO_ID):
@@ -75,13 +75,12 @@
                 <p class="tag">2023 – <span data-i18n="cv.present">present</span></p>
             </div>
         </div>
-        <!-- Real video, inside .screen: <iframe src="https://www.youtube-nocookie.com/embed/VIDEO_ID" title="Describe the video" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe> -->
         <div class="spread video-photo">
             <figure class="media video">
                 <div class="screen">
-                    <svg class="play" viewBox="0 0 40 40" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><path d="M12 7L33 20L12 33Z"/></svg>
+                    <video src="./videos/wearable-demo.mp4" poster="./videos/wearable-demo-poster.jpg" controls playsinline muted preload="metadata" width="1280" height="720"></video>
                 </div>
-                <figcaption data-i18n="projects.textiles.video">Video · Arm motion tracking</figcaption>
+                <figcaption data-i18n="projects.textiles.video">Video · Fabrication, elbow tracking &amp; muscle contraction</figcaption>
             </figure>
             <figure class="media still">
                 <div class="screen arm"><img src="./imgs/projects/wearable-arm.png" width="800" height="720" alt="Arm wearing a pink textile sensor over the elbow, with three motion-capture markers" data-i18n-alt="projects.textiles.photo.alt" loading="lazy"></div>
@@ -91,7 +90,7 @@
         <details class="gallery-more">
             <summary><span class="stroke" data-i18n="projects.more">More</span><span class="stroke" data-i18n="projects.less">Less</span></summary>
             <p data-i18n="projects.textiles.text">Two or three sentences about strain sensors sewn into fabric. First, what they measure and why they are worn. Then, how they follow the movement of the body.</p>
-            <div class="spread thirds">
+            <div class="spread halves portraits">
                 <figure class="media still">
                     <div class="screen"><img src="./imgs/projects/wearable-thread.jpg" width="800" height="1200" alt="Macro view of two twisted strands of metallic conductive thread" data-i18n-alt="projects.textiles.thread.alt" loading="lazy"></div>
                     <figcaption data-i18n="projects.textiles.thread">Still · Conductive thread, microscope</figcaption>
@@ -99,13 +98,6 @@
                 <figure class="media still">
                     <div class="screen cutout"><img src="./imgs/projects/wearable-patch.png" width="360" height="720" alt="Pink fabric patch with a zigzag seam of conductive thread and a connector at each end" data-i18n-alt="projects.textiles.patch.alt" loading="lazy"></div>
                     <figcaption data-i18n="projects.textiles.patch">Still · Sensor stitched on kinesiology tape</figcaption>
-                </figure>
-                <figure class="media still">
-                    <div class="screen">
-                        <img class="for-light" src="./imgs/projects/wearable-nylon.svg" width="300" height="400" alt="Two twisted conductive nylon strands stretch under a force F, and the change in resistance ΔR rises with the strain ε" data-i18n-alt="projects.textiles.nylon.alt" loading="lazy">
-                        <img class="for-dark" src="./imgs/projects/dark/wearable-nylon.svg" width="300" height="400" alt="Two twisted conductive nylon strands stretch under a force F, and the change in resistance ΔR rises with the strain ε" data-i18n-alt="projects.textiles.nylon.alt" loading="lazy">
-                    </div>
-                    <figcaption data-i18n="projects.textiles.nylon">Piezoresistive fiber mechanism</figcaption>
                 </figure>
             </div>
         </details>
@@ -186,6 +178,8 @@
             </div>
         </details>
     </article>
+
+    <p class="results"><span data-i18n="projects.results">Looking for the technical results?</span> <a href="./cv.html#publications"><span class="stroke" data-i18n="projects.results.link">All papers are in CV →</span></a></p>
 </main>
 
 <!-- A clicked photo, large. Filled by scripts/projects.js; without it, never shown -->

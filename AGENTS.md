@@ -22,6 +22,7 @@ Static HTML/CSS/JS on GitHub Pages. Zero build step, no dependencies.
 - `scripts/contact.js`: copy-email button (contact only).
 - `scripts/projects.js`: click-to-zoom photo lightbox (projects only; loaded before `controls.js`).
 - `tools/conference.mjs`: CLI that updates the conference block of `contact.html` (guide: `tools/README.md`).
+- `videos/`: self-hosted web videos and their posters (H.264 720p, no audio).
 - `fonts/`, `imgs/` (`doodles/`, `doodles/dark/`, `strokes/`).
 - `docs/`, `tests/`.
 
