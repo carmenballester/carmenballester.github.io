@@ -1158,8 +1158,8 @@ ul.doodles {
     flex-shrink: 0;
 }
 
-.fold summary:hover {
-    background-color: var(--tint);
+.fold summary:hover h3 {
+    background: url('./imgs/strokes/cv.svg') bottom / 100% 0.5em no-repeat;
 }
 
 .chevron {
