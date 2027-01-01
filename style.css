@@ -1072,11 +1072,11 @@ ul.doodles {
 }
 
 .paper {
-    padding: 14px 0;
+    padding: 8px 0;
 }
 
 .paper + .paper {
-    border-top: 1px dashed var(--pencil);
+    margin-top: 18px;
 }
 
 .paper-title {
@@ -1100,57 +1100,23 @@ ul.doodles {
     min-height: 44px;  /* easy to tap */
 }
 
-/* Folds: native <details>, no JavaScript */
-.fold {
-    border-top: 1.5px solid var(--highlight);
+/* Publications: two open lists, set apart by space only */
+.pubs + .pubs {
+    margin-top: 48px;
 }
 
-.fold:last-child {
-    border-bottom: 1.5px solid var(--highlight);
-}
-
-.fold summary {
+.pubs-head {
     display: flex;
     align-items: center;
-    gap: 6px 12px;
-    min-height: 56px;
-    padding: 8px 0;
-    list-style: none;
-    cursor: pointer;
+    gap: 12px;
+    margin-bottom: 8px;
 }
 
-.fold summary::-webkit-details-marker {
-    display: none;
-}
-
-.fold summary h3 {
+.pubs-head h3 {
     font-family: var(--hand);
     font-size: 1.7rem;
     font-weight: bold;
     line-height: 1.2;
-}
-
-.fold summary .tag {
-    flex-shrink: 0;
-}
-
-.fold summary:hover h3 {
-    background: url('./imgs/strokes/cv.svg') bottom / 100% 0.5em no-repeat;
-}
-
-.chevron {
-    flex-shrink: 0;
-    margin-left: auto;
-    color: var(--highlight);
-    transition: transform 0.2s;
-}
-
-.fold[open] .chevron {
-    transform: rotate(180deg);
-}
-
-.fold[open] > :last-child {
-    margin-bottom: 16px;
 }
 
 @media (max-width: 700px) {
