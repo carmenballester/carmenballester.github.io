@@ -485,7 +485,7 @@ ul.doodles {
 
 .card {
     border: 1.5px solid var(--highlight);
-    border-radius: 3px 10px 4px 12px / 10px 3px 12px 4px;
+    border-radius: 6px;
 }
 
 /* Icon only: looks small, stays easy to tap */
@@ -537,15 +537,10 @@ ul.doodles {
     padding: 12px 14px;
 }
 
-.cards li:nth-child(even) .card,
-.cards li.card:nth-child(even) {
-    border-radius: 11px 4px 9px 3px / 4px 12px 3px 10px;
-}
-
 .tag {
     justify-self: start;
     padding: 1px 8px;
-    border-radius: 2px 6px 3px 7px / 6px 2px 7px 3px;
+    border-radius: 4px;
     background-color: var(--tint);
     font-size: 0.8rem;
 }
@@ -1193,7 +1188,7 @@ ul.doodles {
 .projects {
     max-width: 960px;
     margin: 0 auto;
-    padding: 24px 24px 64px;
+    padding: 64px 24px;  /* the top leaves room for the first seal */
 }
 
 .project {
@@ -1218,7 +1213,7 @@ ul.doodles {
     }
 }
 
-/* A video in a hand-drawn ink border. Black, like the YouTube player that goes inside */
+/* A video in a crisp ink border. Black, like the YouTube player that goes inside */
 .screen {
     position: relative;  /* the seal hangs from here, because the frame cuts what sticks out */
 }
@@ -1228,12 +1223,8 @@ ul.doodles {
     aspect-ratio: 16 / 9;
     overflow: hidden;
     border: 1.5px solid var(--highlight);
-    border-radius: 3px 10px 4px 12px / 10px 3px 12px 4px;
+    border-radius: 6px;
     background-color: #0B0D0F;
-}
-
-.project:nth-of-type(even) .frame {
-    border-radius: 11px 4px 9px 3px / 4px 12px 3px 10px;
 }
 
 /* One video per slide: swipe or scroll sideways. scripts/projects.js adds arrows */
@@ -1289,27 +1280,27 @@ ul.doodles {
     opacity: 0.75;
 }
 
-/* The project's doodle, as a paper sticker over a bottom corner of the video.
-   It hangs out less than the page margin, so it never makes the page scroll sideways */
+/* The project's doodle, as a paper sticker perched on a top corner of the video,
+   clear of the player's control bar. It hangs out less than the page margin */
 .seal {
-    --seal: clamp(84px, 24%, 116px);
+    --seal: clamp(64px, 17%, 84px);
     position: absolute;
-    right: -12px;
-    bottom: -30px;
+    top: 0;
+    right: -14px;
     width: var(--seal);
-    padding: 7px 9px;
+    padding: 5px;
     border: 1.5px solid var(--highlight);
-    border-radius: 14px 9px 16px 10px / 10px 15px 9px 14px;
+    border-radius: 6px;
     background-color: var(--background);
-    box-shadow: 0 0 0 4px var(--background);  /* halo: sets it apart from the black */
-    transform: rotate(5deg);
-    pointer-events: none;  /* clicks go through to the video controls */
+    box-shadow: 0 0 0 3px var(--background);  /* halo: sets it apart from the black */
+    transform: translateY(-72%) rotate(5deg);  /* mostly above the frame */
+    pointer-events: none;  /* clicks go through to the video */
 }
 
 .project:nth-of-type(even) .seal {
     right: auto;
-    left: -12px;
-    transform: rotate(-5deg);
+    left: -14px;
+    transform: translateY(-72%) rotate(-5deg);
 }
 
 .seal img {
@@ -1318,7 +1309,7 @@ ul.doodles {
     height: auto;
 }
 
-/* Arrows and counter, on the side away from the seal */
+/* Arrows and counter, mirrored with the row */
 .turn {
     display: flex;
     align-items: center;
@@ -1359,18 +1350,11 @@ ul.doodles {
     color: inherit;
 }
 
-/* The caption leaves room for the seal */
 .plate figcaption {
     min-height: 2.8em;
     margin-top: 10px;
-    padding-right: clamp(92px, 24% + 8px, 124px);
     font-size: 0.85rem;
     color: var(--pencil);
-}
-
-.project:nth-of-type(even) figcaption {
-    padding-right: 0;
-    padding-left: clamp(92px, 24% + 8px, 124px);
 }
 
 .plate figcaption span {
@@ -1383,7 +1367,6 @@ ul.doodles {
     display: grid;
     min-height: 0;
     margin-top: 2px;
-    padding: 0;
 }
 
 .turns figcaption span {
