@@ -402,13 +402,15 @@ ul.doodles {
     padding: 24px 20px 64px;
 }
 
-.hub h1 {
+.hub h1,
+.cv h1 {
     font-size: 2.6rem;
     line-height: 1.2;
 }
 
 .hub h2,
-.about h2 {
+.about h2,
+.cv h2 {
     margin: 28px 0 10px;
     font-family: var(--hand);
     font-size: 1.6rem;
@@ -421,7 +423,8 @@ ul.doodles {
     list-style: none;
 }
 
-.hub a {
+.hub a,
+.cv a {
     overflow-wrap: anywhere;
     text-decoration: none;
     color: var(--highlight);
@@ -462,7 +465,11 @@ ul.doodles {
 
 .hub a:hover .stroke,
 .hub a:active .stroke,
-.hub a:focus-visible .stroke {
+.hub a:focus-visible .stroke,
+.cv a:hover .stroke,
+.cv a:active .stroke,
+.cv a:focus-visible .stroke,
+.cv h2 .stroke {
     background-image: var(--stroke);
     background-size: 100% 0.45em;
 }
@@ -632,17 +639,17 @@ ul.doodles {
     height: auto;
 }
 
-/* Each photo has a light and a dark drawing; the theme button picks one */
-:root:not([data-theme="dark"]) .about .for-dark,
-:root[data-theme="dark"] .about .for-light {
+/* Each photo has a light and a dark drawing; the theme button picks one (also in the CV) */
+:root:not([data-theme="dark"]) .for-dark,
+:root[data-theme="dark"] .for-light {
     display: none;
 }
 
 @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) .about .for-light {
+    :root:not([data-theme="light"]) .for-light {
         display: none;
     }
-    :root:not([data-theme="light"]) .about .for-dark {
+    :root:not([data-theme="light"]) .for-dark {
         display: block;
     }
 }
@@ -922,6 +929,305 @@ ul.doodles {
     }
 }
 
+/* ----- CV ----- */
+
+/* One margin for the whole page: drawings and section titles on the left, text on the right.
+   The line of the journey runs between them, in the middle of the gutter */
+.cv {
+    --margin: 220px;
+    --gutter: 64px;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 24px 24px 64px;
+}
+
+.cv ul,
+.cv ol {
+    list-style: none;
+}
+
+.cv section {
+    margin-top: 56px;
+    scroll-margin-top: 80px;  /* clear of the sticky header */
+}
+
+.cv .jump + section {
+    margin-top: 32px;
+}
+
+.cv h2 {
+    margin-top: 0;
+    line-height: 1.6;  /* room for the stroke when the title takes two lines */
+}
+
+.cv h3 {
+    font-family: var(--hand);
+    font-size: 1.4rem;
+    line-height: 1.2;
+    color: var(--highlight);
+}
+
+.cv h4 {
+    margin-top: 14px;
+    font-size: 1rem;
+    color: var(--highlight);
+}
+
+.cv cite {
+    font-style: italic;
+}
+
+.cv strong {
+    color: var(--highlight);
+}
+
+.summary {
+    max-width: 62ch;
+    margin-top: 8px;
+}
+
+.jump ul {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 28px;
+    margin-top: 8px;
+}
+
+.jump a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+}
+
+/* Each title and each link gets a different stroke */
+.cv { --stroke: url('./imgs/strokes/cv.svg'); }
+#fellowships { --stroke: url('./imgs/strokes/line-5.svg'); }
+#publications { --stroke: url('./imgs/strokes/line-7.svg'); }
+#projects { --stroke: url('./imgs/strokes/line-9.svg'); }
+#languages { --stroke: url('./imgs/strokes/line-11.svg'); }
+.jump li:nth-child(2),
+.paper:nth-child(5n + 1) { --stroke: url('./imgs/strokes/line-6.svg'); }
+.jump li:nth-child(3),
+.paper:nth-child(5n + 2) { --stroke: url('./imgs/strokes/line-8.svg'); }
+.jump li:nth-child(4),
+.paper:nth-child(5n + 3) { --stroke: url('./imgs/strokes/line-10.svg'); }
+.paper:nth-child(5n + 4) { --stroke: url('./imgs/strokes/line-12.svg'); }
+.paper:nth-child(5n + 5) { --stroke: url('./imgs/strokes/about.svg'); }
+
+.journey {
+    position: relative;
+}
+
+.spine {
+    position: absolute;
+    top: 10px;
+    left: calc(var(--margin) + var(--gutter) / 2 - 5px);
+    width: 10px;
+    height: calc(100% - 10px);
+    color: var(--pencil);
+}
+
+.stop,
+.sheet {
+    display: grid;
+    grid-template-columns: var(--margin) minmax(0, 1fr);
+    column-gap: var(--gutter);
+    align-items: start;
+}
+
+.stop {
+    position: relative;
+}
+
+.stop + .stop {
+    margin-top: 48px;
+}
+
+/* A hand-drawn dot on the line; filled for where I am now */
+.stop::before {
+    content: '';
+    position: absolute;
+    top: 6px;
+    left: calc(var(--margin) + var(--gutter) / 2 - 8px);
+    width: 16px;
+    height: 15px;
+    border: 2px solid var(--highlight);
+    border-radius: 52% 48% 45% 55% / 48% 55% 45% 52%;
+    background-color: var(--background);
+}
+
+.stop-now::before {
+    background-color: #84BEAC;
+}
+
+.sketch img {
+    width: 100%;
+    height: auto;
+}
+
+.sketch:hover {
+    animation: wiggle 0.5s steps(2, jump-none) infinite alternate;
+}
+
+.stop-text {
+    grid-column: 2;
+}
+
+.aside {
+    font-family: var(--hand);
+    font-size: 1.2rem;
+    line-height: 1.3;
+    text-align: right;
+    color: var(--pencil);
+}
+
+.when {
+    font-size: 0.9rem;
+    line-height: 27px;  /* level with the dot */
+    color: var(--pencil);
+}
+
+.cv .meta {
+    font-size: 0.85rem;
+    color: var(--pencil);
+}
+
+.stop .tag {
+    width: fit-content;
+    margin-top: 6px;
+}
+
+.card-date {
+    font-size: 0.85rem;
+    color: var(--pencil);
+}
+
+.cv .card-title {
+    margin-top: 4px;
+}
+
+.cv .card > p {
+    grid-column: 1 / -1;
+}
+
+.paper {
+    padding: 14px 0;
+}
+
+.paper + .paper {
+    border-top: 1px dashed var(--pencil);
+}
+
+.paper-title {
+    font-weight: bold;
+    color: var(--highlight);
+}
+
+.paper-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 14px;
+    margin-top: 4px;
+    font-size: 0.9rem;
+}
+
+.paper-links a {
+    padding: 6px 0;
+}
+
+/* Folds: native <details>, no JavaScript */
+.fold {
+    border-top: 1.5px solid var(--highlight);
+}
+
+.fold:last-child {
+    border-bottom: 1.5px solid var(--highlight);
+}
+
+.fold summary {
+    display: flex;
+    align-items: center;
+    gap: 6px 12px;
+    min-height: 56px;
+    padding: 8px 0;
+    list-style: none;
+    cursor: pointer;
+}
+
+.fold summary::-webkit-details-marker {
+    display: none;
+}
+
+.fold summary .tag {
+    flex-shrink: 0;
+}
+
+.fold summary:hover {
+    background-color: var(--tint);
+}
+
+.chevron {
+    flex-shrink: 0;
+    margin-left: auto;
+    color: var(--highlight);
+    transition: transform 0.2s;
+}
+
+.fold[open] .chevron {
+    transform: rotate(180deg);
+}
+
+.fold[open] > :last-child {
+    margin-bottom: 16px;
+}
+
+.languages {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 32px;
+    padding-top: 4px;
+}
+
+@media (max-width: 700px) {
+    /* The line moves to the left edge; drawings and titles go above their text */
+    .cv {
+        --margin: 0px;
+        --gutter: 32px;
+        padding-inline: 20px;
+    }
+
+    .spine {
+        left: 3px;
+    }
+
+    .stop {
+        display: block;
+        padding-left: var(--gutter);
+    }
+
+    .stop::before {
+        left: 0;
+    }
+
+    .sketch {
+        width: 170px;
+        margin-bottom: 4px;
+    }
+
+    .aside {
+        text-align: left;
+    }
+
+    .sheet {
+        display: block;
+    }
+
+    .cv h2 {
+        margin-bottom: 18px;
+    }
+}
+
 /* Narrow windows that still show every link: tighten the header so that they fit on one line */
 @media (min-width: 701px) and (max-width: 800px) {
     .band {
@@ -1004,8 +1310,13 @@ ul.doodles {
     .doodle:hover,
     .doodle:focus-visible,
     .polaroid:hover .hanging,
-    .line li:hover .hanging {
+    .line li:hover .hanging,
+    .sketch:hover {
         animation: none;
+    }
+
+    .chevron {
+        transition: none;
     }
 }
 

@@ -20,8 +20,8 @@ Every task also requires `node tests/check.mjs` to exit 0.
 
 ## Slice 3: CV (structure first)
 
-- [ ] S3.1 `cv.html` implements the approved minimalist technical-notebook CV layout with clean structural placeholders.
-- [ ] S3.2 All visible strings are translated EN/ES. Check: `node tests/check.mjs --i18n` exits 0.
+- [x] S3.1 `cv.html` implements the approved minimalist technical-notebook CV layout with clean structural placeholders.
+- [x] S3.2 All visible strings are translated EN/ES. Check: `node tests/check.mjs --i18n` exits 0.
 - [ ] S3.3 Accept: readable at 1280, 900 and 375 px in light and dark, no horizontal scroll.
 
 ## Slice 4: About (structure first)
