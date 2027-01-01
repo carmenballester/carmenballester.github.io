@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400" width="300" height="400" fill="none" stroke="#F3F1F2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <style>
+    /* One 4.5s breath: 0% relaxed, 50% stretched. Without animation: a still at 70% of the stretch */
+    .yarn, .left, .right { animation: 4.5s cubic-bezier(.37, 0, .63, 1) infinite; }
+    .yarn { transform: scale(1.140, 0.888); animation-name: stretch; }
+    .left { transform: translateX(-10.91px); animation-name: left; }
+    .right { transform: translateX(10.91px); animation-name: right; }
+    .force { opacity: .8; animation: force 4.5s cubic-bezier(.37, 0, .63, 1) infinite; }
+    .dot { transform: translate(119.00px, -61.88px); animation: dot 4.5s linear infinite; }
+    .trace { stroke-dasharray: 1 2; stroke-dashoffset: 0.3293; animation: trace 4.5s linear infinite; }
+    @keyframes stretch { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.2, .84); } }
+    @keyframes left { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(-15.59px); } }
+    @keyframes right { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(15.59px); } }
+    @keyframes force { 0%, 100% { opacity: .3; } 50% { opacity: 1; } }
+    /* The dot and its trace follow the curve in the same rhythm */
+    @keyframes dot {
+      0%,100% { transform: translate(0.00px, -0.00px); }
+      4.167%,95.83% { transform: translate(2.90px, -0.90px); }
+      8.333%,91.67% { transform: translate(11.39px, -3.72px); }
+      12.5%,87.5% { transform: translate(24.90px, -8.73px); }
+      16.67%,83.33% { transform: translate(42.50px, -16.25px); }
+      20.83%,79.17% { transform: translate(63.00px, -26.41px); }
+      25%,75% { transform: translate(85.00px, -39.00px); }
+      29.17%,70.83% { transform: translate(107.00px, -53.33px); }
+      33.33%,66.67% { transform: translate(127.50px, -68.25px); }
+      37.5%,62.5% { transform: translate(145.10px, -82.27px); }
+      41.67%,58.33% { transform: translate(158.61px, -93.78px); }
+      45.83%,54.17% { transform: translate(167.10px, -101.36px); }
+      50% { transform: translate(170.00px, -104.00px); }
+    }
+    @keyframes trace {
+      0%,100% { stroke-dashoffset: 1.0000; }
+      4.167%,95.83% { stroke-dashoffset: 0.9845; }
+      8.333%,91.67% { stroke-dashoffset: 0.9399; }
+      12.5%,87.5% { stroke-dashoffset: 0.8677; }
+      16.67%,83.33% { stroke-dashoffset: 0.7734; }
+      20.83%,79.17% { stroke-dashoffset: 0.6601; }
+      25%,75% { stroke-dashoffset: 0.5333; }
+      29.17%,70.83% { stroke-dashoffset: 0.4021; }
+      33.33%,66.67% { stroke-dashoffset: 0.2765; }
+      37.5%,62.5% { stroke-dashoffset: 0.1656; }
+      41.67%,58.33% { stroke-dashoffset: 0.0767; }
+      45.83%,54.17% { stroke-dashoffset: 0.0200; }
+      50% { stroke-dashoffset: 0.0000; }
+    }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+  <!-- Twisted nylon fiber: the two strands of imgs/doodles/nylon.svg -->
+  <g transform="translate(150 118)">
+    <clipPath id="ends"><path d="M-77.9 -30H77.9V30H-77.9z"/></clipPath>
+    <g class="yarn" stroke-linecap="butt" clip-path="url(#ends)">
+      <path d="M109.1 -9.5C109.1 -9.5 93.2 9.5 77.9 9.5C62.7 9.5 62.0 -9.5 46.8 -9.5C31.5 -9.5 30.9 9.5 15.6 9.5C0.3 9.5 -0.3 -9.5 -15.6 -9.5C-30.9 -9.5 -31.5 9.5 -46.8 9.5C-62.0 9.5 -62.7 -9.5 -77.9 -9.5C-93.2 -9.5 -109.1 9.5 -109.1 9.5" stroke-width="20"/>
+      <path d="M109.1 -9.5C109.1 -9.5 93.2 9.5 77.9 9.5C62.7 9.5 62.0 -9.5 46.8 -9.5C31.5 -9.5 30.9 9.5 15.6 9.5C0.3 9.5 -0.3 -9.5 -15.6 -9.5C-30.9 -9.5 -31.5 9.5 -46.8 9.5C-62.0 9.5 -62.7 -9.5 -77.9 -9.5C-93.2 -9.5 -109.1 9.5 -109.1 9.5" stroke="#1B4153" stroke-width="16"/>
+      <path d="M109.1 9.5C109.1 9.5 93.2 -9.5 77.9 -9.5C62.7 -9.5 62.0 9.5 46.8 9.5C31.5 9.5 30.9 -9.5 15.6 -9.5C0.3 -9.5 -0.3 9.5 -15.6 9.5C-30.9 9.5 -31.5 -9.5 -46.8 -9.5C-62.0 -9.5 -62.7 9.5 -77.9 9.5C-93.2 9.5 -109.1 -9.5 -109.1 -9.5" stroke-width="20"/>
+      <path d="M109.1 9.5C109.1 9.5 93.2 -9.5 77.9 -9.5C62.7 -9.5 62.0 9.5 46.8 9.5C31.5 9.5 30.9 -9.5 15.6 -9.5C0.3 -9.5 -0.3 9.5 -15.6 9.5C-30.9 9.5 -31.5 -9.5 -46.8 -9.5C-62.0 -9.5 -62.7 9.5 -77.9 9.5C-93.2 9.5 -109.1 -9.5 -109.1 -9.5" stroke="#84BEAC" stroke-width="16"/>
+      <path d="M109.1 -9.5C109.1 -9.5 93.2 9.5 77.9 9.5M46.8 -9.5C31.5 -9.5 30.9 9.5 15.6 9.5M-15.6 -9.5C-30.9 -9.5 -31.5 9.5 -46.8 9.5M-77.9 -9.5C-93.2 -9.5 -109.1 9.5 -109.1 9.5" stroke-width="20"/>
+      <path d="M110.1 -9.5L109.1 -9.5C109.1 -9.5 93.2 9.5 77.9 9.5h-1M47.8 -9.5L46.8 -9.5C31.5 -9.5 30.9 9.5 15.6 9.5h-1M-14.6 -9.5L-15.6 -9.5C-30.9 -9.5 -31.5 9.5 -46.8 9.5h-1M-76.9 -9.5L-77.9 -9.5C-93.2 -9.5 -109.1 9.5 -109.1 9.5h-1" stroke="#1B4153" stroke-width="16"/>
+    </g>
+    <!-- Clamps and forces -->
+    <g class="left">
+      <rect x="-82.9" y="-27" width="9" height="54" rx="4.5" fill="#F3F1F2" stroke="none"/>
+      <g class="force"><path d="M-90.9 0h-20m7 -6l-7 6l7 6M-103.9 -18v-15h9m-9 7h7"/></g>
+    </g>
+    <g class="right">
+      <rect x="73.9" y="-27" width="9" height="54" rx="4.5" fill="#F3F1F2" stroke="none"/>
+      <g class="force"><path d="M90.9 0h20m-7 -6l7 6l-7 6M96.9 -18v-15h9m-9 7h7"/></g>
+    </g>
+  </g>
+  <!-- Response: ΔR against ε -->
+  <path d="M25 236l6 -14l6 14zM43 236v-14h4.5a3.8 3.8 0 0 1 0 7.6h-4.5m4.5 0l4.5 6.4"/>
+  <path d="M271 330.5c-2 -2.6 -8.5 -2.3 -8.5 1c0 2 2 2.7 4.5 2.7c-3 0 -5.200 .9 -5.200 3.3c0 3.7 7.5 4 10 1"/>
+  <g transform="translate(66 334)">
+    <path d="M0 0Q85 -26 170 -104" stroke="#1B4153" stroke-width="4"/>
+    <path class="trace" d="M0 0Q85 -26 170 -104" pathLength="1" stroke="#84BEAC" stroke-width="4" stroke-linecap="butt"/>
+    <path d="M0 -112V0H184M-5 -106l5 -6l5 6M178 -5l6 5l-6 5" stroke-width="1.5"/>
+    <circle class="dot" r="7" fill="#84BEAC"/>
+  </g>
+</svg>
