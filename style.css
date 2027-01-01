@@ -415,7 +415,7 @@ ul.doodles {
     margin: 28px 0 10px;
     font-family: var(--hand);
     font-size: 1.6rem;
-    font-weight: bold;
+    font-weight: normal;
     line-height: 1.2;
     color: var(--highlight);
 }
@@ -1128,7 +1128,7 @@ ul.doodles {
 .pubs-head h3 {
     font-family: var(--hand);
     font-size: 1.7rem;
-    font-weight: bold;
+    font-weight: normal;
     line-height: 1.2;
 }
 
