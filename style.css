@@ -1120,196 +1120,204 @@ ul.doodles {
 
 /* ----- PROJECTS ----- */
 
-/* One column, like the pages of a journal: number, title, description and a big video */
+/* A lookbook: big videos and photos, uneven columns and a lot of empty space. No frames */
 .projects {
-    max-width: 788px;  /* 740px of column plus the padding */
+    --still: #E6E3E4;
+    max-width: 1160px;
     margin: 0 auto;
-    padding: 32px 24px 96px;
+    padding: 48px 40px 140px;
 }
 
-.project + .project {
-    margin-top: clamp(88px, 11vw, 104px);
+:root[data-theme="dark"] .projects {
+    --still: #172E3A;
 }
 
-.project .number {
-    font-size: 0.85rem;
-    color: var(--pencil);
-}
-
-.projects h2 {
-    margin: 6px 0 12px;
-    font-size: clamp(1.8rem, 4.5vw, 2.3rem);
-    text-wrap: balance;
-}
-
-.project h2 + p {
-    max-width: 68ch;
-    line-height: 1.55;
-}
-
-/* A video mounted on a card, with an offset dashed outline behind it as in the Polaroid drawings.
-   The plate is the stacking context, so the outline goes behind the card but not behind the page */
-.plate {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    column-gap: 12px;
-    margin-top: 28px;
-    isolation: isolate;
-}
-
-.frame {
-    position: relative;
-    flex: 0 0 calc(100% - 10px);
-    margin: 0 10px 14px 0;  /* room for the outline */
-    padding: 8px;
-    border: 1.5px solid var(--highlight);
-    border-radius: 6px;
-    background-color: var(--background);
-}
-
-/* Same size as the card, 7px right and down (the offsets start inside its 1.5px border) */
-.frame::after {
-    content: "";
-    position: absolute;
-    inset: 5.5px -8.5px -8.5px 5.5px;
-    z-index: -1;
-    border: 1.5px dashed var(--highlight);
-    border-radius: 6px;
-    pointer-events: none;
-}
-
-/* One video per slide: swipe or scroll sideways. scripts/projects.js adds arrows */
-.slides {
-    display: flex;
-    aspect-ratio: 16 / 9;  /* black, like the YouTube player that goes inside */
-    background-color: #0B0D0F;
-    overflow-x: auto;
-    overscroll-behavior-x: contain;  /* swiping past the end does not leave the page */
-    scroll-snap-type: x mandatory;
-    list-style: none;
-}
-
-.slides:focus-visible {
-    outline-color: #F3F1F2;
-    outline-offset: -5px;  /* outside it would be cut by the frame */
-}
-
-.turns .slides {
-    scrollbar-width: none;  /* the arrows and the counter replace it */
-}
-
-.turns .slides::-webkit-scrollbar {
-    display: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-    .slides {
-        scroll-behavior: smooth;
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .projects {
+        --still: #172E3A;
     }
 }
 
-.slide {
-    position: relative;
-    flex: 0 0 100%;
-    scroll-snap-align: start;
-    scroll-snap-stop: always;
+.project + .project {
+    margin-top: clamp(110px, 12vw, 150px);
 }
 
-.slide > iframe {
+.spread {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+/* 01: wide video, and a photo that starts halfway down it */
+.lead .video { width: 66%; }
+.lead .still { width: 31%; margin-top: 200px; }
+
+/* 02: photo first, video a step lower */
+.pair .still { width: 40%; }
+.pair .video { width: 50%; margin-top: 96px; }
+
+/* 03: one video alone in the middle, with its line of text on the same left edge */
+.solo {
+    width: 66%;
+    margin-inline: auto;
+}
+
+.solo .video { width: 100%; }
+
+.screen {
+    position: relative;
+}
+
+.video .screen {
+    aspect-ratio: 16 / 9;
+    color: #F3F1F2;
+    background-color: #0D0F11;
+}
+
+.still .screen {
+    aspect-ratio: 3 / 4;
+    background-color: var(--still);
+}
+
+.screen > iframe,
+.screen > img {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
     border: 0;
+    object-fit: cover;
 }
 
-.slide > .play {
+/* Stand-ins, in the center until the real media arrives */
+.screen > .play,
+.screen > span {
     position: absolute;
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    color: #F3F1F2;  /* same in both themes: the video is always black */
+    white-space: nowrap;
+}
+
+.play {
     opacity: 0.75;
 }
 
-/* Under the video: caption on the left, arrows and counter on the right.
-   The caption comes last in the HTML (a figure needs it first or last); narrow screens use two lines */
-.plate figcaption {
-    display: grid;
-    flex: 1 1 180px;
-    align-content: center;
-    min-height: 44px;  /* as tall as the arrows, so every project ends the same */
-    font-size: 0.85rem;
+.still span,
+.media figcaption,
+.project .number {
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
     color: var(--pencil);
 }
 
-.turn {
-    display: flex;
-    order: 1;
-    align-items: center;
-    margin: 0 -3px 0 auto;  /* lines the arrow up with the frame */
-    color: var(--pencil);
+.media figcaption {
+    margin-top: 10px;
 }
 
-.turn[hidden] {
-    display: none;
-}
-
-/* As quiet as the copy button in Contact: looks small, stays easy to tap */
-.turn button {
+/* One line under the spread: number, title and notes */
+.label {
     display: grid;
-    place-items: center;
-    width: 44px;
-    height: 44px;
-    padding: 0;
-    border: 0;
-    border-radius: 6px;
-    background: none;
+    grid-template-columns: auto auto minmax(0, 1fr);
+    align-items: baseline;
+    column-gap: 16px;
+    margin-top: 28px;
+}
+
+.projects h2 {
+    margin: 0;
+    font-size: 1.4rem;
+}
+
+.note {
+    margin-left: 12px;
+}
+
+/* Looks small, stays easy to tap */
+.note summary {
+    display: inline-block;
+    min-width: 44px;
+    padding: 12px 0;
+    font-size: 0.8rem;
+    line-height: 20px;
+    list-style: none;
     color: var(--pencil);
     cursor: pointer;
 }
 
-.turn button:hover,
-.turn button:active,
-.turn button:focus-visible {
+.note summary::-webkit-details-marker {
+    display: none;
+}
+
+.note .stroke {
+    --stroke: url('./imgs/strokes/projects.svg');
+}
+
+.note .stroke::after {
+    content: " +";
+}
+
+.note[open] .stroke::after {
+    content: " \2212";  /* minus sign */
+}
+
+.note summary:hover,
+.note summary:focus-visible {
     color: var(--highlight);
 }
 
-.turn button:focus-visible {
-    outline-offset: -4px;
+.note summary:hover .stroke,
+.note summary:focus-visible .stroke {
+    background-image: var(--stroke);
+    background-size: 100% 0.45em;
 }
 
-.turn button[aria-disabled="true"] {
-    opacity: 0.35;
-    cursor: default;
+.note p {
+    max-width: 52ch;
+    padding-top: 4px;
+    font-size: 0.9rem;
+    line-height: 1.6;
 }
 
-.turn .count {
-    min-width: 3.4em;
-    font-size: 0.85rem;
-    text-align: center;
-}
-
-/* Only the caption of the current video shows.
-   They share one cell, so changing video never moves the page */
-.turns figcaption span {
-    grid-area: 1 / 1;
-    align-self: center;
-    visibility: hidden;
-}
-
-.turns figcaption .active {
-    visibility: visible;
-}
-
+/* Phone: one column; photos are narrower and change sides */
 @media (max-width: 700px) {
     .projects {
-        padding: 24px 20px 72px;
+        padding: 24px 20px 96px;
     }
 
-    .plate {
-        margin-top: 22px;
+    .spread {
+        flex-direction: column;
+        row-gap: 36px;
+    }
+
+    .solo,
+    .project .video {
+        width: 100%;
+    }
+
+    .project .video {
+        margin-top: 0;
+    }
+
+    .project .still {
+        width: 78%;
+        margin-top: 0;
+    }
+
+    .lead .still {
+        margin-left: auto;
+    }
+
+    .label {
+        grid-template-columns: auto minmax(0, 1fr);
+        column-gap: 12px;
+    }
+
+    /* Under the title */
+    .note {
+        grid-column: 2;
+        margin-left: 0;
     }
 }
 
