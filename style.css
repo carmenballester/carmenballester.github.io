@@ -469,8 +469,7 @@ ul.doodles {
 .hub a:focus-visible .stroke,
 .cv a:hover .stroke,
 .cv a:active .stroke,
-.cv a:focus-visible .stroke,
-.cv h2 .stroke {
+.cv a:focus-visible .stroke {
     background-image: var(--stroke);
     background-size: 100% 0.45em;
 }
@@ -959,7 +958,7 @@ ul.doodles {
 
 .cv h2 {
     margin-top: 0;
-    line-height: 1.6;  /* room for the stroke when the title takes two lines */
+    line-height: 1.6;
 }
 
 .cv h3 {

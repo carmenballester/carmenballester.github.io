@@ -5,7 +5,7 @@
 - Minimalist technical notebook with doodle illustrations.
 - Every doodle is a pair: `imgs/doodles/x.svg` and `imgs/doodles/dark/x.svg`.
 - Letter/number annotations inside doodle SVGs use glyph outlines from `Letra de Carmen` (never stick letters).
-- One brush stroke per section (`imgs/strokes/`): projects, cv, about, contact; ink for the rest. All four are `#84BEAC`; `ink-light.svg` is `#F3F1F2` (same shape as `ink.svg`). Strokes are smooth Bézier outlines, each section with its own silhouette.
+- One brush stroke per section (`imgs/strokes/`): projects, cv, about, contact; ink for the rest. All four are `#84BEAC`; `ink-light.svg` is `#F3F1F2` (same shape as `ink.svg`). Strokes are smooth Bézier outlines, each section with its own silhouette. Mint underlines are only for interactive elements (hover, focus, current page); section headings have none.
 
 Brand colors: `#003B50` navy, `#3384A9` ocean (spare accent, 3.7:1 on light: not for small text), `#84BEAC` sage, `#A3D1E7` sky, `#F3F1F2` off-white.
 Light doodle tints are `#A3D1E7` (`fill-opacity="0.45"` on fills). Dark doodle lines are `#F3F1F2`.
