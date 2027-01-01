@@ -5,15 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <title data-i18n="title.projects">Projects | Carmen Ballester</title>
-    <meta name="description" content="Research and side projects by Carmen Ballester.">
+    <meta name="description" content="Research projects by Carmen Ballester.">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Projects | Carmen Ballester">
-    <meta property="og:description" content="Research and side projects by Carmen Ballester.">
+    <meta property="og:description" content="Research projects by Carmen Ballester.">
     <meta property="og:url" content="https://carmenballester.me/projects.html">
     <script src="./scripts/prefs.js"></script>
     <link rel="icon" href="./favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="./style.css">
     <script src="./scripts/menu.js" defer></script>
+    <script src="./scripts/projects.js" defer></script>
     <script src="./scripts/controls.js" defer></script>
 </head>
 <body>
@@ -52,22 +53,132 @@
     </div>
 </header>
 
-<main>
-    <section class="text">
-        <h1 data-i18n="nav.projects">Projects</h1>
-        <div class="wip wip-inline">
-            <svg class="hardhat" viewBox="0 0 144 96" width="120" height="80" fill="none" aria-hidden="true">
-                <path class="hardhat-fill" d="M27 68 C26 39, 46 23, 70 23 C93 23, 109 39, 111 66 C121 67, 128 69, 126 73 C121 76, 52 77, 21 73 C18 71, 20 68, 27 68 Z"/>
-                <path d="M24 66 C23 36, 44 20, 68 20 C91 20, 107 36, 109 64" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-                <path d="M56 22 C59 16, 65 15, 69 20 C75 29, 78 44, 79 62" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-                <path d="M65 16 C73 16, 79 20, 83 28 C88 38, 90 49, 91 62" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-                <path d="M20 67 C48 64, 84 62, 114 64 C122 65, 127 67, 125 70 C121 73, 108 73, 92 73 C54 74, 21 75, 18 70 C16 69, 17 67, 20 67 Z" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-                <path d="M36 46 C39 37, 45 31, 51 29" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
-            </svg>
-            <p class="wip-title" data-i18n="wip">Work in progress!</p>
+<main class="projects">
+    <h1 class="sr-only" data-i18n="nav.projects">Projects</h1>
+
+    <!-- One article per research line: one quiet line, and under it a row of videos and photos that end at the same height.
+         "More +", under the row, opens the description and one more row.
+         Columns of a row: .video-photo, .photo-video, .thirds (three 3:4 photos), .halves (two 4:3 photos) or nothing (one wide video) -->
+
+    <!-- REAL MEDIA: replace what is inside each .screen (the play drawing or the "Photo" word).
+         Video (put its id in VIDEO_ID):
+         <iframe src="https://www.youtube-nocookie.com/embed/VIDEO_ID" title="Describe the video" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+         Photo (any size, it is cropped to 3:4, or to 4:3 in .halves; Spanish alt in scripts/controls.js):
+         <img src="./imgs/projects/PHOTO.jpg" alt="Describe the photo" data-i18n-alt="projects.KEY.alt" loading="lazy"> -->
+
+    <!-- PROJECT 1 -->
+    <article class="project" aria-labelledby="textiles">
+        <div class="label">
+            <p class="number">01</p>
+            <div class="heading">
+                <h2 id="textiles" data-i18n="projects.textiles.title">Wearable Sensing for Human State Estimation</h2>
+                <p class="tag">2023 – <span data-i18n="cv.present">present</span></p>
+            </div>
         </div>
-    </section>
+        <div class="spread video-photo">
+            <figure class="media video">
+                <div class="screen">
+                    <video src="./videos/wearable-demo.mp4" poster="./videos/wearable-demo-poster.jpg" aria-label="Video: sensor fabrication, elbow tracking and muscle contraction" data-i18n-label="projects.textiles.video.label" controls playsinline muted preload="metadata" width="1280" height="720"></video>
+                </div>
+            </figure>
+            <figure class="media still">
+                <div class="screen arm"><img src="./imgs/projects/wearable-arm.png" width="800" height="720" alt="Arm wearing a pink textile sensor over the elbow, with three motion-capture markers" data-i18n-alt="projects.textiles.photo.alt" loading="lazy"></div>
+            </figure>
+        </div>
+        <details class="gallery-more">
+            <summary><span class="stroke" data-i18n="projects.more">More</span><span class="stroke" data-i18n="projects.less">Less</span></summary>
+            <div class="spread thirds">
+                <figure class="media still">
+                    <div class="screen"><img src="./imgs/projects/wearable-thread.png" width="800" height="1200" alt="Macro view of two twisted strands of metallic conductive thread" data-i18n-alt="projects.textiles.thread.alt" loading="lazy"></div>
+                </figure>
+                <figure class="media still">
+                    <div class="screen">
+                        <img class="for-light" src="./imgs/projects/wearable-hysteresis.svg" width="900" height="1200" alt="Plot of resistance against strain over 200 seconds: repeated stretching draws loops that settle with time" data-i18n-alt="projects.textiles.hysteresis.alt" loading="lazy">
+                        <img class="for-dark" src="./imgs/projects/dark/wearable-hysteresis.svg" width="900" height="1200" alt="Plot of resistance against strain over 200 seconds: repeated stretching draws loops that settle with time" data-i18n-alt="projects.textiles.hysteresis.alt" loading="lazy">
+                    </div>
+                </figure>
+                <figure class="media still">
+                    <div class="screen cutout"><img src="./imgs/projects/wearable-patch.png" width="360" height="720" alt="Pink fabric patch with a zigzag seam of conductive thread and a connector at each end" data-i18n-alt="projects.textiles.patch.alt" loading="lazy"></div>
+                </figure>
+            </div>
+            <p class="results"><span data-i18n="projects.results">Looking for the technical results?</span> <a href="./cv.html#publications"><span class="stroke" data-i18n="projects.results.link">All papers are in CV →</span></a></p>
+        </details>
+    </article>
+
+    <!-- HIDDEN FOR NOW: projects 02 and 03. To show them, delete this line and the closing mark after project 03.
+    <article class="project" aria-labelledby="modeling">
+        <div class="label">
+            <p class="number">02</p>
+            <div class="heading">
+                <h2 id="modeling" data-i18n="projects.modeling.title">Self-Sensing &amp; Uncertainty-Aware Control</h2>
+                <p class="tag">2024 – <span data-i18n="cv.present">present</span></p>
+            </div>
+        </div>
+        <div class="spread">
+            <figure class="media video">
+                <div class="screen">
+                    <svg class="play" viewBox="0 0 40 40" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><path d="M12 7L33 20L12 33Z"/></svg>
+                </div>
+            </figure>
+        </div>
+        <details class="gallery-more">
+            <summary><span class="stroke" data-i18n="projects.more">More</span><span class="stroke" data-i18n="projects.less">Less</span></summary>
+            <p data-i18n="projects.modeling.text">Two or three sentences about SMA wires that sense their own movement, and controllers that know how sure they are. First, why this is hard. Then, what uncertainty adds to the control.</p>
+            <div class="spread halves">
+                <figure class="media still">
+                    <div class="screen"><span data-i18n="projects.photo.wide">Photo 4:3</span></div>
+                </figure>
+                <figure class="media still">
+                    <div class="screen"><span data-i18n="projects.photo.wide">Photo 4:3</span></div>
+                </figure>
+            </div>
+            <p class="results"><span data-i18n="projects.results">Looking for the technical results?</span> <a href="./cv.html#publications"><span class="stroke" data-i18n="projects.results.link">All papers are in CV →</span></a></p>
+        </details>
+    </article>
+
+    <article class="project" aria-labelledby="muscles">
+        <div class="label">
+            <p class="number">03</p>
+            <div class="heading">
+                <h2 id="muscles" data-i18n="projects.muscles.title">Bio-inspired SMA Actuators</h2>
+                <p class="tag">2021 – <span data-i18n="cv.present">present</span></p>
+            </div>
+        </div>
+        <div class="spread photo-video">
+            <figure class="media still">
+                <div class="screen"><span data-i18n="projects.photo">Photo 3:4</span></div>
+            </figure>
+            <figure class="media video">
+                <div class="screen">
+                    <svg class="play" viewBox="0 0 40 40" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><path d="M12 7L33 20L12 33Z"/></svg>
+                </div>
+            </figure>
+        </div>
+        <details class="gallery-more">
+            <summary><span class="stroke" data-i18n="projects.more">More</span><span class="stroke" data-i18n="projects.less">Less</span></summary>
+            <p data-i18n="projects.muscles.text">Two or three sentences about actuators made with shape memory alloy (SMA) wires and inspired by living muscles. First, the problem they solve. Then, what they take from biology.</p>
+            <div class="spread thirds">
+                <figure class="media still">
+                    <div class="screen"><span data-i18n="projects.photo">Photo 3:4</span></div>
+                </figure>
+                <figure class="media still">
+                    <div class="screen"><span data-i18n="projects.photo">Photo 3:4</span></div>
+                </figure>
+                <figure class="media still">
+                    <div class="screen"><span data-i18n="projects.photo">Photo 3:4</span></div>
+                </figure>
+            </div>
+            <p class="results"><span data-i18n="projects.results">Looking for the technical results?</span> <a href="./cv.html#publications"><span class="stroke" data-i18n="projects.results.link">All papers are in CV →</span></a></p>
+        </details>
+    </article>
+    -->
 </main>
+
+<!-- A clicked photo, large. Filled by scripts/projects.js; without it, never shown -->
+<dialog class="lightbox">
+    <button class="lightbox-close" type="button" aria-label="Close" data-i18n-label="photo.close">&times;</button>
+    <figure></figure>
+</dialog>
 
 </body>
 </html>

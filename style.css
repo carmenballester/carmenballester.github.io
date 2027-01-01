@@ -374,16 +374,6 @@ ul.doodles {
 
 /* ----- TEXT PAGES ----- */
 
-.text {
-    max-width: 800px;
-    margin: 0 auto;
-    padding: 80px 24px;
-}
-
-.text p {
-    margin: 1rem 0;
-}
-
 .photo {
     display: block;
     width: min(100%, 360px);
@@ -411,7 +401,8 @@ ul.doodles {
 
 .hub h2,
 .about h2,
-.cv h2 {
+.cv h2,
+.projects h2 {
     margin: 28px 0 10px;
     font-family: var(--hand);
     font-size: 1.6rem;
@@ -494,7 +485,7 @@ ul.doodles {
 
 .card {
     border: 1.5px solid var(--highlight);
-    border-radius: 3px 10px 4px 12px / 10px 3px 12px 4px;
+    border-radius: 6px;
 }
 
 /* Icon only: looks small, stays easy to tap */
@@ -546,15 +537,10 @@ ul.doodles {
     padding: 12px 14px;
 }
 
-.cards li:nth-child(even) .card,
-.cards li.card:nth-child(even) {
-    border-radius: 11px 4px 9px 3px / 4px 12px 3px 10px;
-}
-
 .tag {
     justify-self: start;
     padding: 1px 8px;
-    border-radius: 2px 6px 3px 7px / 6px 2px 7px 3px;
+    border-radius: 4px;
     background-color: var(--tint);
     font-size: 0.8rem;
 }
@@ -1130,6 +1116,359 @@ ul.doodles {
 
 .alumni .meta {
     margin-top: 4px;
+}
+
+/* ----- PROJECTS ----- */
+
+/* A lookbook: rows of videos and photos with different columns, all as wide as the page. No frames */
+.projects,
+.lightbox {
+    --still: #E6E3E4;
+}
+
+.projects {
+    --gap: 16px;
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 48px 40px 140px;
+}
+
+:root[data-theme="dark"] :is(.projects, .lightbox) {
+    --still: #172E3A;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) :is(.projects, .lightbox) {
+        --still: #172E3A;
+    }
+}
+
+/* Only whitespace between projects */
+.project + .project {
+    margin-top: clamp(88px, 9.5vw, 112px);
+}
+
+/* One wide video by default. With two or three pieces, all end at the same height:
+   the columns follow the proportions of the media (16:9 and 3:4 are 64 to 27) */
+.spread {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--gap);
+    align-items: start;
+}
+
+.spread.video-photo { grid-template-columns: minmax(0, 64fr) minmax(0, 27fr); }
+.spread.photo-video { grid-template-columns: minmax(0, 27fr) minmax(0, 64fr); }
+.spread.thirds { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.spread.halves { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+.screen {
+    position: relative;
+}
+
+.video .screen {
+    aspect-ratio: 16 / 9;
+    color: #F3F1F2;
+    background-color: #0D0F11;
+}
+
+.still .screen {
+    aspect-ratio: 3 / 4;
+    background-color: var(--still);
+}
+
+.halves .screen {
+    aspect-ratio: 4 / 3;
+}
+
+.screen > iframe,
+.screen > img,
+.screen > video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    object-fit: cover;
+    display: block;
+}
+
+/* Lab photos, gently matched to the palette; true colors in the lightbox */
+.projects .still img:not(.for-light, .for-dark) {
+    filter: saturate(0.88) contrast(1.03);
+}
+
+/* The arm is wider than 3:4: keep the markers and the sensor in the frame */
+.still .screen.arm > img {
+    object-position: 20% bottom;
+}
+
+/* Object shots: the cutout fills the frame; only the tips of its connectors run past the edges */
+.still .screen.cutout {
+    overflow: hidden;
+}
+
+.still .screen.cutout > img {
+    top: -4%;
+    height: 108%;
+    object-fit: contain;
+}
+
+/* Stand-ins, in the center until the real media arrives */
+.screen > .play,
+.screen > span {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    white-space: nowrap;
+}
+
+.play {
+    opacity: 0.75;
+}
+
+.still span,
+.project .number {
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--pencil);
+}
+
+/* Handwritten project numbers */
+.project .number {
+    font-family: var(--hand);
+    font-size: 1.85rem;
+    font-weight: normal;
+    line-height: 1;
+    letter-spacing: 0;
+    color: var(--highlight);
+}
+
+/* One line above the row: number, title and tag */
+.label {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: baseline;
+    column-gap: 14px;
+    margin-bottom: 4px;
+}
+
+.heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 10px;
+}
+
+.projects h2 {
+    margin: 0;
+    padding: 12px 0;
+    font-family: var(--mono);
+    font-size: 1rem;
+    font-weight: bold;
+    line-height: 20px;
+    letter-spacing: 0.02em;
+}
+
+/* "More +": it looks small and stay easy to tap */
+.projects summary {
+    min-width: 44px;
+    padding: 12px 0;
+    font-size: 0.8rem;
+    line-height: 20px;
+    text-align: right;
+    list-style: none;
+    color: var(--pencil);
+    cursor: pointer;
+}
+
+.projects summary::-webkit-details-marker {
+    display: none;
+}
+
+/* The description and one more row of media, under the first */
+.gallery-more summary {
+    width: fit-content;
+    margin: 4px 0 0 auto;
+}
+
+.gallery-more:not([open]) summary .stroke + .stroke,
+.gallery-more[open] summary .stroke:first-child {
+    display: none;
+}
+
+.gallery-more summary + .spread {
+    margin-top: 8px;
+}
+
+.gallery-more p {
+    padding: 4px 0 20px;
+    font-size: 0.85rem;
+    line-height: 1.6;
+}
+
+.projects summary .stroke {
+    --stroke: url('./imgs/strokes/projects.svg');
+}
+
+.projects summary .stroke::after {
+    content: " +";
+}
+
+.projects [open] > summary .stroke::after {
+    content: " \2212";  /* minus sign */
+}
+
+.projects summary:hover,
+.projects summary:focus-visible {
+    color: var(--highlight);
+}
+
+.projects summary:hover .stroke,
+.projects summary:focus-visible .stroke {
+    background-image: var(--stroke);
+    background-size: 100% 0.45em;
+}
+
+/* Under the extra row: where the papers are */
+.gallery-more .results {
+    margin-top: 12px;
+    padding: 0;
+    font-size: 0.85rem;
+    line-height: 20px;
+    color: var(--pencil);
+}
+
+.results a {
+    display: inline-block;
+    padding: 12px 0;
+    text-decoration: none;
+    color: var(--highlight);
+}
+
+.results .stroke {
+    --stroke: url('./imgs/strokes/projects.svg');
+}
+
+.results a:hover .stroke,
+.results a:active .stroke,
+.results a:focus-visible .stroke {
+    background-image: var(--stroke);
+    background-size: 100% 0.45em;
+}
+
+/* The whole photo is the button */
+.zoom {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    border: 0;
+    background: none;
+    cursor: zoom-in;
+}
+
+/* Lightbox: covers the window, dark in both themes. display only when open, so that it stays hidden */
+.lightbox {
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    max-height: 100%;
+    border: 0;
+    background: transparent;
+    color: #F3F1F2;
+}
+
+.lightbox[open] {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.lightbox::backdrop {
+    background-color: rgba(16, 36, 46, 0.88);
+}
+
+.lightbox figure {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+img.lightbox-media {
+    display: block;
+    max-width: 92vw;
+    max-height: 82vh;
+    object-fit: contain;
+}
+
+.lightbox img {
+    filter: none;
+}
+
+/* Transparent cutouts need a light backing on the dark backdrop */
+.lightbox img.lightbox-media[src$=".png"] {
+    background-color: #E6E3E4;
+}
+
+/* Transparent drawings: on the same background as in the page, as large as the window allows */
+.lightbox img.lightbox-media[src$=".svg"] {
+    width: min(92vw, 61.5vh);
+    height: auto;
+    background-color: var(--still);
+}
+
+/* Stand-in: as large as a photo of that shape could be */
+div.lightbox-media {
+    display: grid;
+    place-items: center;
+    width: min(92vw, 82vh * var(--ratio));
+    aspect-ratio: var(--ratio);
+    border: 1px solid;
+    background-color: #172E3A;
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.lightbox-close {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    background: none;
+    font: 1.8rem/1 var(--mono);
+    color: inherit;
+    cursor: pointer;
+}
+
+.lightbox :focus-visible {
+    outline-color: #F3F1F2;
+}
+
+:root:has(.lightbox[open]) {
+    overflow: hidden;  /* the page stays still behind */
+}
+
+/* Phone: videos full width; photos always half width, two per line */
+@media (max-width: 700px) {
+    .projects {
+        padding: 24px 20px 96px;
+    }
+
+    .project .spread {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        row-gap: 20px;
+    }
+
+    .project .spread .video {
+        grid-column: 1 / -1;
+    }
 }
 
 /* Narrow windows that still show every link: tighten the header so that they fit on one line */

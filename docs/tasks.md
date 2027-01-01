@@ -14,8 +14,8 @@ Every task also requires `node tests/check.mjs` to exit 0.
 
 ## Slice 2: Projects (structure first)
 
-- [ ] S2.1 `projects.html` implements the approved minimalist technical-notebook layout with clean structural placeholders (no invented personal claims).
-- [ ] S2.2 All visible strings are translated EN/ES. Check: `node tests/check.mjs --i18n` exits 0.
+- [x] S2.1 `projects.html` implements the approved minimalist technical-notebook layout with clean structural placeholders (no invented personal claims).
+- [x] S2.2 All visible strings are translated EN/ES. Check: `node tests/check.mjs --i18n` exits 0.
 - [ ] S2.3 Accept: readable at 1280, 900 and 375 px in light and dark, no horizontal scroll.
 
 ## Slice 3: CV (structure first)
@@ -40,3 +40,8 @@ Every task also requires `node tests/check.mjs` to exit 0.
 
 - [ ] S6.1 Replace structural placeholders in `projects.html`, `cv.html`, `about.html`, and `contact.html` with owner-provided content (EN/ES). Check: `node tests/check.mjs --i18n` exits 0.
 - [ ] S6.2 Replace provisional SVGs with final hand-drawn / photo-derived technical doodles (light + dark pairs). Check: `node tests/check.mjs` exits 0.
+- [ ] S6.3 Record/polish better demo videos for the 3 projects and embed the YouTube links in `projects.html` (`<iframe>` inside each `.slide`, with a `title` in EN/ES). Check: `node tests/check.mjs --i18n` exits 0.
+
+## Later ideas (not tasks yet)
+
+- Gallery of lab work and milestones. It can reuse the 2020, 2021 and 2022 Polaroids in `imgs/about/`; the clothesline markup is in git history (`about.html` before its removal).
