@@ -1139,12 +1139,9 @@ ul.doodles {
     }
 }
 
-/* Each project is a notebook section, separated by a quiet dashed line */
+/* Only whitespace between projects */
 .project + .project {
-    margin-top: clamp(48px, 5vw, 60px);
-    padding-top: clamp(40px, 4.5vw, 52px);
-    border-top: 1px dashed rgba(90, 113, 123, 0.35);
-    border-top-color: color-mix(in srgb, var(--pencil) 35%, transparent);
+    margin-top: clamp(88px, 9.5vw, 112px);
 }
 
 /* One wide video by default. With two or three pieces, all end at the same height:
@@ -1227,9 +1224,8 @@ ul.doodles {
     margin-top: 10px;
 }
 
-/* One line above the row: number, title and tag on the left, notes on the right */
+/* One line above the row: number, title and tag */
 .label {
-    position: relative;
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
     align-items: baseline;
@@ -1242,7 +1238,6 @@ ul.doodles {
     flex-wrap: wrap;
     align-items: baseline;
     column-gap: 10px;
-    padding-right: 76px;  /* room for the notes button */
 }
 
 .projects h2 {
@@ -1255,12 +1250,7 @@ ul.doodles {
     letter-spacing: 0.02em;
 }
 
-/* The description opens under the title and pushes the row down */
-.note {
-    grid-column: 1 / -1;
-}
-
-/* "Notes +" and "More +": they look small and stay easy to tap */
+/* "More +": it looks small and stay easy to tap */
 .projects summary {
     min-width: 44px;
     padding: 12px 0;
@@ -1276,13 +1266,7 @@ ul.doodles {
     display: none;
 }
 
-.note summary {
-    position: absolute;
-    top: 1px;  /* same baseline as the title */
-    right: 0;
-}
-
-/* One more row of media, under the first */
+/* The description and one more row of media, under the first */
 .gallery-more summary {
     width: fit-content;
     margin: 4px 0 0 auto;
@@ -1293,8 +1277,10 @@ ul.doodles {
     display: none;
 }
 
-.gallery-more .spread {
-    margin-top: 4px;
+.gallery-more p {
+    padding: 4px 0 20px;
+    font-size: 0.85rem;
+    line-height: 1.6;
 }
 
 .projects summary .stroke {
@@ -1318,12 +1304,6 @@ ul.doodles {
 .projects summary:focus-visible .stroke {
     background-image: var(--stroke);
     background-size: 100% 0.45em;
-}
-
-.note p {
-    padding: 2px 0 20px;
-    font-size: 0.85rem;
-    line-height: 1.6;
 }
 
 /* Phone: one column, everything full width */
