@@ -5,10 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <title data-i18n="title.projects">Projects | Carmen Ballester</title>
-    <meta name="description" content="Research and side projects by Carmen Ballester.">
+    <meta name="description" content="Research projects by Carmen Ballester.">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Projects | Carmen Ballester">
-    <meta property="og:description" content="Research and side projects by Carmen Ballester.">
+    <meta property="og:description" content="Research projects by Carmen Ballester.">
     <meta property="og:url" content="https://carmenballester.me/projects.html">
     <script src="./scripts/prefs.js"></script>
     <link rel="icon" href="./favicon.svg" type="image/svg+xml">
@@ -52,21 +52,96 @@
     </div>
 </header>
 
-<main>
-    <section class="text">
-        <h1 data-i18n="nav.projects">Projects</h1>
-        <div class="wip wip-inline">
-            <svg class="hardhat" viewBox="0 0 144 96" width="120" height="80" fill="none" aria-hidden="true">
-                <path class="hardhat-fill" d="M27 68 C26 39, 46 23, 70 23 C93 23, 109 39, 111 66 C121 67, 128 69, 126 73 C121 76, 52 77, 21 73 C18 71, 20 68, 27 68 Z"/>
-                <path d="M24 66 C23 36, 44 20, 68 20 C91 20, 107 36, 109 64" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-                <path d="M56 22 C59 16, 65 15, 69 20 C75 29, 78 44, 79 62" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-                <path d="M65 16 C73 16, 79 20, 83 28 C88 38, 90 49, 91 62" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-                <path d="M20 67 C48 64, 84 62, 114 64 C122 65, 127 67, 125 70 C121 73, 108 73, 92 73 C54 74, 21 75, 18 70 C16 69, 17 67, 20 67 Z" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-                <path d="M36 46 C39 37, 45 31, 51 29" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
-            </svg>
-            <p class="wip-title" data-i18n="wip">Work in progress!</p>
+<main class="projects">
+    <h1 class="sr-only" data-i18n="nav.projects">Projects</h1>
+
+    <!-- One article per research line. The figure always comes first in the HTML; wide screens mirror every other row -->
+
+    <!-- PROJECT 1 -->
+    <article class="project" aria-labelledby="muscles">
+        <figure class="plate">
+            <!-- VIDEO: nothing plays yet. Replace everything inside .frame with one of these:
+                 a) MP4 file, with a poster image shown until it is played:
+                    <video src="./videos/sma.mp4" poster="./imgs/projects/sma.jpg" controls muted loop playsinline preload="none"></video>
+                 b) YouTube, as a thumbnail that links to the video (no iframe). Keep the .play drawing inside the link:
+                    <a href="https://youtu.be/VIDEO_ID"><img src="./imgs/projects/sma.jpg" alt="Play the SMA demo" data-i18n-alt="projects.muscles.alt"> (.play svg) </a>
+                 Any new data-i18n-alt key needs its Spanish text in scripts/controls.js -->
+            <div class="frame blueprint">
+                <img class="drawing faint for-light" src="./imgs/doodles/actuator.svg" width="220" height="200" alt="">
+                <img class="drawing faint for-dark" src="./imgs/doodles/dark/actuator.svg" width="220" height="200" alt="" loading="lazy">
+                <svg class="play" viewBox="0 0 72 72" width="72" height="72" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path class="play-disc" d="M37 5C55 5.4 67.4 18.6 67 36.6C66.6 54.4 53.4 67.3 35.4 67C17.6 66.6 4.8 53.6 5 35.6C5.3 17.8 18.6 4.6 37 5Z"/>
+                    <path d="M29.4 23.2C36 27.2 42.600 31.300 49 35.800C42.700 40.400 36.200 44.700 29.700 48.800C29 40.300 29 31.700 29.400 23.200Z"/>
+                </svg>
+            </div>
+            <figcaption data-i18n="projects.muscles.caption">Fig. 1 — Video demo placeholder · SMA test bench</figcaption>
+        </figure>
+        <div class="project-text">
+            <img class="accent for-light" src="./imgs/doodles/actuator.svg" width="220" height="200" alt="">
+            <img class="accent for-dark" src="./imgs/doodles/dark/actuator.svg" width="220" height="200" alt="" loading="lazy">
+            <h2 id="muscles" data-i18n="projects.muscles.title">Self-sensing SMA Artificial Muscles</h2>
+            <p class="tag" data-i18n="projects.placeholder">Placeholder text</p>
+            <p data-i18n="projects.muscles.text">Two or three sentences about artificial muscles made with shape memory alloy (SMA) wires. First, the problem they solve. Then, how the same wires can move and sense at once.</p>
+            <ul class="paper-links" aria-label="Related papers" data-i18n-label="projects.papers">
+                <li><a href="https://doi.org/10.1088/1361-665X/ae3aec"><span class="stroke" lang="en">Smart Mater. Struct. 2026</span> <span aria-hidden="true">↗</span></a></li>
+                <li><a href="https://doi.org/10.1109/RoboSoft63089.2025.11020938"><span class="stroke" lang="en">IEEE RoboSoft 2025</span> <span aria-hidden="true">↗</span></a></li>
+                <li><a href="https://doi.org/10.3390/act12040159"><span class="stroke" lang="en">Actuators 2023</span> <span aria-hidden="true">↗</span></a></li>
+            </ul>
         </div>
-    </section>
+    </article>
+
+    <!-- PROJECT 2 -->
+    <article class="project" aria-labelledby="textiles">
+        <figure class="plate">
+            <!-- PHOTO: replace everything inside .frame with one image. It is cropped to fill the frame:
+                 <img src="./imgs/projects/sensor.jpg" width="1600" height="1000" alt="Describe the photo" data-i18n-alt="projects.textiles.alt">
+                 Update the Spanish alt in scripts/controls.js too -->
+            <div class="frame">
+                <img class="drawing for-light" src="./imgs/doodles/elbow.svg" width="240" height="200" alt="Drawing of an arm bending at the elbow" data-i18n-alt="projects.textiles.alt">
+                <img class="drawing for-dark" src="./imgs/doodles/dark/elbow.svg" width="240" height="200" alt="Drawing of an arm bending at the elbow" data-i18n-alt="projects.textiles.alt" loading="lazy">
+                <svg class="crop" viewBox="0 0 160 100" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 4" aria-hidden="true">
+                    <path vector-effect="non-scaling-stroke" d="M8 24V8H24M136 8H152V24M152 76V92H136M24 92H8V76"/>
+                </svg>
+            </div>
+            <figcaption data-i18n="projects.textiles.caption">Fig. 2 — Photo placeholder · Sewn strain sensor on arm</figcaption>
+        </figure>
+        <div class="project-text">
+            <img class="accent for-light" src="./imgs/doodles/sensor.svg" width="250" height="200" alt="">
+            <img class="accent for-dark" src="./imgs/doodles/dark/sensor.svg" width="250" height="200" alt="" loading="lazy">
+            <h2 id="textiles" data-i18n="projects.textiles.title">Wearable Textile Sensors &amp; Motion Tracking</h2>
+            <p class="tag" data-i18n="projects.placeholder">Placeholder text</p>
+            <p data-i18n="projects.textiles.text">Two or three sentences about strain sensors sewn into fabric. First, what they measure and why they are worn. Then, how they follow the movement of the body.</p>
+            <ul class="paper-links" aria-label="Related papers" data-i18n-label="projects.papers">
+                <li><a href="https://doi.org/10.1109/BioRob66782.2026.11681312"><span class="stroke" lang="en">IEEE BioRob 2026</span> <span aria-hidden="true">↗</span></a></li>
+                <li><a href="https://doi.org/10.1016/j.sna.2024.115058"><span class="stroke" lang="en">Sensors &amp; Actuators A 2024</span> <span aria-hidden="true">↗</span></a></li>
+                <li><a href="https://doi.org/10.64117/simposioscea.v2i2.217"><span class="stroke" lang="en">RBVM 2026</span> <span aria-hidden="true">↗</span></a></li>
+            </ul>
+        </div>
+    </article>
+
+    <!-- PROJECT 3 -->
+    <article class="project" aria-labelledby="modeling">
+        <figure class="plate">
+            <!-- DIAGRAM: no photo or video needed. Keep class="drawing", so that it is shown whole, and a light and a dark version -->
+            <div class="frame">
+                <img class="drawing for-light" src="./imgs/doodles/uncertainty.svg" width="260" height="200" alt="Drawing of a model curve with its uncertainty band" data-i18n-alt="projects.modeling.alt">
+                <img class="drawing for-dark" src="./imgs/doodles/dark/uncertainty.svg" width="260" height="200" alt="Drawing of a model curve with its uncertainty band" data-i18n-alt="projects.modeling.alt" loading="lazy">
+            </div>
+            <figcaption data-i18n="projects.modeling.caption">Fig. 3 — Epistemic uncertainty &amp; physical limits</figcaption>
+        </figure>
+        <div class="project-text">
+            <img class="accent for-light" src="./imgs/doodles/nylon.svg" width="300" height="200" alt="">
+            <img class="accent for-dark" src="./imgs/doodles/dark/nylon.svg" width="300" height="200" alt="" loading="lazy">
+            <h2 id="modeling" data-i18n="projects.modeling.title">Uncertainty-Aware Sensor Modeling</h2>
+            <p class="tag" data-i18n="projects.placeholder">Placeholder text</p>
+            <p data-i18n="projects.modeling.text">Two or three sentences about models that turn a sensor signal into a measurement. First, why soft sensors are hard to model. Then, what is gained when the model also says how sure it is.</p>
+            <ul class="paper-links" aria-label="Related papers" data-i18n-label="projects.papers">
+                <li><a href="https://doi.org/10.1109/JSEN.2026.3757425"><span class="stroke" lang="en">IEEE Sensors Journal 2026</span> <span aria-hidden="true">↗</span></a></li>
+                <li><a href="https://doi.org/10.1016/j.sna.2025.117216"><span class="stroke" lang="en">Sensors &amp; Actuators A 2025</span> <span aria-hidden="true">↗</span></a></li>
+                <li><a href="https://doi.org/10.1016/j.neucom.2025.129455"><span class="stroke" lang="en">Neurocomputing 2025</span> <span aria-hidden="true">↗</span></a></li>
+            </ul>
+        </div>
+    </article>
 </main>
 
 </body>

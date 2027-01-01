@@ -374,16 +374,6 @@ ul.doodles {
 
 /* ----- TEXT PAGES ----- */
 
-.text {
-    max-width: 800px;
-    margin: 0 auto;
-    padding: 80px 24px;
-}
-
-.text p {
-    margin: 1rem 0;
-}
-
 .photo {
     display: block;
     width: min(100%, 360px);
@@ -411,7 +401,8 @@ ul.doodles {
 
 .hub h2,
 .about h2,
-.cv h2 {
+.cv h2,
+.projects h2 {
     margin: 28px 0 10px;
     font-family: var(--hand);
     font-size: 1.6rem;
@@ -425,7 +416,8 @@ ul.doodles {
 }
 
 .hub a,
-.cv a {
+.cv a,
+.project-text a {
     overflow-wrap: anywhere;
     text-decoration: none;
     color: var(--highlight);
@@ -469,7 +461,10 @@ ul.doodles {
 .hub a:focus-visible .stroke,
 .cv a:hover .stroke,
 .cv a:active .stroke,
-.cv a:focus-visible .stroke {
+.cv a:focus-visible .stroke,
+.project-text a:hover .stroke,
+.project-text a:active .stroke,
+.project-text a:focus-visible .stroke {
     background-image: var(--stroke);
     background-size: 100% 0.45em;
 }
@@ -1195,6 +1190,162 @@ ul.doodles {
 
 .alumni .meta {
     margin-top: 4px;
+}
+
+/* ----- PROJECTS ----- */
+
+.projects {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 24px 24px 64px;
+}
+
+.project {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(28px, 5vw, 56px);
+}
+
+.project + .project {
+    margin-top: clamp(72px, 9vw, 96px);
+}
+
+/* The figure comes first in the HTML; wide screens mirror every other row */
+@media (min-width: 701px) {
+    .project:nth-of-type(even) {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    }
+
+    .project:nth-of-type(even) .plate {
+        order: 1;
+    }
+}
+
+/* A lab figure: ink border, a thin tinted mount and the drawing, photo or video inside */
+.frame {
+    --mount: 8px;
+    position: relative;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    padding: var(--mount);
+    border: 1.5px solid var(--highlight);
+    border-radius: 3px 10px 4px 12px / 10px 3px 12px 4px;
+    background:
+        linear-gradient(var(--background), var(--background)) content-box,
+        linear-gradient(var(--tint), var(--tint)) padding-box;
+}
+
+.project:nth-of-type(even) .frame {
+    border-radius: 11px 4px 9px 3px / 4px 12px 3px 10px;
+}
+
+/* Graph paper */
+.blueprint {
+    background:
+        repeating-linear-gradient(var(--tint) 0 1px, transparent 1px 20px) content-box,
+        repeating-linear-gradient(90deg, var(--tint) 0 1px, transparent 1px 20px) content-box,
+        linear-gradient(var(--background), var(--background)) content-box,
+        linear-gradient(var(--tint), var(--tint)) padding-box;
+}
+
+/* Photos and videos fill the mount and are cropped; drawings are shown whole */
+.frame > *,
+.frame > a > * {
+    position: absolute;
+    top: var(--mount);
+    left: var(--mount);
+    width: calc(100% - 2 * var(--mount));
+    height: calc(100% - 2 * var(--mount));
+    object-fit: cover;
+}
+
+.frame > a > img {
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.frame > a:focus-visible {
+    outline-offset: -4px;  /* outside it would be cut by the frame */
+}
+
+.frame > .drawing {
+    padding: 4%;
+    object-fit: contain;
+}
+
+.frame > .faint {
+    opacity: 0.22;
+}
+
+.frame .play {
+    top: 50%;
+    left: 50%;
+    width: 72px;
+    height: 72px;
+    transform: translate(-50%, -50%);
+    color: var(--highlight);
+}
+
+.play-disc {
+    fill: var(--background);
+}
+
+.crop {
+    color: var(--pencil);
+}
+
+.plate figcaption {
+    margin-top: 10px;
+    font-size: 0.85rem;
+    color: var(--pencil);
+}
+
+.accent {
+    display: block;
+    width: auto;
+    height: 84px;
+    margin-bottom: 8px;
+}
+
+.projects h2 {
+    margin: 0 0 10px;
+    font-size: 1.7rem;
+}
+
+.project-text .tag {
+    width: fit-content;
+    margin-bottom: 8px;
+}
+
+.project-text .paper-links {
+    row-gap: 0;  /* the tap height already sets the lines apart */
+    margin-top: 10px;
+    list-style: none;
+}
+
+/* Nine links, nine strokes */
+.paper-links li:nth-child(1) { --stroke: url('./imgs/strokes/cv.svg'); }
+.paper-links li:nth-child(2) { --stroke: url('./imgs/strokes/line-6.svg'); }
+.paper-links li:nth-child(3) { --stroke: url('./imgs/strokes/line-8.svg'); }
+.project:nth-of-type(2) li:nth-child(1) { --stroke: url('./imgs/strokes/line-9.svg'); }
+.project:nth-of-type(2) li:nth-child(2) { --stroke: url('./imgs/strokes/about.svg'); }
+.project:nth-of-type(2) li:nth-child(3) { --stroke: url('./imgs/strokes/line-10.svg'); }
+.project:nth-of-type(3) li:nth-child(1) { --stroke: url('./imgs/strokes/line-7.svg'); }
+.project:nth-of-type(3) li:nth-child(2) { --stroke: url('./imgs/strokes/line-12.svg'); }
+.project:nth-of-type(3) li:nth-child(3) { --stroke: url('./imgs/strokes/contact.svg'); }
+
+@media (max-width: 700px) {
+    .projects {
+        padding-inline: 20px;
+    }
+
+    .project {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 20px;
+    }
 }
 
 /* Narrow windows that still show every link: tighten the header so that they fit on one line */

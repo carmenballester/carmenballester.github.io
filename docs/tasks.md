@@ -14,8 +14,8 @@ Every task also requires `node tests/check.mjs` to exit 0.
 
 ## Slice 2: Projects (structure first)
 
-- [ ] S2.1 `projects.html` implements the approved minimalist technical-notebook layout with clean structural placeholders (no invented personal claims).
-- [ ] S2.2 All visible strings are translated EN/ES. Check: `node tests/check.mjs --i18n` exits 0.
+- [x] S2.1 `projects.html` implements the approved minimalist technical-notebook layout with clean structural placeholders (no invented personal claims).
+- [x] S2.2 All visible strings are translated EN/ES. Check: `node tests/check.mjs --i18n` exits 0.
 - [ ] S2.3 Accept: readable at 1280, 900 and 375 px in light and dark, no horizontal scroll.
 
 ## Slice 3: CV (structure first)
