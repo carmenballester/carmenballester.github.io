@@ -1166,12 +1166,13 @@ ul.doodles {
 /* ----- ALUMNI ----- */
 
 /* Shares the width, pills and paper links of the CV */
-.alumni-intro {
-    margin-bottom: 24px;
-    color: var(--pencil);
+/* Institution headings look like the publication ones on the CV */
+.alumni h2 {
+    margin: 0 0 8px;
+    font-size: 1.7rem;
 }
 
-.alumni h2 {
+.alumni h3 {
     margin: 0 0 2px;
     font-family: var(--mono);
     font-size: 1.1rem;
