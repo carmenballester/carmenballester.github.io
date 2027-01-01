@@ -33,7 +33,6 @@ const TEXTS = {
         'projects.textiles.patch.alt': 'Parche de tela rosa con una costura en zigzag de hilo conductor y un conector en cada extremo',
         'projects.textiles.thread.alt': 'Vista macro de dos cabos retorcidos de hilo conductor metálico',
         'projects.textiles.hysteresis.alt': 'Gráfica de resistencia frente a deformación durante 200 segundos: los estiramientos repetidos dibujan bucles que se estabilizan con el tiempo',
-        'projects.textiles.text': 'Dos o tres frases sobre sensores de deformación cosidos en la tela. Primero, qué miden y por qué se llevan puestos. Después, cómo siguen el movimiento del cuerpo.',
         'projects.results': '¿Buscas los resultados técnicos?',
         'projects.results.link': 'Todos los artículos están en CV →',
         'projects.modeling.title': 'Autosensado y control consciente de la incertidumbre',
