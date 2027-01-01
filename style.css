@@ -546,7 +546,8 @@ ul.doodles {
     padding: 12px 14px;
 }
 
-.cards li:nth-child(even) .card {
+.cards li:nth-child(even) .card,
+.cards li.card:nth-child(even) {
     border-radius: 11px 4px 9px 3px / 4px 12px 3px 10px;
 }
 
@@ -1061,6 +1062,7 @@ ul.doodles {
 }
 
 .sketch img {
+    display: block;
     width: 100%;
     height: auto;
 }
@@ -1133,7 +1135,10 @@ ul.doodles {
 }
 
 .paper-links a {
-    padding: 6px 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+    min-height: 44px;  /* easy to tap */
 }
 
 /* Folds: native <details>, no JavaScript */

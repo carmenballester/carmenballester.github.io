@@ -110,6 +110,7 @@ const TEXTS = {
         'cv.teach.problems': 'Problemas',
         'cv.teach.lab': 'Laboratorio',
         'cv.theses': 'Trabajos de fin de grado dirigidos',
+        'cv.and': 'y',
         'cv.with': 'con',
         'cv.languages': 'Idiomas',
         'cv.spanish': '<strong>Español</strong> · nativo',
