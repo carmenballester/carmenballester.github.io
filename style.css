@@ -1194,7 +1194,7 @@ ul.doodles {
 }
 
 /* Lab photos, gently matched to the palette; true colors in the lightbox */
-.projects .still img {
+.projects .still img:not(.for-light, .for-dark) {
     filter: saturate(0.88) contrast(1.03);
 }
 
@@ -1203,10 +1203,14 @@ ul.doodles {
     object-position: 20% bottom;
 }
 
-/* Object shots: the whole cutout, with room around it */
+/* Object shots: the cutout fills the frame; only the tips of its connectors run past the edges */
+.still .screen.cutout {
+    overflow: hidden;
+}
+
 .still .screen.cutout > img {
-    box-sizing: border-box;
-    padding: 10%;
+    top: -4%;
+    height: 108%;
     object-fit: contain;
 }
 
@@ -1415,6 +1419,13 @@ img.lightbox-media {
 /* Transparent cutouts need a light backing on the dark backdrop */
 .lightbox img.lightbox-media[src$=".png"] {
     background-color: #E6E3E4;
+}
+
+/* Transparent drawings: on the same background as in the page, as large as the window allows */
+.lightbox img.lightbox-media[src$=".svg"] {
+    width: min(92vw, 61.5vh);
+    height: auto;
+    background-color: var(--still);
 }
 
 /* Stand-in: as large as a photo of that shape could be */

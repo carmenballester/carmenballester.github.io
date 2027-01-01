@@ -7,7 +7,8 @@ if (lightbox?.showModal) {
 
     // A copy of the photo, uncropped; or, until it arrives, an empty frame of the same shape
     const enlarge = (screen) => {
-        const photo = screen.querySelector('img');
+        // Drawings come in pairs, light and dark: take the one on show
+        const photo = [...screen.querySelectorAll('img')].find((img) => getComputedStyle(img).display !== 'none');
         const large = document.createElement(photo ? 'img' : 'div');
         large.className = 'lightbox-media';
         if (photo) {
