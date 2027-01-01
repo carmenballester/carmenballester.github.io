@@ -14,6 +14,7 @@
     <link rel="icon" href="./favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="./style.css">
     <script src="./scripts/menu.js" defer></script>
+    <script src="./scripts/projects.js" defer></script>
     <script src="./scripts/controls.js" defer></script>
 </head>
 <body>
@@ -182,6 +183,14 @@
         </details>
     </article>
 </main>
+
+<!-- A clicked photo, large. Filled by scripts/projects.js; without it, never shown -->
+<dialog class="lightbox" aria-labelledby="lightbox-caption">
+    <button class="lightbox-close" type="button" aria-label="Close" data-i18n-label="photo.close">&times;</button>
+    <figure>
+        <figcaption id="lightbox-caption"></figcaption>
+    </figure>
+</dialog>
 
 </body>
 </html>

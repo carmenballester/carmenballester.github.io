@@ -20,6 +20,7 @@ Static HTML/CSS/JS on GitHub Pages. Zero build step, no dependencies.
 - `scripts/menu.js`: phone menu.
 - `scripts/doodles.js`: doodle rows and pause (home only).
 - `scripts/contact.js`: copy-email button (contact only).
+- `scripts/projects.js`: click-to-zoom photo lightbox (projects only; loaded before `controls.js`).
 - `tools/conference.mjs`: CLI that updates the conference block of `contact.html` (guide: `tools/README.md`).
 - `fonts/`, `imgs/` (`doodles/`, `doodles/dark/`, `strokes/`).
 - `docs/`, `tests/`.

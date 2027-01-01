@@ -1306,7 +1306,94 @@ ul.doodles {
     background-size: 100% 0.45em;
 }
 
-/* Phone: one column, everything full width */
+/* The whole photo is the button */
+.zoom {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    border: 0;
+    background: none;
+    cursor: zoom-in;
+}
+
+/* Lightbox: covers the window, dark in both themes. display only when open, so that it stays hidden */
+.lightbox {
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    max-height: 100%;
+    border: 0;
+    background: transparent;
+    color: #F3F1F2;
+}
+
+.lightbox[open] {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.lightbox::backdrop {
+    background-color: rgba(16, 36, 46, 0.88);
+}
+
+.lightbox figure {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.lightbox figcaption {
+    max-width: 92vw;
+    text-align: center;
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+img.lightbox-media {
+    display: block;
+    max-width: 92vw;
+    max-height: 82vh;
+    object-fit: contain;
+}
+
+/* Stand-in: as large as a photo of that shape could be */
+div.lightbox-media {
+    display: grid;
+    place-items: center;
+    width: min(92vw, 82vh * var(--ratio));
+    aspect-ratio: var(--ratio);
+    border: 1px solid;
+    background-color: #172E3A;
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.lightbox-close {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    background: none;
+    font: 1.8rem/1 var(--mono);
+    color: inherit;
+    cursor: pointer;
+}
+
+.lightbox :focus-visible {
+    outline-color: #F3F1F2;
+}
+
+:root:has(.lightbox[open]) {
+    overflow: hidden;  /* the page stays still behind */
+}
+
+/* Phone: videos full width; rows made only of photos, two per line */
 @media (max-width: 700px) {
     .projects {
         padding: 24px 20px 96px;
@@ -1315,6 +1402,12 @@ ul.doodles {
     .project .spread {
         grid-template-columns: minmax(0, 1fr);
         row-gap: 28px;
+    }
+
+    .project .spread.thirds,
+    .project .spread.halves {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
     }
 }
 
