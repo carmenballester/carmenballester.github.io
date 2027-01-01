@@ -27,7 +27,7 @@ const TEXTS = {
         'projects.less': 'Ver menos',
         'projects.photo': 'Foto 3:4',
         'projects.photo.wide': 'Foto 4:3',
-        'projects.textiles.title': 'Sensado vestible para estimación del estado humano',
+        'projects.textiles.title': 'Sensado vestible para estimación de estados humanos',
         'projects.textiles.video.label': 'Vídeo: fabricación del sensor, seguimiento del codo y contracción muscular',
         'projects.textiles.photo.alt': 'Brazo con un sensor textil rosa sobre el codo y tres marcadores de captura de movimiento',
         'projects.textiles.patch.alt': 'Parche de tela rosa con una costura en zigzag de hilo conductor y un conector en cada extremo',
