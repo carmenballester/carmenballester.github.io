@@ -56,7 +56,7 @@
 <main class="projects">
     <h1 class="sr-only" data-i18n="nav.projects">Projects</h1>
 
-    <!-- One article per research line. The figure always comes first in the HTML; wide screens mirror every other row -->
+    <!-- One article per research line. Number, title, description and then the video, in one column -->
 
     <!-- VIDEOS: to show a real one, replace the .play drawing of its .slide with this (put the video's id in VIDEO_ID):
          <iframe src="https://www.youtube-nocookie.com/embed/VIDEO_ID" title="Describe the video" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
@@ -65,6 +65,9 @@
 
     <!-- PROJECT 1 -->
     <article class="project" aria-labelledby="muscles">
+        <p class="number">01 · <span data-i18n="projects.placeholder">Placeholder text</span></p>
+        <h2 id="muscles" data-i18n="projects.muscles.title">Bio-inspired SMA Actuators</h2>
+        <p data-i18n="projects.muscles.text">Two or three sentences about actuators made with shape memory alloy (SMA) wires and inspired by living muscles. First, the problem they solve. Then, what they take from biology.</p>
         <figure class="plate">
             <div class="frame">
                 <ul class="slides" tabindex="0" aria-label="Videos" data-i18n-label="projects.videos">
@@ -84,27 +87,25 @@
             </div>
             <div class="turn" hidden>
                 <button type="button" aria-label="Previous video" data-i18n-label="projects.previous">
-                    <svg viewBox="0 0 32 24" width="32" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M28 11.6C20.5 12.7 12.5 11.5 4.4 12.3M11.2 5.2C9.2 7.9 6.9 10.3 4.4 12.3C7.1 14 9.6 16.2 11.8 18.9"/></svg>
+                    <svg viewBox="2 2 28 20" width="18" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M28 11.6C20.5 12.7 12.5 11.5 4.4 12.3M11.2 5.2C9.2 7.9 6.9 10.3 4.4 12.3C7.1 14 9.6 16.2 11.8 18.9"/></svg>
                 </button>
                 <span class="count" role="status"></span>
                 <button type="button" aria-label="Next video" data-i18n-label="projects.next">
-                    <svg viewBox="0 0 32 24" width="32" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.4C11.5 11.3 19.5 12.5 27.6 11.7M20.8 5.1C22.8 7.8 25.1 9.9 27.6 11.7C24.9 13.6 22.4 16 20.3 18.8"/></svg>
+                    <svg viewBox="2 2 28 20" width="18" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.4C11.5 11.3 19.5 12.5 27.6 11.7M20.8 5.1C22.8 7.8 25.1 9.9 27.6 11.7C24.9 13.6 22.4 16 20.3 18.8"/></svg>
                 </button>
             </div>
             <figcaption>
-                <span data-i18n="projects.muscles.caption">Fig. 1 — Video placeholder · Bio-inspired SMA actuator</span>
-                <span data-i18n="projects.muscles.caption2">Fig. 1 — Video placeholder · Second video</span>
+                <span data-i18n="projects.muscles.caption">Bio-inspired SMA actuator demo (placeholder)</span>
+                <span data-i18n="projects.muscles.caption2">Second video (placeholder)</span>
             </figcaption>
         </figure>
-        <div class="project-text">
-            <h2 id="muscles" data-i18n="projects.muscles.title">Bio-inspired SMA Actuators</h2>
-            <p class="tag" data-i18n="projects.placeholder">Placeholder text</p>
-            <p data-i18n="projects.muscles.text">Two or three sentences about actuators made with shape memory alloy (SMA) wires and inspired by living muscles. First, the problem they solve. Then, what they take from biology.</p>
-        </div>
     </article>
 
     <!-- PROJECT 2 -->
     <article class="project" aria-labelledby="textiles">
+        <p class="number">02 · <span data-i18n="projects.placeholder">Placeholder text</span></p>
+        <h2 id="textiles" data-i18n="projects.textiles.title">Wearable Textile Sensors &amp; Motion Tracking</h2>
+        <p data-i18n="projects.textiles.text">Two or three sentences about strain sensors sewn into fabric. First, what they measure and why they are worn. Then, how they follow the movement of the body.</p>
         <figure class="plate">
             <div class="frame">
                 <ul class="slides" tabindex="0" aria-label="Videos" data-i18n-label="projects.videos">
@@ -130,28 +131,26 @@
             </div>
             <div class="turn" hidden>
                 <button type="button" aria-label="Previous video" data-i18n-label="projects.previous">
-                    <svg viewBox="0 0 32 24" width="32" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M28 11.6C20.5 12.7 12.5 11.5 4.4 12.3M11.2 5.2C9.2 7.9 6.9 10.3 4.4 12.3C7.1 14 9.6 16.2 11.8 18.9"/></svg>
+                    <svg viewBox="2 2 28 20" width="18" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M28 11.6C20.5 12.7 12.5 11.5 4.4 12.3M11.2 5.2C9.2 7.9 6.9 10.3 4.4 12.3C7.1 14 9.6 16.2 11.8 18.9"/></svg>
                 </button>
                 <span class="count" role="status"></span>
                 <button type="button" aria-label="Next video" data-i18n-label="projects.next">
-                    <svg viewBox="0 0 32 24" width="32" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.4C11.5 11.3 19.5 12.5 27.6 11.7M20.8 5.1C22.8 7.8 25.1 9.9 27.6 11.7C24.9 13.6 22.4 16 20.3 18.8"/></svg>
+                    <svg viewBox="2 2 28 20" width="18" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.4C11.5 11.3 19.5 12.5 27.6 11.7M20.8 5.1C22.8 7.8 25.1 9.9 27.6 11.7C24.9 13.6 22.4 16 20.3 18.8"/></svg>
                 </button>
             </div>
             <figcaption>
-                <span data-i18n="projects.textiles.caption">Fig. 2 — Video placeholder · Wearable strain sensor</span>
-                <span data-i18n="projects.textiles.caption2">Fig. 2 — Video placeholder · Second video</span>
-                <span data-i18n="projects.textiles.caption3">Fig. 2 — Video placeholder · Third video</span>
+                <span data-i18n="projects.textiles.caption">Wearable strain sensor on arm (placeholder)</span>
+                <span data-i18n="projects.textiles.caption2">Second video (placeholder)</span>
+                <span data-i18n="projects.textiles.caption3">Third video (placeholder)</span>
             </figcaption>
         </figure>
-        <div class="project-text">
-            <h2 id="textiles" data-i18n="projects.textiles.title">Wearable Textile Sensors &amp; Motion Tracking</h2>
-            <p class="tag" data-i18n="projects.placeholder">Placeholder text</p>
-            <p data-i18n="projects.textiles.text">Two or three sentences about strain sensors sewn into fabric. First, what they measure and why they are worn. Then, how they follow the movement of the body.</p>
-        </div>
     </article>
 
     <!-- PROJECT 3 -->
     <article class="project" aria-labelledby="modeling">
+        <p class="number">03 · <span data-i18n="projects.placeholder">Placeholder text</span></p>
+        <h2 id="modeling" data-i18n="projects.modeling.title">Self-Sensing &amp; Uncertainty-Aware Control</h2>
+        <p data-i18n="projects.modeling.text">Two or three sentences about SMA wires that sense their own movement, and controllers that know how sure they are. First, why this is hard. Then, what uncertainty adds to the control.</p>
         <figure class="plate">
             <div class="frame">
                 <ul class="slides">
@@ -164,14 +163,9 @@
                 </ul>
             </div>
             <figcaption>
-                <span data-i18n="projects.modeling.caption">Fig. 3 — Video placeholder · POMDP with uncertainty on SMA bench</span>
+                <span data-i18n="projects.modeling.caption">POMDP with uncertainty on SMA bench (placeholder)</span>
             </figcaption>
         </figure>
-        <div class="project-text">
-            <h2 id="modeling" data-i18n="projects.modeling.title">Self-Sensing &amp; Uncertainty-Aware Control</h2>
-            <p class="tag" data-i18n="projects.placeholder">Placeholder text</p>
-            <p data-i18n="projects.modeling.text">Two or three sentences about SMA wires that sense their own movement, and about controllers that know how sure they are. First, why this is hard. Then, what is gained when uncertainty is part of the control.</p>
-        </div>
     </article>
 </main>
 
