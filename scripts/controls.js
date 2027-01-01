@@ -35,6 +35,8 @@ const TEXTS = {
         'projects.textiles.patch.alt': 'Parche de tela rosa con una costura en zigzag de hilo conductor y un conector en cada extremo',
         'projects.textiles.thread.alt': 'Vista macro de dos cabos retorcidos de hilo conductor metálico',
         'projects.textiles.thread': 'Foto · Hilo conductor al microscopio',
+        'projects.textiles.zoom': 'Foto · Hilo conductor cosido en la cinta',
+        'projects.textiles.zoom.alt': 'Primer plano de un hilo conductor plateado sujeto a una cinta rosa con puntadas blancas en zigzag',
         'projects.textiles.text': 'Dos o tres frases sobre sensores de deformación cosidos en la tela. Primero, qué miden y por qué se llevan puestos. Después, cómo siguen el movimiento del cuerpo.',
         'projects.results': '¿Buscas los resultados técnicos?',
         'projects.results.link': 'Todos los artículos están en CV →',

@@ -58,7 +58,7 @@
 
     <!-- One article per research line: one quiet line, and under it a row of videos and photos that end at the same height.
          "More +", under the row, opens the description and one more row.
-         Columns of a row: .video-photo, .photo-video, .thirds (three 3:4 photos), .halves (two 4:3 photos; with .portraits, 3:4) or nothing (one wide video) -->
+         Columns of a row: .video-photo, .photo-video, .thirds (three 3:4 photos), .halves (two 4:3 photos) or nothing (one wide video) -->
 
     <!-- REAL MEDIA: replace what is inside each .screen (the play drawing or the "Photo" word).
          Video (put its id in VIDEO_ID):
@@ -90,10 +90,14 @@
         <details class="gallery-more">
             <summary><span class="stroke" data-i18n="projects.more">More</span><span class="stroke" data-i18n="projects.less">Less</span></summary>
             <p data-i18n="projects.textiles.text">Two or three sentences about strain sensors sewn into fabric. First, what they measure and why they are worn. Then, how they follow the movement of the body.</p>
-            <div class="spread halves portraits">
+            <div class="spread thirds">
                 <figure class="media still">
                     <div class="screen"><img src="./imgs/projects/wearable-thread.jpg" width="800" height="1200" alt="Macro view of two twisted strands of metallic conductive thread" data-i18n-alt="projects.textiles.thread.alt" loading="lazy"></div>
                     <figcaption data-i18n="projects.textiles.thread">Still · Conductive thread, microscope</figcaption>
+                </figure>
+                <figure class="media still">
+                    <div class="screen"><img src="./imgs/projects/wearable-zoom.jpg" width="1200" height="800" alt="Close-up of silver conductive thread held on pink tape by white zigzag stitches" data-i18n-alt="projects.textiles.zoom.alt" loading="lazy"></div>
+                    <figcaption data-i18n="projects.textiles.zoom">Still · Conductive thread sewn onto tape</figcaption>
                 </figure>
                 <figure class="media still">
                     <div class="screen cutout"><img src="./imgs/projects/wearable-patch.png" width="360" height="720" alt="Pink fabric patch with a zigzag seam of conductive thread and a connector at each end" data-i18n-alt="projects.textiles.patch.alt" loading="lazy"></div>
