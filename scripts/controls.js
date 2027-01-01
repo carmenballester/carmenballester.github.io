@@ -55,7 +55,7 @@ const TEXTS = {
         'cv.thesis.msc': 'Trabajo de fin de máster:',
         'cv.assistant': 'Ayudante de investigación',
         'cv.assistant.text': 'Caracterización y diseño de músculos artificiales flexibles con materiales inteligentes.',
-        'cv.samelab': 'El mismo laboratorio, antes del doctorado',
+        'cv.sketch.library': 'Dibujo de la biblioteca de la Universidad Carlos III de Madrid',
         'cv.ua': 'Universidad de Alicante',
         'cv.intern': 'Prácticas de investigación',
         'cv.intern.text': 'Desarrollo de un algoritmo de localización geométrica para robots móviles basado en visión y códigos QR.',

@@ -1075,14 +1075,6 @@ ul.doodles {
     grid-column: 2;
 }
 
-.aside {
-    font-family: var(--hand);
-    font-size: 1.2rem;
-    line-height: 1.3;
-    text-align: right;
-    color: var(--pencil);
-}
-
 .when {
     font-size: 0.9rem;
     line-height: 27px;  /* level with the dot */
@@ -1218,10 +1210,6 @@ ul.doodles {
     .sketch {
         width: 170px;
         margin-bottom: 4px;
-    }
-
-    .aside {
-        text-align: left;
     }
 
     .sheet {
