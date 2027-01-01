@@ -985,15 +985,10 @@ ul.doodles {
 
 /* Each section and each link gets a different stroke */
 .cv { --stroke: url('./imgs/strokes/cv.svg'); }
-#fellowships { --stroke: url('./imgs/strokes/line-5.svg'); }
 #publications { --stroke: url('./imgs/strokes/line-7.svg'); }
-#projects { --stroke: url('./imgs/strokes/line-9.svg'); }
-#languages { --stroke: url('./imgs/strokes/line-11.svg'); }
 .jump li:nth-child(2),
 .paper:nth-child(5n + 1) { --stroke: url('./imgs/strokes/line-6.svg'); }
-.jump li:nth-child(3),
 .paper:nth-child(5n + 2) { --stroke: url('./imgs/strokes/line-8.svg'); }
-.jump li:nth-child(4),
 .paper:nth-child(5n + 3) { --stroke: url('./imgs/strokes/line-10.svg'); }
 .paper:nth-child(5n + 4) { --stroke: url('./imgs/strokes/line-12.svg'); }
 .paper:nth-child(5n + 5) { --stroke: url('./imgs/strokes/about.svg'); }
@@ -1028,8 +1023,7 @@ ul.doodles {
 }
 
 /* Keeps lines comfortable to read across the full width */
-.cv .paper > p,
-.cv .fold > p {
+.cv .paper > p {
     max-width: 72ch;
 }
 
@@ -1088,25 +1082,16 @@ ul.doodles {
     margin-top: 6px;
 }
 
-.card-date {
-    font-size: 0.85rem;
-    color: var(--pencil);
+/* Fellowship and training, as quiet notebook lines under the PhD */
+.awards {
+    max-width: 72ch;
+    margin-top: 12px;
+    font-size: 0.9rem;
 }
 
-.cv .card-title {
-    margin-top: 4px;
-}
-
-.cv .card > p {
-    grid-column: 1 / -1;
-}
-
-.cv .cards {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
-.cv .card {
-    align-content: start;  /* equal heights, without spreading the shorter one */
+.awards li {
+    padding: 8px 0;
+    border-top: 1px dashed var(--pencil);
 }
 
 .paper {
@@ -1184,13 +1169,6 @@ ul.doodles {
     margin-bottom: 16px;
 }
 
-.languages {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px 32px;
-    padding-top: 4px;
-}
-
 @media (max-width: 700px) {
     /* The line moves to the left edge; drawings and titles go above their text */
     .cv {
@@ -1219,10 +1197,6 @@ ul.doodles {
 
     .cv .sheet {
         margin-top: 56px;
-    }
-
-    .cv .cards {
-        grid-template-columns: minmax(0, 1fr);
     }
 }
 
