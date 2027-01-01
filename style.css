@@ -1004,11 +1004,6 @@ ul.doodles {
     margin-top: 72px;
 }
 
-/* Keeps lines comfortable to read across the full width */
-.cv .paper > p {
-    max-width: 72ch;
-}
-
 .stop + .stop {
     margin-top: 48px;
 }
