@@ -1120,7 +1120,7 @@ ul.doodles {
 
 /* ----- PROJECTS ----- */
 
-/* A lookbook: rows of videos and photos, all the same height, with different columns. No frames */
+/* A lookbook: rows of videos and photos with different columns, all as wide as the page. No frames */
 .projects {
     --still: #E6E3E4;
     --gap: 16px;
@@ -1143,21 +1143,19 @@ ul.doodles {
     margin-top: clamp(88px, 9vw, 104px);
 }
 
-/* Columns follow the proportions of the media (16:9 and 3:4 are 64 to 27), so both end at the same height */
+/* One wide video by default. With two or three pieces, all end at the same height:
+   the columns follow the proportions of the media (16:9 and 3:4 are 64 to 27) */
 .spread {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--gap);
     align-items: start;
 }
 
-.lead .spread { grid-template-columns: minmax(0, 64fr) minmax(0, 27fr); }
-.pair .spread { grid-template-columns: minmax(0, 27fr) minmax(0, 64fr); }
-
-/* One video alone in the middle, as big as the videos of the other rows */
-.solo {
-    width: calc((100% - var(--gap)) * 64 / 91);
-    margin-inline: auto;
-}
+.spread.video-photo { grid-template-columns: minmax(0, 64fr) minmax(0, 27fr); }
+.spread.photo-video { grid-template-columns: minmax(0, 27fr) minmax(0, 64fr); }
+.spread.thirds { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.spread.halves { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
 .screen {
     position: relative;
@@ -1172,6 +1170,10 @@ ul.doodles {
 .still .screen {
     aspect-ratio: 3 / 4;
     background-color: var(--still);
+}
+
+.halves .screen {
+    aspect-ratio: 4 / 3;
 }
 
 .screen > iframe,
@@ -1236,11 +1238,8 @@ ul.doodles {
     grid-column: 2;
 }
 
-/* Looks small, stays easy to tap */
-.note summary {
-    position: absolute;
-    top: 1px;  /* same baseline as the title */
-    right: 0;
+/* "Notes +" and "More +": they look small and stay easy to tap */
+.projects summary {
     min-width: 44px;
     padding: 12px 0;
     font-size: 0.8rem;
@@ -1251,29 +1250,50 @@ ul.doodles {
     cursor: pointer;
 }
 
-.note summary::-webkit-details-marker {
+.projects summary::-webkit-details-marker {
     display: none;
 }
 
-.note .stroke {
+.note summary {
+    position: absolute;
+    top: 1px;  /* same baseline as the title */
+    right: 0;
+}
+
+/* One more row of media, under the first */
+.gallery-more summary {
+    width: fit-content;
+    margin: 4px 0 0 auto;
+}
+
+.gallery-more:not([open]) .stroke + .stroke,
+.gallery-more[open] .stroke:first-child {
+    display: none;
+}
+
+.gallery-more .spread {
+    margin-top: 4px;
+}
+
+.projects summary .stroke {
     --stroke: url('./imgs/strokes/projects.svg');
 }
 
-.note .stroke::after {
+.projects summary .stroke::after {
     content: " +";
 }
 
-.note[open] .stroke::after {
+.projects [open] > summary .stroke::after {
     content: " \2212";  /* minus sign */
 }
 
-.note summary:hover,
-.note summary:focus-visible {
+.projects summary:hover,
+.projects summary:focus-visible {
     color: var(--highlight);
 }
 
-.note summary:hover .stroke,
-.note summary:focus-visible .stroke {
+.projects summary:hover .stroke,
+.projects summary:focus-visible .stroke {
     background-image: var(--stroke);
     background-size: 100% 0.45em;
 }
@@ -1294,10 +1314,6 @@ ul.doodles {
     .project .spread {
         grid-template-columns: minmax(0, 1fr);
         row-gap: 28px;
-    }
-
-    .solo {
-        width: 100%;
     }
 }
 

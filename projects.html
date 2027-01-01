@@ -55,17 +55,18 @@
 <main class="projects">
     <h1 class="sr-only" data-i18n="nav.projects">Projects</h1>
 
-    <!-- One article per research line: one quiet line, and under it a row of videos and photos, all the same height.
-         The description opens with "Notes +", between the line and the row -->
+    <!-- One article per research line: one quiet line, and under it a row of videos and photos that end at the same height.
+         "Notes +" opens the description, between the line and the row. "More +" opens one more row, under the first.
+         Columns of a row: .video-photo, .photo-video, .thirds (three 3:4 photos), .halves (two 4:3 photos) or nothing (one wide video) -->
 
     <!-- REAL MEDIA: replace what is inside each .screen (the play drawing or the "Photo" word).
          Video (put its id in VIDEO_ID):
          <iframe src="https://www.youtube-nocookie.com/embed/VIDEO_ID" title="Describe the video" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
-         Photo (any size, it is cropped to 3:4; Spanish alt in scripts/controls.js):
+         Photo (any size, it is cropped to 3:4, or to 4:3 in .halves; Spanish alt in scripts/controls.js):
          <img src="./imgs/projects/PHOTO.jpg" alt="Describe the photo" data-i18n-alt="projects.KEY.alt" loading="lazy"> -->
 
     <!-- PROJECT 1 -->
-    <article class="project lead" aria-labelledby="muscles">
+    <article class="project" aria-labelledby="muscles">
         <div class="label">
             <p class="number">01</p>
             <h2 id="muscles" data-i18n="projects.muscles.title">Bio-inspired SMA Actuators</h2>
@@ -74,7 +75,7 @@
                 <p data-i18n="projects.muscles.text">Two or three sentences about actuators made with shape memory alloy (SMA) wires and inspired by living muscles. First, the problem they solve. Then, what they take from biology.</p>
             </details>
         </div>
-        <div class="spread">
+        <div class="spread video-photo">
             <figure class="media video">
                 <div class="screen">
                     <svg class="play" viewBox="0 0 40 40" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><path d="M12 7L33 20L12 33Z"/></svg>
@@ -86,10 +87,28 @@
                 <figcaption data-i18n="projects.muscles.photo">Still · Hinge prototype</figcaption>
             </figure>
         </div>
+        <details class="gallery-more">
+            <summary><span class="stroke" data-i18n="projects.more">More</span><span class="stroke" data-i18n="projects.less">Less</span></summary>
+            <!-- Real photo, inside .screen: <img src="./imgs/projects/PHOTO.jpg" alt="Describe the photo" data-i18n-alt="projects.KEY.alt" loading="lazy"> -->
+            <div class="spread thirds">
+                <figure class="media still">
+                    <div class="screen"><span data-i18n="projects.photo">Photo · 3:4</span></div>
+                    <figcaption data-i18n="projects.muscles.wire">Still · SMA wire detail</figcaption>
+                </figure>
+                <figure class="media still">
+                    <div class="screen"><span data-i18n="projects.photo">Photo · 3:4</span></div>
+                    <figcaption data-i18n="projects.muscles.hinge">Still · Morphing hinge</figcaption>
+                </figure>
+                <figure class="media still">
+                    <div class="screen"><span data-i18n="projects.photo">Photo · 3:4</span></div>
+                    <figcaption data-i18n="projects.muscles.bench">Still · Bench close-up</figcaption>
+                </figure>
+            </div>
+        </details>
     </article>
 
     <!-- PROJECT 2 -->
-    <article class="project pair" aria-labelledby="textiles">
+    <article class="project" aria-labelledby="textiles">
         <div class="label">
             <p class="number">02</p>
             <h2 id="textiles" data-i18n="projects.textiles.title">Wearable Textile Sensors</h2>
@@ -98,7 +117,7 @@
                 <p data-i18n="projects.textiles.text">Two or three sentences about strain sensors sewn into fabric. First, what they measure and why they are worn. Then, how they follow the movement of the body.</p>
             </details>
         </div>
-        <div class="spread">
+        <div class="spread photo-video">
             <figure class="media still">
                 <div class="screen"><span data-i18n="projects.photo">Photo · 3:4</span></div>
                 <figcaption data-i18n="projects.textiles.photo">Still · Sewn sensor detail</figcaption>
@@ -110,10 +129,27 @@
                 <figcaption data-i18n="projects.textiles.video">Video · Arm motion tracking</figcaption>
             </figure>
         </div>
+        <details class="gallery-more">
+            <summary><span class="stroke" data-i18n="projects.more">More</span><span class="stroke" data-i18n="projects.less">Less</span></summary>
+            <!-- Real video, inside the first .screen: <iframe src="https://www.youtube-nocookie.com/embed/VIDEO_ID" title="Describe the video" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+                 Real photo, inside the second: <img src="./imgs/projects/PHOTO.jpg" alt="Describe the photo" data-i18n-alt="projects.KEY.alt" loading="lazy"> -->
+            <div class="spread video-photo">
+                <figure class="media video">
+                    <div class="screen">
+                        <svg class="play" viewBox="0 0 40 40" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><path d="M12 7L33 20L12 33Z"/></svg>
+                    </div>
+                    <figcaption data-i18n="projects.textiles.finger">Video · Finger motion tracking</figcaption>
+                </figure>
+                <figure class="media still">
+                    <div class="screen"><span data-i18n="projects.photo">Photo · 3:4</span></div>
+                    <figcaption data-i18n="projects.textiles.thread">Still · Conductive thread, microscope</figcaption>
+                </figure>
+            </div>
+        </details>
     </article>
 
     <!-- PROJECT 3 -->
-    <article class="project solo" aria-labelledby="modeling">
+    <article class="project" aria-labelledby="modeling">
         <div class="label">
             <p class="number">03</p>
             <h2 id="modeling" data-i18n="projects.modeling.title">Self-Sensing &amp; Uncertainty</h2>
@@ -130,6 +166,20 @@
                 <figcaption data-i18n="projects.modeling.video">Video · Self-sensing SMA wire</figcaption>
             </figure>
         </div>
+        <details class="gallery-more">
+            <summary><span class="stroke" data-i18n="projects.more">More</span><span class="stroke" data-i18n="projects.less">Less</span></summary>
+            <!-- Real photo or plot, inside .screen: <img src="./imgs/projects/PHOTO.jpg" alt="Describe the photo" data-i18n-alt="projects.KEY.alt" loading="lazy"> -->
+            <div class="spread halves">
+                <figure class="media still">
+                    <div class="screen"><span data-i18n="projects.photo.wide">Photo · 4:3</span></div>
+                    <figcaption data-i18n="projects.modeling.bounds">Plot · Uncertainty bounds</figcaption>
+                </figure>
+                <figure class="media still">
+                    <div class="screen"><span data-i18n="projects.photo.wide">Photo · 4:3</span></div>
+                    <figcaption data-i18n="projects.modeling.limits">Plot · Sensor physical limits</figcaption>
+                </figure>
+            </div>
+        </details>
     </article>
 </main>
 
