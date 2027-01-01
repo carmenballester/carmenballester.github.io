@@ -921,8 +921,8 @@ ul.doodles {
 
 /* ----- CV ----- */
 
-/* One margin for the whole page: drawings and section titles on the left, text on the right.
-   The line of the journey runs between them, in the middle of the gutter */
+/* Journey: drawings on the left, text on the right, and its line in the middle of the gutter.
+   The other sections take the same full width; section titles are only for screen readers */
 .cv {
     --margin: 220px;
     --gutter: 64px;
@@ -943,17 +943,6 @@ ul.doodles {
 
 .cv .jump + section {
     margin-top: 32px;
-}
-
-/* Quiet section labels, so that the title and the journey dates stand out */
-.cv h2 {
-    margin-top: 0;
-    font-family: var(--mono);
-    font-size: 0.85rem;
-    line-height: 1.6;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--pencil);
 }
 
 .cv h3 {
@@ -994,7 +983,7 @@ ul.doodles {
     min-height: 44px;
 }
 
-/* Each title and each link gets a different stroke */
+/* Each section and each link gets a different stroke */
 .cv { --stroke: url('./imgs/strokes/cv.svg'); }
 #fellowships { --stroke: url('./imgs/strokes/line-5.svg'); }
 #publications { --stroke: url('./imgs/strokes/line-7.svg'); }
@@ -1022,8 +1011,7 @@ ul.doodles {
     color: var(--pencil);
 }
 
-.stop,
-.sheet {
+.stop {
     display: grid;
     grid-template-columns: var(--margin) minmax(0, 1fr);
     column-gap: var(--gutter);
@@ -1032,6 +1020,17 @@ ul.doodles {
 
 .stop {
     position: relative;
+}
+
+/* Without visible titles, space alone tells the sections apart */
+.cv .sheet {
+    margin-top: 72px;
+}
+
+/* Keeps lines comfortable to read across the full width */
+.cv .paper > p,
+.cv .fold > p {
+    max-width: 72ch;
 }
 
 .stop + .stop {
@@ -1100,6 +1099,14 @@ ul.doodles {
 
 .cv .card > p {
     grid-column: 1 / -1;
+}
+
+.cv .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.cv .card {
+    align-content: start;  /* equal heights, without spreading the shorter one */
 }
 
 .paper {
@@ -1210,12 +1217,12 @@ ul.doodles {
         margin-bottom: 4px;
     }
 
-    .sheet {
-        display: block;
+    .cv .sheet {
+        margin-top: 56px;
     }
 
-    .cv h2 {
-        margin-bottom: 18px;
+    .cv .cards {
+        grid-template-columns: minmax(0, 1fr);
     }
 }
 
