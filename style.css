@@ -642,14 +642,16 @@ ul.doodles {
 }
 
 /* The photo always comes first in the HTML; wide screens mirror every other row.
+   --pin, --tilt, --lean, --flip, --shift and the image margin suit the photo in that row: move them with it.
    --drop: height of the string where the peg holds it
    --pin: where the peg holds the photo, from the photo's left edge */
 .story {
     --photo: clamp(260px, 34vw, 310px);
     --drop: 44px;
-    --pin: 56%;  /* right of the lightning bolt */
-    --tilt: -5deg;
-    --lean: -8deg;
+    --pin: 15%;  /* 2004: the corner that the graduation cap leaves free */
+    --tilt: 6deg;
+    --lean: 6deg;
+    --flip: -1;
     position: relative;
     display: flex;
     align-items: center;
@@ -659,10 +661,10 @@ ul.doodles {
 }
 
 .story-mirrored {
-    --pin: 15%;  /* the corner that the graduation cap leaves free */
-    --tilt: 6deg;
-    --lean: 6deg;
-    --flip: -1;
+    --pin: 56%;  /* 2026: right of the lightning bolt */
+    --tilt: -5deg;
+    --lean: -8deg;
+    --flip: 1;
     flex-direction: row-reverse;
 }
 
@@ -678,11 +680,11 @@ ul.doodles {
 .polaroid {
     flex-shrink: 0;
     width: var(--photo);
-    margin-left: calc(24% - var(--photo) * 0.56);
+    margin-left: calc(24% - var(--photo) * 0.15);
 }
 
 .story-mirrored .polaroid {
-    margin: 0 calc(34% - var(--photo) * 0.85) 0 0;
+    margin: 0 calc(34% - var(--photo) * 0.44) 0 0;
 }
 
 .story-text {
@@ -708,30 +710,6 @@ ul.doodles {
     text-align: center;
 }
 
-.about section:last-child {
-    margin-top: 48px;
-}
-
-/* Scrolls sideways when the line does not fit; the padding keeps the pegs and the tilted corners whole */
-.clothesline {
-    overflow-x: auto;
-    overflow-y: hidden;
-    scroll-snap-type: x proximity;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: thin;
-    scrollbar-color: var(--pencil) transparent;
-    padding: 30px 12px 24px;
-}
-
-.clothesline:focus-visible {
-    outline-offset: -3px;  /* outside it would be cut by the screen edges */
-}
-
-.line {
-    --photo: clamp(190px, 28vw, 260px);
-    position: relative;
-}
-
 .string,
 .peg {
     color: var(--highlight);
@@ -747,37 +725,6 @@ ul.doodles {
     left: 0;
     width: 100%;
     height: 60px;
-}
-
-.line ul {
-    position: relative;  /* over the string */
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    list-style: none;
-}
-
-/* --drop: height of the string at the middle of each photo */
-.line li {
-    --drop: 32px;
-    --tilt: 4.5deg;  /* follows the string down, so that the corner stays clear of it */
-    --lean: -5deg;
-    --slope: 7deg;
-    padding-top: var(--drop);
-    scroll-snap-align: center;
-}
-
-.line li:nth-child(2) {
-    --drop: 52px;
-    --tilt: 2.5deg;
-    --lean: 7deg;
-    --flip: -1;
-    --slope: 0deg;
-}
-
-.line li:nth-child(3) {
-    --tilt: -3deg;
-    --lean: -4deg;
-    --slope: -7deg;
 }
 
 /* Hangs from the point where the peg holds the string; flow-root keeps the image's negative margin inside */
@@ -798,7 +745,7 @@ ul.doodles {
 }
 
 /* The cap stands out above the card: hang it a bit lower, so that it does not touch the string */
-.story-mirrored .hanging img {
+.story:not(.story-mirrored) .hanging img {
     margin-top: calc(var(--photo) * -0.243 + 20px);
 }
 
@@ -834,8 +781,7 @@ ul.doodles {
     transform-origin: 17px 52px;
 }
 
-.polaroid:hover .hanging,
-.line li:hover .hanging {
+.polaroid:hover .hanging {
     animation: sway 1.6s ease-in-out infinite;
 }
 
@@ -875,12 +821,12 @@ ul.doodles {
     .polaroid,
     .story-mirrored .polaroid {
         position: relative;
-        left: var(--shift, -14px);
+        left: var(--shift, 12px);
         margin: 0;
     }
 
     .story-mirrored {
-        --shift: 12px;
+        --shift: -14px;
     }
 
     .story-text {
@@ -891,17 +837,6 @@ ul.doodles {
 
     .story-text:empty {
         display: none;
-    }
-
-    /* From one screen edge to the other */
-    .clothesline {
-        margin: 0 -24px;
-        padding-inline: 0;
-    }
-
-    .line {
-        --photo: 226px;
-        width: 730px;
     }
 }
 
@@ -1213,12 +1148,30 @@ ul.doodles {
     }
 }
 
-/* A video mounted on a strip of paper with a dashed ink cut line, like a Polaroid in a notebook */
+/* A video mounted on a card, with an offset dashed outline behind it as in the Polaroid drawings.
+   The plate is the stacking context, so the outline goes behind the card but not behind the page */
+.plate {
+    isolation: isolate;
+}
+
 .frame {
+    position: relative;
+    margin: 0 10px 10px 0;  /* room for the outline */
     padding: 8px;
-    border: 1.5px dashed var(--highlight);
+    border: 1.5px solid var(--highlight);
     border-radius: 6px;
     background-color: var(--background);
+}
+
+/* Same size as the card, 7px right and down (the offsets start inside its 1.5px border) */
+.frame::after {
+    content: "";
+    position: absolute;
+    inset: 5.5px -8.5px -8.5px 5.5px;
+    z-index: -1;
+    border: 1.5px dashed var(--highlight);
+    border-radius: 6px;
+    pointer-events: none;
 }
 
 /* One video per slide: swipe or scroll sideways. scripts/projects.js adds arrows */
@@ -1290,7 +1243,7 @@ ul.doodles {
 
 .project:nth-of-type(even) .turn {
     justify-content: flex-end;
-    margin: 0 -6px 0 0;
+    margin: 0 4px 0 0;  /* 10px of outline room, less the arrow's 6px */
 }
 
 .turn button {
@@ -1471,7 +1424,6 @@ ul.doodles {
     .doodle:hover,
     .doodle:focus-visible,
     .polaroid:hover .hanging,
-    .line li:hover .hanging,
     .sketch:hover {
         animation: none;
     }
