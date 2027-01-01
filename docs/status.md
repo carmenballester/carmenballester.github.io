@@ -1,5 +1,6 @@
 # Status
 
+- Handwritten section and subsection headings inside `<main>` use Regular 400, not bold (owner preference).
 - Current: Slice 1 (1-row header, `es`/`en` target-language toggle, i18n & Home polish) + 20/20 custom doodles complete (`mano-ua`, `puente-eps`, `sabatini-uc3m`, `tudelft`, `gifu`, `little-me` 2004, `guitar` 2021, `carmen-lab` 2022, `lab-photo` 2026, `nylon`, `elbow`, `sensor`, `sewing-machine`, `soldering-iron`, `pliers`, `muscle`, `uncertainty`, `actuator` humerus + SMA, `sma-phase`, `holidays` 2020 beach Polaroid) on `html-css`. All Polaroids link to `about.html`.
 - Palette: brand palette applied as a live trial (all section strokes `#84BEAC`); tokens in `docs/contract.md`. Pending owner visual check.
 - Dark mode main ink is off-white `#F3F1F2` (headings, doodles, `ink-light.svg`), body text `#D5E0E4`. All pages declare `<meta name="color-scheme" content="light dark">` and `style.css` pairs `color-scheme` (`light dark`, `only light` for explicit light, `dark` for dark) with `@media (prefers-color-scheme: dark)` fallbacks so mobile browsers like Samsung Internet do not apply Force Dark Mode over light pages. The underline strokes (`imgs/strokes/`) are traced from real marker lines, all with the same thickness; `line-5` to `line-12` are extra variations that `.hub` links cycle through (12 sage strokes in total).
