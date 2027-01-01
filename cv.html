@@ -31,6 +31,7 @@
             <li class="home"><a data-i18n="nav.home" href="./index.html">Home</a></li>
             <li><a data-i18n="nav.projects" class="to-projects" href="./projects.html">Projects</a></li>
             <li><a data-i18n="nav.cv" class="to-cv" href="./cv.html" aria-current="page">CV</a></li>
+            <li><a data-i18n="nav.alumni" class="to-alumni" href="./alumni.html">Alumni</a></li>
             <li><a data-i18n="nav.about" class="to-about" href="./about.html">About me</a></li>
             <li><a data-i18n="nav.contact" class="to-contact" href="./contact.html">Contact</a></li>
         </ul>
@@ -51,19 +52,223 @@
     </div>
 </header>
 
-<main>
-    <section class="text">
-        <h1 data-i18n="nav.cv">CV</h1>
-        <div class="wip wip-inline">
-            <svg class="hardhat" viewBox="0 0 144 96" width="120" height="80" fill="none" aria-hidden="true">
-                <path class="hardhat-fill" d="M27 68 C26 39, 46 23, 70 23 C93 23, 109 39, 111 66 C121 67, 128 69, 126 73 C121 76, 52 77, 21 73 C18 71, 20 68, 27 68 Z"/>
-                <path d="M24 66 C23 36, 44 20, 68 20 C91 20, 107 36, 109 64" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-                <path d="M56 22 C59 16, 65 15, 69 20 C75 29, 78 44, 79 62" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-                <path d="M65 16 C73 16, 79 20, 83 28 C88 38, 90 49, 91 62" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-                <path d="M20 67 C48 64, 84 62, 114 64 C122 65, 127 67, 125 70 C121 73, 108 73, 92 73 C54 74, 21 75, 18 70 C16 69, 17 67, 20 67 Z" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-                <path d="M36 46 C39 37, 45 31, 51 29" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+<main class="cv">
+    <h1 class="sr-only" data-i18n="nav.cv">CV</h1>
+
+    <!-- JOURNEY: newest first. Each stop has a drawing in the margin (light and dark) and its text -->
+    <section id="journey" aria-labelledby="journey-title">
+        <h2 id="journey-title" class="sr-only"><span class="stroke" data-i18n="cv.journey">Journey</span></h2>
+        <div class="journey">
+            <svg class="spine" viewBox="0 0 10 1000" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+                <path vector-effect="non-scaling-stroke" d="M5 2C7.4 80 3 170 5 260C6.9 350 3.2 430 4.8 520C6.8 610 3 700 5.2 790C6.8 870 3.6 940 5 998"/>
             </svg>
-            <p class="wip-title" data-i18n="wip">Work in progress!</p>
+            <ol>
+                <li class="stop stop-now">
+                    <div class="sketch">
+                        <img class="for-light" src="./imgs/doodles/sabatini-uc3m.svg" width="280" height="200" alt="Sketch of the Sabatini building at University Carlos III of Madrid" data-i18n-alt="cv.sketch.uc3m">
+                        <img class="for-dark" src="./imgs/doodles/dark/sabatini-uc3m.svg" width="280" height="200" alt="Sketch of the Sabatini building at University Carlos III of Madrid" data-i18n-alt="cv.sketch.uc3m" loading="lazy">
+                    </div>
+                    <div class="stop-text">
+                        <p class="when">09/2023 – <span data-i18n="cv.present">present</span></p>
+                        <h3 data-i18n="cv.uc3m">University Carlos III of Madrid</h3>
+                        <p class="lab">RoboticsLab</p>
+                        <h4 data-i18n="cv.phd">PhD Candidate in Robotics · RoboticsLab</h4>
+                        <p data-i18n="cv.phd.text">Self-aware artificial muscles, wearable sensors for shared proprioception, and non-linear control for soft robotics.</p>
+                        <ul class="awards">
+                            <li>
+                                <strong data-i18n="cv.fpu">FPU Predoctoral Fellowship</strong> — <span data-i18n="cv.fpu.org">Spanish Ministry of Universities</span>
+                                <p class="meta">01/2025 – 02/2028 · <span data-i18n="cv.fpu.rate">&lt;15% acceptance rate</span></p>
+                            </li>
+                            <li>
+                                <strong data-i18n="cv.scicomm">National Science Communication Training Programme</strong> — <span data-i18n="cv.scicomm.org">FECYT &amp; CRUE</span>
+                                <p class="meta">04/2026 – 05/2026 · <span data-i18n="cv.scicomm.text">Selected among 30 PhD candidates nationwide</span></p>
+                            </li>
+                        </ul>
+                    </div>
+                </li>
+                <li class="stop">
+                    <div class="sketch">
+                        <img class="for-light" src="./imgs/doodles/tudelft.svg" width="280" height="200" alt="Sketch of a building at the Technical University of Delft" data-i18n-alt="cv.sketch.tudelft">
+                        <img class="for-dark" src="./imgs/doodles/dark/tudelft.svg" width="280" height="200" alt="Sketch of a building at the Technical University of Delft" data-i18n-alt="cv.sketch.tudelft" loading="lazy">
+                    </div>
+                    <div class="stop-text">
+                        <p class="when">01/2025 – 03/2025</p>
+                        <h3 data-i18n="cv.tudelft">Technical University of Delft</h3>
+                        <p class="lab"><span data-i18n="cv.netherlands">The Netherlands</span></p>
+                        <p class="tag" data-i18n="cv.stay">Research stay</p>
+                        <h4 data-i18n="cv.visiting">Visiting Predoctoral Researcher</h4>
+                        <p data-i18n="cv.visiting.text">Shape-changing materials for multimorphic objects.</p>
+                    </div>
+                </li>
+                <li class="stop">
+                    <div class="sketch">
+                        <img class="for-light" src="./imgs/doodles/gifu.svg" width="280" height="200" alt="Sketch of a building at Gifu University" data-i18n-alt="cv.sketch.gifu">
+                        <img class="for-dark" src="./imgs/doodles/dark/gifu.svg" width="280" height="200" alt="Sketch of a building at Gifu University" data-i18n-alt="cv.sketch.gifu" loading="lazy">
+                    </div>
+                    <div class="stop-text">
+                        <p class="when">10/2022</p>
+                        <h3 data-i18n="cv.gifu">Gifu University</h3>
+                        <p class="lab"><span data-i18n="cv.japan">Japan</span></p>
+                        <p class="tag" data-i18n="cv.stay">Research stay</p>
+                        <h4 data-i18n="cv.gifu.grant">Short-term Special Research Project Grant</h4>
+                        <p data-i18n="cv.gifu.text">Development of a haptic interface for handwriting recognition in rehabilitation therapies.</p>
+                    </div>
+                </li>
+                <li class="stop">
+                    <div class="sketch">
+                        <img class="for-light" src="./imgs/doodles/biblioteca-uc3m.svg" width="280" height="200" alt="Sketch of the library at University Carlos III of Madrid" data-i18n-alt="cv.sketch.library">
+                        <img class="for-dark" src="./imgs/doodles/dark/biblioteca-uc3m.svg" width="280" height="200" alt="Sketch of the library at University Carlos III of Madrid" data-i18n-alt="cv.sketch.library" loading="lazy">
+                    </div>
+                    <div class="stop-text">
+                        <p class="when">09/2021 – 08/2023</p>
+                        <h3 data-i18n="cv.uc3m">University Carlos III of Madrid</h3>
+                        <p class="lab">RoboticsLab</p>
+                        <h4 data-i18n="cv.msc">MSc in Robotics and Automation</h4>
+                        <p class="meta">09/2021 – 02/2023 · <span data-i18n="cv.grade.msc">9.42/10</span></p>
+                        <p><span data-i18n="cv.thesis.msc">Master thesis:</span> <cite lang="en">Design and control of a Shape Memory Alloy actuator for artificial muscles</cite></p>
+                        <h4 data-i18n="cv.assistant">Research Assistant</h4>
+                        <p class="meta">11/2021 – 08/2023</p>
+                        <p data-i18n="cv.assistant.text">Characterization and design of flexible artificial muscles using smart materials.</p>
+                    </div>
+                </li>
+                <li class="stop">
+                    <div class="sketch">
+                        <img class="for-light" src="./imgs/doodles/puente-eps.svg" width="280" height="200" alt="Sketch of the bridge at the Polytechnic School of the University of Alicante" data-i18n-alt="cv.sketch.eps">
+                        <img class="for-dark" src="./imgs/doodles/dark/puente-eps.svg" width="280" height="200" alt="Sketch of the bridge at the Polytechnic School of the University of Alicante" data-i18n-alt="cv.sketch.eps" loading="lazy">
+                    </div>
+                    <div class="stop-text">
+                        <p class="when">11/2019 – 05/2021</p>
+                        <h3 data-i18n="cv.ua">University of Alicante</h3>
+                        <p class="lab">AUROVA</p>
+                        <h4 data-i18n="cv.intern">Research Intern</h4>
+                        <p data-i18n="cv.intern.text">Development of a QR vision-based geometric localization algorithm for mobile robots.</p>
+                    </div>
+                </li>
+                <li class="stop">
+                    <div class="sketch">
+                        <img class="for-light" src="./imgs/doodles/mano-ua.svg" width="280" height="200" alt="Sketch of the hand sculpture at the University of Alicante" data-i18n-alt="cv.sketch.ua">
+                        <img class="for-dark" src="./imgs/doodles/dark/mano-ua.svg" width="280" height="200" alt="Sketch of the hand sculpture at the University of Alicante" data-i18n-alt="cv.sketch.ua" loading="lazy">
+                    </div>
+                    <div class="stop-text">
+                        <p class="when">09/2017 – 06/2021</p>
+                        <h3 data-i18n="cv.ua">University of Alicante</h3>
+                        <h4 data-i18n="cv.bsc">BSc in Robotics Engineering</h4>
+                        <p class="meta"><span data-i18n="cv.grade.bsc">8.41/10</span></p>
+                        <p><span data-i18n="cv.thesis.bsc">Final project:</span> <cite lang="en">Localization and control of an autonomous mobile robot</cite></p>
+                    </div>
+                </li>
+            </ol>
+        </div>
+    </section>
+
+    <section id="publications" class="sheet" aria-labelledby="publications-title">
+        <h2 id="publications-title" class="sr-only"><span class="stroke" data-i18n="cv.publications">Publications</span></h2>
+        <div>
+            <div class="pubs">
+                <div class="pubs-head">
+                    <h3 data-i18n="cv.journals">Journal Articles</h3>
+                </div>
+                <ol class="papers">
+                    <li class="paper">
+                        <p class="tag" data-i18n="cv.date.dec2026">Dec 2026</p>
+                        <p class="paper-title" lang="en">Reliable Piezoresistive Strain Sensing Through Physical Limits and Uncertainty Monitoring</p>
+                        <p><strong>C. Ballester</strong>, V. Muñoz, D. Copaci <span data-i18n="cv.and">and</span> D. Blanco</p>
+                        <p class="meta"><cite lang="en">IEEE Sensors Journal</cite> (IEEE)</p>
+                        <p class="paper-links"><a href="https://doi.org/10.1109/JSEN.2026.3757425"><span class="stroke">doi: 10.1109/JSEN.2026.3757425</span> <span aria-hidden="true">↗</span></a></p>
+                    </li>
+                    <li class="paper">
+                        <p class="tag" data-i18n="cv.date.feb2026">Feb 2026</p>
+                        <p class="paper-title" lang="en">Integrating control and sensing in SMA-based actuators for shape-morphing hinge structures</p>
+                        <p><strong>C. Ballester</strong>, S. Ghodrat, D. Copaci <span data-i18n="cv.and">and</span> K. Jansen</p>
+                        <p class="meta"><cite lang="en">Smart Materials and Structures</cite> (IOP Science)</p>
+                        <p class="paper-links"><a href="https://doi.org/10.1088/1361-665X/ae3aec"><span class="stroke">doi: 10.1088/1361-665X/ae3aec</span> <span aria-hidden="true">↗</span></a></p>
+                    </li>
+                    <li class="paper">
+                        <p class="tag" data-i18n="cv.date.nov2025">Nov 2025</p>
+                        <p class="paper-title" lang="en">Modeling a machine-sewable strain–stress sensor using transformers</p>
+                        <p>V. Muñoz, <strong>C. Ballester</strong>, D. Copaci, L. Moreno <span data-i18n="cv.and">and</span> D. Blanco</p>
+                        <p class="meta"><cite lang="en">Sensors and Actuators A: Physical</cite> (Elsevier)</p>
+                        <p class="paper-links"><a href="https://doi.org/10.1016/j.sna.2025.117216"><span class="stroke">doi: 10.1016/j.sna.2025.117216</span> <span aria-hidden="true">↗</span></a></p>
+                    </li>
+                    <li class="paper">
+                        <p class="tag" data-i18n="cv.date.jan2025">Jan 2025</p>
+                        <p class="paper-title" lang="en">Accelerating hyperparameter optimization with a secretary</p>
+                        <p>V. Muñoz, <strong>C. Ballester</strong>, D. Copaci, L. Moreno <span data-i18n="cv.and">and</span> D. Blanco</p>
+                        <p class="meta"><cite lang="en">Neurocomputing</cite> (Elsevier)</p>
+                        <p class="paper-links"><a href="https://doi.org/10.1016/j.neucom.2025.129455"><span class="stroke">doi: 10.1016/j.neucom.2025.129455</span> <span aria-hidden="true">↗</span></a></p>
+                    </li>
+                    <li class="paper">
+                        <p class="tag" data-i18n="cv.date.jan2024">Jan 2024</p>
+                        <p class="paper-title" lang="en">Design of a soft sensor based on silver-coated polyamide threads and stress-strain modeling via Gaussian Processes</p>
+                        <p><strong>C. Ballester</strong>, V. Muñoz, D. Copaci, L. Moreno <span data-i18n="cv.and">and</span> D. Blanco</p>
+                        <p class="meta"><cite lang="en">Sensors and Actuators A: Physical</cite> (Elsevier)</p>
+                        <p class="paper-links"><a href="https://doi.org/10.1016/j.sna.2024.115058"><span class="stroke">doi: 10.1016/j.sna.2024.115058</span> <span aria-hidden="true">↗</span></a></p>
+                    </li>
+                    <li class="paper">
+                        <p class="tag" data-i18n="cv.date.apr2023">Apr 2023</p>
+                        <p class="paper-title" lang="en">Hoist-based Shape Memory Alloy actuator with multiple wires for high-displacement applications</p>
+                        <p><strong>C. Ballester</strong>, D. Copaci, J. Arias, L. Moreno <span data-i18n="cv.and">and</span> D. Blanco</p>
+                        <p class="meta"><cite lang="en">Actuators</cite> (MDPI)</p>
+                        <p class="paper-links"><a href="https://doi.org/10.3390/act12040159"><span class="stroke">doi: 10.3390/act12040159</span> <span aria-hidden="true">↗</span></a></p>
+                    </li>
+                </ol>
+            </div>
+            <div class="pubs">
+                <div class="pubs-head">
+                    <h3 data-i18n="cv.conferences">Conference Papers</h3>
+                </div>
+                <ol class="papers">
+                    <li class="paper">
+                        <p class="tag" data-i18n="cv.date.sep2026">Sep 2026</p>
+                        <p class="paper-title" lang="en">Asymmetric Reset Control for Shape Memory Alloy Actuators</p>
+                        <p><strong>C. Ballester</strong>, V. Muñoz, D. Copaci, L. Moreno <span data-i18n="cv.and">and</span> D. Blanco</p>
+                        <p class="meta"><cite data-i18n="cv.conf.ja47">XLVII Automation Conference</cite> · <span data-i18n="cv.place.cordoba">Córdoba, Spain</span></p>
+                        <p class="paper-links"><a href="https://doi.org/10.17979/ja-cea.2026.47.13727"><span class="stroke">doi: 10.17979/ja-cea.2026.47.13727</span> <span aria-hidden="true">↗</span></a></p>
+                    </li>
+                    <li class="paper">
+                        <p class="tag" data-i18n="cv.date.may2026">May 2026</p>
+                        <p class="paper-title" lang="en">Design and validation of a 3D-printed tensioning device for resistive threads sensors</p>
+                        <p>A. Manchado, <strong>C. Ballester</strong>, V. Muñoz <span data-i18n="cv.and">and</span> D. Blanco</p>
+                        <p class="meta"><cite data-i18n="cv.conf.cea">Symposiums of the Spanish Committee on Automation (RBVM2026)</cite> · <span data-i18n="cv.place.bilbao">Bilbao, Spain</span></p>
+                        <p class="paper-links"><a href="https://doi.org/10.64117/simposioscea.v2i2.217"><span class="stroke">doi: 10.64117/simposioscea.v2i2.217</span> <span aria-hidden="true">↗</span></a></p>
+                    </li>
+                    <li class="paper">
+                        <p class="tag" data-i18n="cv.date.apr2025">Apr 2025</p>
+                        <p class="paper-title" lang="en">High frequency agonist-antagonist controller for Shape Memory Alloy actuators</p>
+                        <p><strong>C. Ballester</strong>, V. Muñoz, D. Copaci, L. Moreno <span data-i18n="cv.and">and</span> D. Blanco</p>
+                        <p class="meta"><cite lang="en">2025 IEEE 8th International Conference on Soft Robotics (RoboSoft)</cite> · <span data-i18n="cv.place.lausanne">Lausanne, Switzerland</span></p>
+                        <p class="paper-links"><a href="https://doi.org/10.1109/RoboSoft63089.2025.11020938"><span class="stroke">doi: 10.1109/RoboSoft63089.2025.11020938</span> <span aria-hidden="true">↗</span></a></p>
+                    </li>
+                    <li class="paper">
+                        <p class="tag" data-i18n="cv.date.sep2024">Sep 2024</p>
+                        <p class="paper-title" lang="en">Design and Gaussian Processes modeling of a soft sensor</p>
+                        <p>V. Muñoz, <strong>C. Ballester</strong>, D. Copaci, L. Moreno <span data-i18n="cv.and">and</span> D. Blanco</p>
+                        <p class="meta"><cite data-i18n="cv.conf.ja45">XLV Automation Conference</cite> · <span data-i18n="cv.place.malaga">Málaga, Spain</span></p>
+                        <p class="paper-links"><a href="https://doi.org/10.17979/ja-cea.2024.45.10864"><span class="stroke">doi: 10.17979/ja-cea.2024.45.10864</span> <span aria-hidden="true">↗</span></a></p>
+                    </li>
+                    <li class="paper">
+                        <p class="tag" data-i18n="cv.date.jun2024">Jun 2024</p>
+                        <p class="paper-title" lang="en">Measuring ankle pronosupination in children with cerebral palsy using a wearable sensor</p>
+                        <p><strong>C. Ballester</strong>, V. Muñoz, D. Copaci, L. Moreno <span data-i18n="cv.and">and</span> D. Blanco</p>
+                        <p class="meta"><cite lang="en">Summer School in NeuroRehabilitation</cite> · <span data-i18n="cv.place.baiona">Baiona, Spain</span></p>
+                        <p class="paper-links"><a href="https://doi.org/10.1007/978-3-031-85000-4_3"><span class="stroke">doi: 10.1007/978-3-031-85000-4_3</span> <span aria-hidden="true">↗</span></a></p>
+                    </li>
+                    <li class="paper">
+                        <p class="tag" data-i18n="cv.date.sep2023">Sep 2023</p>
+                        <p class="paper-title" lang="en">Load estimation on an SMA actuator for rehabilitation</p>
+                        <p><strong>C. Ballester</strong>, V. Muñoz <span data-i18n="cv.and">and</span> D. Blanco</p>
+                        <p class="meta"><cite data-i18n="cv.conf.ja44">XLIV Automation Conference</cite> · <span data-i18n="cv.place.zaragoza">Zaragoza, Spain</span></p>
+                        <p class="paper-links"><a href="https://doi.org/10.17979/spudc.9788497498609.507"><span class="stroke">doi: 10.17979/spudc.9788497498609.507</span> <span aria-hidden="true">↗</span></a></p>
+                    </li>
+                    <li class="paper">
+                        <p class="tag" data-i18n="cv.date.jun2023">Jun 2023</p>
+                        <p class="paper-title" lang="en">A proposal for patient-interactive control of SMA-actuated soft exoskeletons</p>
+                        <p><strong>C. Ballester</strong>, D. Copaci <span data-i18n="cv.and">and</span> D. Blanco</p>
+                        <p class="meta"><cite lang="en">Summer School in NeuroRehabilitation</cite> · <span data-i18n="cv.place.baiona">Baiona, Spain</span></p>
+                        <p class="paper-links"><a href="https://doi.org/10.1007/978-3-031-85000-4_2"><span class="stroke">doi: 10.1007/978-3-031-85000-4_2</span> <span aria-hidden="true">↗</span></a></p>
+                    </li>
+                </ol>
+            </div>
         </div>
     </section>
 </main>
