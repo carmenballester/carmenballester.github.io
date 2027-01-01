@@ -73,6 +73,8 @@ const TEXTS = {
         'cv.date.jan2024': 'ene. 2024',
         'cv.date.apr2023': 'abr. 2023',
         'cv.conferences': 'Artículos en congresos',
+        'cv.date.sep2026': 'sep 2026',
+        'cv.conf.ja47': 'XLVII Jornadas de Automática',
         'cv.conf.cea': 'Simposios del Comité Español de Automática (RBVM2026)',
         'cv.place.bilbao': 'Bilbao, España',
         'cv.date.may2026': 'may. 2026',
