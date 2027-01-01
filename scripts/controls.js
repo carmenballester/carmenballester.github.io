@@ -66,6 +66,7 @@ const TEXTS = {
         'cv.scicomm.org': 'FECYT y CRUE',
         'cv.scicomm.text': 'Selección entre 30 doctorandos de todo el país',
         'cv.journals': 'Artículos en revistas',
+        'cv.date.dec2026': 'dic 2026',
         'cv.date.feb2026': 'feb. 2026',
         'cv.date.nov2025': 'nov. 2025',
         'cv.date.jan2025': 'ene. 2025',

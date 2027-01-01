@@ -1079,6 +1079,11 @@ ul.doodles {
     margin-top: 18px;
 }
 
+.paper .tag {
+    width: fit-content;
+    margin-bottom: 6px;
+}
+
 .paper-title {
     font-weight: bold;
     color: var(--highlight);
@@ -1107,8 +1112,8 @@ ul.doodles {
 
 .pubs-head {
     display: flex;
-    align-items: center;
-    gap: 12px;
+    align-items: baseline;
+    gap: 6px;
     margin-bottom: 8px;
 }
 
@@ -1117,6 +1122,14 @@ ul.doodles {
     font-size: 1.7rem;
     font-weight: bold;
     line-height: 1.2;
+}
+
+/* How many there are: as quiet as the copy icon in Contact */
+.count {
+    position: relative;
+    top: -0.6em;
+    font-size: 0.85rem;
+    color: var(--pencil);
 }
 
 @media (max-width: 700px) {
